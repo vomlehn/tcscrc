@@ -83,3 +83,6 @@ ignore = [
 
 [tool.mypy]
 strict = true
+# The oldest Python the package serves, so that what newer ones have and
+# 3.10 lacks is found here and not by a user.
+python_version = "3.10"

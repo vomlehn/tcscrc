@@ -1,6 +1,13 @@
 """The types of tcscrc._native, the extension module tcscrc is built on."""
 
-from collections.abc import Buffer
+import sys
+
+# Buffer, anything with the buffer protocol, is in collections.abc from
+# Python 3.12; before, typing_extensions has it, which type checkers know.
+if sys.version_info >= (3, 12):
+    from collections.abc import Buffer
+else:
+    from typing_extensions import Buffer
 
 class ParamsError(ValueError):
     """Parameters that describe no CRC."""
