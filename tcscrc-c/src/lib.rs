@@ -33,7 +33,10 @@ mod names;
 
 use core::ffi::{c_char, CStr};
 
-use tcscrc::{Algorithm, Class, Crc, Order, Params, ParamsError, CATALOGUE};
+use tcscrc::{
+    Algorithm, Class, Combine, Crc, Order, Params, ParamsError, Simple,
+    CATALOGUE, SIMPLE,
+};
 
 /// A value of up to 128 bits, as two halves.
 #[repr(C)]
@@ -97,6 +100,16 @@ pub enum tcscrc_class {
     TCSCRC_CLASS_THIRD_PARTY = 3,
 }
 
+/// How a simple checksum combines the bytes: see [`tcscrc::Combine`].
+#[repr(C)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum tcscrc_combine {
+    /// Adds them, keeping the low bits of the sum.
+    TCSCRC_SUM = 0,
+    /// Combines them by exclusive or.
+    TCSCRC_XOR = 1,
+}
+
 /// Which byte of a value goes first.
 #[repr(C)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -143,6 +156,180 @@ static ALGORITHMS: [tcscrc_algorithm; names::NAMES.len()] = {
     }
     all
 };
+
+/// A simple checksum, which C sees only through a pointer.
+#[derive(Clone, Copy)]
+pub struct tcscrc_simple {
+    /// Which, by its place in [`SIMPLE`].
+    index: usize,
+}
+
+/// The simple checksums, as C is handed them, at the places of
+/// [`SIMPLE`]'s, with their names as C strings, which a test holds to
+/// tcscrc's.
+static SIMPLES: [(tcscrc_simple, &CStr); 4] = [
+    (tcscrc_simple { index: 0 }, c"SUM-8"),
+    (tcscrc_simple { index: 1 }, c"SUM-16"),
+    (tcscrc_simple { index: 2 }, c"SUM-32"),
+    (tcscrc_simple { index: 3 }, c"XOR-8"),
+];
+
+/// The simple checksum a pointer C holds is.
+///
+/// # Arguments
+///
+/// * `simple` - What the library gave, or null.
+///
+/// # Returns
+///
+/// The checksum, or `None` for null.
+fn simple_of(simple: *const tcscrc_simple) -> Option<&'static Simple> {
+    // SAFETY: the library gives only pointers into SIMPLES, which lives as
+    // long as the program, and C is told to pass back only those.
+    let index = unsafe { simple.as_ref() }?.index;
+    SIMPLE.get(index)
+}
+
+/// How many simple checksums there are.
+///
+/// # Returns
+///
+/// The number.
+#[no_mangle]
+pub extern "C" fn tcscrc_simple_len() -> usize {
+    SIMPLES.len()
+}
+
+/// A simple checksum, by its place.
+///
+/// # Arguments
+///
+/// * `index` - Its place, from 0.
+///
+/// # Returns
+///
+/// The checksum, or null past the last.
+#[no_mangle]
+pub extern "C" fn tcscrc_simple_at(index: usize) -> *const tcscrc_simple {
+    SIMPLES
+        .get(index)
+        .map_or(core::ptr::null(), |(simple, _)| core::ptr::from_ref(simple))
+}
+
+/// Finds a simple checksum by its name, in any case, with or without its
+/// punctuation.
+///
+/// # Arguments
+///
+/// * `name` - The name, a C string.
+///
+/// # Returns
+///
+/// The checksum, or null where there is none of that name, or `name` is
+/// null or not UTF-8.
+#[no_mangle]
+pub unsafe extern "C" fn tcscrc_find_simple(
+    name: *const c_char,
+) -> *const tcscrc_simple {
+    if name.is_null() {
+        return core::ptr::null();
+    }
+    // SAFETY: the caller gives a C string, as the header says.
+    let Ok(name) = unsafe { CStr::from_ptr(name) }.to_str() else {
+        return core::ptr::null();
+    };
+    tcscrc::find_simple(name)
+        .and_then(|found| SIMPLE.iter().position(|s| core::ptr::eq(s, found)))
+        .map_or(core::ptr::null(), |i| tcscrc_simple_at(i))
+}
+
+/// A simple checksum's name.
+///
+/// # Arguments
+///
+/// * `simple` - The checksum.
+///
+/// # Returns
+///
+/// The name, a C string the library keeps; null for a null checksum.
+#[no_mangle]
+pub unsafe extern "C" fn tcscrc_simple_name(
+    simple: *const tcscrc_simple,
+) -> *const c_char {
+    // SAFETY: as simple_of says.
+    unsafe { simple.as_ref() }
+        .and_then(|s| SIMPLES.get(s.index))
+        .map_or(core::ptr::null(), |(_, name)| name.as_ptr())
+}
+
+/// How a simple checksum combines the bytes.
+///
+/// # Arguments
+///
+/// * `simple` - The checksum.
+///
+/// # Returns
+///
+/// `TCSCRC_SUM` or `TCSCRC_XOR`; `TCSCRC_SUM` for a null checksum.
+#[no_mangle]
+pub unsafe extern "C" fn tcscrc_simple_combine(
+    simple: *const tcscrc_simple,
+) -> tcscrc_combine {
+    match simple_of(simple).map(|s| s.combine) {
+        Some(Combine::Xor) => tcscrc_combine::TCSCRC_XOR,
+        _ => tcscrc_combine::TCSCRC_SUM,
+    }
+}
+
+/// How many bits a simple checksum keeps.
+///
+/// # Arguments
+///
+/// * `simple` - The checksum.
+///
+/// # Returns
+///
+/// 8, 16 or 32; 0 for a null checksum.
+#[no_mangle]
+pub unsafe extern "C" fn tcscrc_simple_width(
+    simple: *const tcscrc_simple,
+) -> u8 {
+    simple_of(simple).map_or(0, |s| s.width)
+}
+
+/// Goes on computing a simple checksum of bytes that arrive in pieces, or
+/// computes it of the first.
+///
+/// # Arguments
+///
+/// * `simple` - The checksum.
+/// * `so_far` - The checksum of the pieces before; 0 for the first.
+/// * `data`   - The next piece; may be null where `len` is 0.
+/// * `len`    - How many bytes.
+/// * `out`    - Where the checksum of every piece so far goes.
+///
+/// # Returns
+///
+/// `TCSCRC_OK`, or `TCSCRC_NULL`.
+#[no_mangle]
+pub unsafe extern "C" fn tcscrc_simple_update(
+    simple: *const tcscrc_simple,
+    so_far: tcscrc_u128,
+    data: *const u8,
+    len: usize,
+    out: *mut tcscrc_u128,
+) -> tcscrc_status {
+    // SAFETY: each is null or the caller's, as the header says.
+    let (Some(simple), Some(data), Some(out)) =
+        (simple_of(simple), unsafe { bytes(data, len) }, unsafe {
+            out.as_mut()
+        })
+    else {
+        return tcscrc_status::TCSCRC_NULL;
+    };
+    *out = simple.update(so_far.into(), data).into();
+    tcscrc_status::TCSCRC_OK
+}
 
 /// A CRC ready to compute, which C sees only through a pointer.
 pub struct tcscrc_crc {
@@ -735,6 +922,18 @@ pub unsafe extern "C" fn tcscrc_get(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// The simple checksums as C has them are tcscrc's, in its order.
+    #[test]
+    fn the_simple_names_are_tcscrcs() {
+        assert_eq!(SIMPLES.len(), SIMPLE.len());
+        for (i, ((simple, name), real)) in
+            SIMPLES.iter().zip(SIMPLE).enumerate()
+        {
+            assert_eq!(simple.index, i);
+            assert_eq!(name.to_str(), Ok(real.name));
+        }
+    }
 
     /// The C names are tcscrc's, in the same order, aliases and all.
     #[test]

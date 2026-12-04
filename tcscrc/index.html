@@ -264,6 +264,12 @@ case and everything but letters and digits.</li>
 <li><code>Crc</code>: a table-driven CRC, one byte a step, for any width
 from 1 to 128; <code>Crc::new</code> is a <code>const fn</code>.</li>
 <li><code>Digest</code>: a CRC over data that arrives in pieces.</li>
+<li><code>SIMPLE</code> and <code>find_simple</code>: the checksums that
+are not CRCs, the sum of the bytes (<code>SUM-8</code>,
+<code>SUM-16</code>, <code>SUM-32</code>) and their exclusive or
+(<code>XOR-8</code>).</li>
+<li><code>Checksum::named</code>: a CRC or a simple checksum, by any of
+its names.</li>
 <li><code>put</code> and <code>get</code>: a CRC as bytes, in either
 order.</li>
 </ul>

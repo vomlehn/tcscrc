@@ -260,7 +260,10 @@ parametrised CRC algorithms</a>, 113 of them, each found by its name or
 any of its aliases in any case, with or without its punctuation:
 <code>CRC-16/IBM-3740</code>, <code>crc16_ibm_3740</code> and
 <code>CRC-16/CCITT-FALSE</code> are one algorithm. Any other CRC is
-stated by its parameters, in the Rocksoft model the catalogue uses.</p>
+stated by its parameters, in the Rocksoft model the catalogue uses.
+Beside them are the simple checksums that are not CRCs, by name too: the
+sum of the bytes (<code>SUM-8</code>, <code>SUM-16</code>,
+<code>SUM-32</code>) and their exclusive or (<code>XOR-8</code>).</p>
 <div class="sourceCode" id="cb1"><pre
 class="sourceCode rust"><code class="sourceCode rust"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">let</span> kermit <span class="op">=</span> <span class="pp">tcscrc::</span>find(<span class="st">&quot;CRC-16/CCITT&quot;</span>)<span class="op">.</span>expect(<span class="st">&quot;an alias of KERMIT&quot;</span>)<span class="op">;</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">let</span> crc <span class="op">=</span> <span class="pp">tcscrc::Crc::</span>new(kermit<span class="op">.</span>params)<span class="op">;</span></span>

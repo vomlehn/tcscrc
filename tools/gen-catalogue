@@ -160,14 +160,17 @@ def against(found):
         "        let theirs = $theirs;\n",
         "        assert_eq!(ours.name, $name);\n",
         "        assert_eq!(ours.params.width, theirs.width, $name);\n",
-        "        assert_eq!(ours.params.poly, u128::from(theirs.poly), $name);\n",
-        "        assert_eq!(ours.params.init, u128::from(theirs.init), $name);\n",
+        "        assert_eq!(ours.params.poly, u128::from(theirs.poly), "
+        "$name);\n",
+        "        assert_eq!(ours.params.init, u128::from(theirs.init), "
+        "$name);\n",
         "        assert_eq!(ours.params.refin, theirs.refin, $name);\n",
         "        assert_eq!(ours.params.refout, theirs.refout, $name);\n",
         "        assert_eq!(ours.params.xorout, u128::from(theirs.xorout), "
         "$name);\n",
         "        assert_eq!(ours.check, u128::from(theirs.check), $name);\n",
-        "        assert_eq!(ours.residue, u128::from(theirs.residue), $name);\n",
+        "        assert_eq!(ours.residue, u128::from(theirs.residue), "
+        "$name);\n",
         "    }};\n",
         "}\n\n",
         "/// Every algorithm is the same as crc-catalog's, and there are as "

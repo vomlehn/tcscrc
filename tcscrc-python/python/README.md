@@ -29,6 +29,9 @@ C and C++ do. Each wheel serves every Python from 3.10 on.
   wrong with one that is not.
 - `Crc(params or name)`: `checksum(data)`, and `digest()` for data in
   pieces.
+- `Simple(name)`: the checksums that are not CRCs, the sum of the bytes
+  (`SUM-8`, `SUM-16`, `SUM-32`) and their exclusive or (`XOR-8`);
+  `simple()`: all four.
 - `put(value, order, n)` and `get(order, data)`: a CRC as bytes.
 
 See the [user guide](https://vomlehn.github.io/tcscrc/docs/tcscrc.html) and

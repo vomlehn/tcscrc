@@ -26,7 +26,8 @@ Filters = [
 	# default, and not the old SysV one as well.
 	' missing-hash-section /opt/tcs/lib/libtcscrc-c\.so\.',
 	# Words of the trade that rpmlint's dictionary does not have.
-	" spelling-error \\('(config|reveng|catalogue|parametrised|tcspecial|expectb)',",
+	" spelling-error \\('(config|reveng|catalogue)',",
+	" spelling-error \\('(parametrised|tcspecial|expectb)',",
 	# The packages are not signed.
 	' no-signature',
 	# python-base is openSUSE's name; the package uses Fedora's python3

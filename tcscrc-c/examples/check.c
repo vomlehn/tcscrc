@@ -1,7 +1,8 @@
 /*
  * What tcscrc-c gives, as C uses it: an algorithm found by an alias, its
  * check value computed whole and in pieces, a CRC of one's own, a refused
- * one, and a value written in both orders. examples/check.cpp prints the
+ * one, a value written in both orders, and the simple checksums.
+ * examples/check.cpp prints the
  * same lines through the C++ class; tests/c_and_cpp.rs runs both and
  * compares them with what it expects.
  */
@@ -86,6 +87,27 @@ int main(void)
 	if (tcscrc_put(got, TCSCRC_LITTLE, bytes, 3))
 		return 1;
 	printf("little %02x %02x %02x\n", bytes[0], bytes[1], bytes[2]);
-	printf("unknown %s\n", tcscrc_find("CRC-99/NOTHING") ? "found" : "none");
+	printf("unknown %s\n",
+	       tcscrc_find("CRC-99/NOTHING") ? "found" : "none");
+
+	/* The simple checksums: one found by name, its check in two pieces. */
+	{
+		const tcscrc_simple *sum = tcscrc_find_simple("sum16");
+		tcscrc_u128 zero = {0, 0};
+
+		int xor = tcscrc_simple_combine(sum) == TCSCRC_XOR;
+
+		printf("simple %zu, %s, %u bits, %s\n", tcscrc_simple_len(),
+		       tcscrc_simple_name(sum), tcscrc_simple_width(sum),
+		       xor ? "xor" : "sum");
+		if (tcscrc_simple_update(sum, zero, nine, 4, &got) ||
+		    tcscrc_simple_update(sum, got, nine + 4, 5, &got))
+			return 1;
+		show("sum", got);
+		sum = tcscrc_find_simple("XOR-8");
+		if (tcscrc_simple_update(sum, zero, nine, 9, &got))
+			return 1;
+		show("xor", got);
+	}
 	return 0;
 }

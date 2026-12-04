@@ -11,7 +11,9 @@ What tcscrc Is
 tcscrc computes CRCs: every algorithm of Greg Cook's `catalogue of
 parametrised CRC algorithms <https://reveng.sourceforge.io/crc-catalogue/>`__,
 found by its name or by any of its aliases, and any other CRC stated by its
-parameters, of any width from 1 to 128 bits.
+parameters, of any width from 1 to 128 bits. Beside them it has the simple
+checksums that are not CRCs: the sum of the bytes and their exclusive or
+(see `The Simple Checksums`_).
 
 It is one library, written in Rust, with bridges to it for C and C++ and for
 Python, so that a CRC computed in any of the four languages is computed by
@@ -140,6 +142,30 @@ Every algorithm's *check value* is its CRC of the nine ASCII bytes
 program, can be compared with tcscrc's by computing both over those nine
 bytes: if they differ, the two are not the same CRC.
 
+The Simple Checksums
+--------------------
+Some devices check a frame with no CRC, only the sum of its bytes or their
+exclusive or (an XOR, which some call a longitudinal redundancy check).
+tcscrc has these too, named as the CRCs are and found the same way, in any
+case and with or without the hyphen:
+
+========  ==================================================  ===========
+Name      What it is                                          Check value
+========  ==================================================  ===========
+SUM-8     the sum of the bytes, its low 8 bits                0xdd
+SUM-16    the sum of the bytes, its low 16 bits               0x01dd
+SUM-32    the sum of the bytes, its low 32 bits               0x000001dd
+XOR-8     the exclusive or of the bytes                       0x31
+========  ==================================================  ===========
+
+The check value is each one's result for ``123456789``, as a CRC's is. No
+simple checksum's name is a CRC's, so where a configuration or a program
+takes the name of either -- a tcspecial framing node's ``checksum``, Rust's
+``Checksum::named`` -- one name says which.
+
+Neither finds what a CRC finds: two bytes swapped give the same sum, and two
+errors in the same bit give the same XOR. Use one only where a device does.
+
 Installing
 ==========
 tcscrc is delivered four ways. Choose the one for the language you work in.
@@ -231,6 +257,18 @@ in ``static`` items and make nothing as it starts:
 in either order, ``Order::Big`` (most significant byte first) or
 ``Order::Little``; ``Params::bytes`` says how many bytes a CRC takes.
 
+The simple checksums are ``tcscrc::SIMPLE``, found by
+``tcscrc::find_simple``; ``Simple::update`` goes on from the checksum of the
+pieces before. ``tcscrc::Checksum::named`` finds either kind by name, and
+computes either:
+
+.. code-block:: rust
+
+   let sum = tcscrc::find_simple("sum8").expect("a simple checksum");
+   assert_eq!(sum.checksum(b"123456789"), 0xdd);
+   let either = tcscrc::Checksum::named("XOR-8").expect("a checksum");
+   assert_eq!((either.bytes(), either.checksum(b"123456789")), (1, 0x31));
+
 The crate's API documentation is on `docs.rs <https://docs.rs/tcscrc>`__.
 
 Using It from C and C++
@@ -286,6 +324,17 @@ a name:
    if (!crc.ok() || crc.checksum(data, len, value))
            return 1;
 
+The simple checksums are found by ``tcscrc_find_simple`` and computed by
+``tcscrc_simple_update``, given 0 as the checksum so far for the first piece;
+nothing need be freed, since the library keeps them. In C++,
+``tcscrc::Simple``:
+
+.. code-block:: cpp
+
+   tcscrc::Simple sum("SUM-16");
+   if (!sum.ok() || sum.checksum(data, len, value))
+           return 1;
+
 The header is the documentation of every function, in Doxygen comments.
 
 Using It from Python
@@ -307,8 +356,12 @@ Using It from Python
 
    tcscrc.put(0x29B1, "big", 2)           # b')\xb1'
 
+   xor = tcscrc.Simple("xor8")            # SUM-8, SUM-16, SUM-32, XOR-8
+   print(hex(xor.checksum(b"123456789"))) # 0x31
+
 ``tcscrc.ParamsError``, a ``ValueError``, says what is wrong with parameters
-that describe no CRC. ``tcscrc.catalogue()`` is every algorithm. Python
+that describe no CRC. ``tcscrc.catalogue()`` is every algorithm, and
+``tcscrc.simple()`` every simple checksum. Python
 calls the Rust library through the extension module ``tcscrc._native``:
 ``help(tcscrc)`` documents each.
 

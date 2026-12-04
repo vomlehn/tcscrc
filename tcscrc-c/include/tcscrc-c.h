@@ -83,6 +83,14 @@ typedef enum tcscrc_order {
 	TCSCRC_LITTLE = 1
 } tcscrc_order;
 
+/** How a simple checksum combines the bytes. */
+typedef enum tcscrc_combine {
+	/** Adds them, keeping the low bits of the sum. */
+	TCSCRC_SUM = 0,
+	/** Combines them by exclusive or. */
+	TCSCRC_XOR = 1
+} tcscrc_combine;
+
 /** The parameters of a CRC, in the Rocksoft model. */
 typedef struct tcscrc_params {
 	/** The width in bits, 1 to 128. */
@@ -101,6 +109,9 @@ typedef struct tcscrc_params {
 
 /** An algorithm of the catalogue; the library keeps it. */
 typedef struct tcscrc_algorithm tcscrc_algorithm;
+
+/** A simple checksum, the sum or the XOR of the bytes; the library keeps it. */
+typedef struct tcscrc_simple tcscrc_simple;
 
 /** A CRC ready to compute, made by tcscrc_crc_new(). */
 typedef struct tcscrc_crc tcscrc_crc;
@@ -295,6 +306,69 @@ tcscrc_status tcscrc_put(tcscrc_u128 value, tcscrc_order order,
 tcscrc_status tcscrc_get(tcscrc_order order, const uint8_t *data,
 			 size_t len, tcscrc_u128 *out);
 
+/**
+ * How many simple checksums there are: SUM-8, SUM-16, SUM-32 and XOR-8.
+ *
+ * @return The number.
+ */
+size_t tcscrc_simple_len(void);
+
+/**
+ * A simple checksum, by its place.
+ *
+ * @param index Its place, from 0.
+ * @return The checksum, or NULL past the last.
+ */
+const tcscrc_simple *tcscrc_simple_at(size_t index);
+
+/**
+ * Finds a simple checksum by its name, in any case, with or without its
+ * punctuation: "SUM-8", "sum8".
+ *
+ * @param name The name.
+ * @return The checksum, or NULL where there is none of that name.
+ */
+const tcscrc_simple *tcscrc_find_simple(const char *name);
+
+/**
+ * A simple checksum's name.
+ *
+ * @param simple The checksum.
+ * @return The name, which the library keeps; NULL for NULL.
+ */
+const char *tcscrc_simple_name(const tcscrc_simple *simple);
+
+/**
+ * How a simple checksum combines the bytes.
+ *
+ * @param simple The checksum.
+ * @return TCSCRC_SUM or TCSCRC_XOR; TCSCRC_SUM for NULL.
+ */
+tcscrc_combine tcscrc_simple_combine(const tcscrc_simple *simple);
+
+/**
+ * How many bits a simple checksum keeps.
+ *
+ * @param simple The checksum.
+ * @return 8, 16 or 32; 0 for NULL.
+ */
+uint8_t tcscrc_simple_width(const tcscrc_simple *simple);
+
+/**
+ * Goes on computing a simple checksum of bytes that arrive in pieces, or
+ * computes it of the first: give 0 as so_far for the first piece.
+ *
+ * @param simple The checksum.
+ * @param so_far The checksum of the pieces before.
+ * @param data   The next piece; may be NULL where len is 0.
+ * @param len    How many bytes.
+ * @param out    Where the checksum of every piece so far goes.
+ * @return TCSCRC_OK, or TCSCRC_NULL.
+ */
+tcscrc_status tcscrc_simple_update(const tcscrc_simple *simple,
+				   tcscrc_u128 so_far, const uint8_t *data,
+				   size_t len, tcscrc_u128 *out);
+
 #ifdef __cplusplus
 } /* extern "C" */
 
@@ -420,6 +494,90 @@ private:
 	tcscrc_crc *crc_ = nullptr;
 	/** Why it was not made, or TCSCRC_OK. */
 	tcscrc_status status_ = TCSCRC_NULL;
+};
+
+/**
+ * A simple checksum, the sum or the XOR of the bytes. The library keeps
+ * them, so this holds only a pointer, and may be copied freely. Check ok()
+ * after making one by name.
+ */
+class Simple {
+public:
+	/**
+	 * Finds a simple checksum by its name.
+	 *
+	 * @param name The name, such as "SUM-8" or "xor8".
+	 */
+	explicit Simple(const char *name) : simple_(tcscrc_find_simple(name))
+	{
+	}
+
+	/**
+	 * Whether one of that name was found.
+	 *
+	 * @return True if it computes.
+	 */
+	bool ok() const { return simple_ != nullptr; }
+
+	/**
+	 * Its name.
+	 *
+	 * @return The name; NULL where none was found.
+	 */
+	const char *name() const { return tcscrc_simple_name(simple_); }
+
+	/**
+	 * How many bits it keeps.
+	 *
+	 * @return 8, 16 or 32; 0 where none was found.
+	 */
+	uint8_t width() const { return tcscrc_simple_width(simple_); }
+
+	/**
+	 * How it combines the bytes.
+	 *
+	 * @return TCSCRC_SUM or TCSCRC_XOR.
+	 */
+	tcscrc_combine combine() const
+	{
+		return tcscrc_simple_combine(simple_);
+	}
+
+	/**
+	 * The checksum of some bytes.
+	 *
+	 * @param data The bytes.
+	 * @param len  How many.
+	 * @param out  Where the checksum goes.
+	 * @return TCSCRC_OK, or TCSCRC_NULL where none was found.
+	 */
+	tcscrc_status checksum(const void *data, size_t len,
+			       tcscrc_u128 &out) const
+	{
+		tcscrc_u128 zero = {0, 0};
+		return update(zero, data, len, out);
+	}
+
+	/**
+	 * Goes on computing the checksum of bytes that arrive in pieces.
+	 *
+	 * @param so_far The checksum of the pieces before; 0 for the first.
+	 * @param data   The next piece.
+	 * @param len    How many bytes.
+	 * @param out    Where the checksum of every piece so far goes.
+	 * @return TCSCRC_OK, or TCSCRC_NULL where none was found.
+	 */
+	tcscrc_status update(tcscrc_u128 so_far, const void *data, size_t len,
+			     tcscrc_u128 &out) const
+	{
+		return tcscrc_simple_update(
+			simple_, so_far, static_cast<const uint8_t *>(data),
+			len, &out);
+	}
+
+private:
+	/** The checksum, or null where none of the name was found. */
+	const tcscrc_simple *simple_;
 };
 
 } /* namespace tcscrc */

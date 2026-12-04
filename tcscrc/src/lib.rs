@@ -23,6 +23,10 @@
 //! assert_eq!(crc.checksum(b"123456789"), kermit.check);
 //! ```
 //!
+//! [`SIMPLE`] is the checksums that are not CRCs: the sum of the bytes, of
+//! 8, 16 or 32 bits, and their exclusive or. A [`Checksum`] is either kind,
+//! and [`Checksum::named`] finds one by any name of either.
+//!
 //! # For flight software
 //!
 //! Nothing here allocates, and the crate is `no_std`. A [`Crc`] is a
@@ -43,6 +47,12 @@
 mod catalogue;
 
 pub use catalogue::CATALOGUE;
+
+// The sum and the exclusive or of the bytes, which are not CRCs but are
+// named and found beside them.
+mod simple;
+
+pub use simple::{find_simple, Combine, Simple, SIMPLE};
 
 /// The parameters of a CRC, in the Rocksoft model.
 ///
@@ -325,6 +335,74 @@ pub fn find(name: &str) -> Option<&'static Algorithm> {
         same_name(algorithm.name, name)
             || algorithm.aliases.iter().any(|alias| same_name(alias, name))
     })
+}
+
+/// Any checksum this crate computes: a CRC, or a simple checksum.
+///
+/// What a caller holds when a person names the checksum, and either kind
+/// may be named.
+// A CRC's table is in the value, 4 KiB, where a simple checksum is a
+// pointer: the crate has no allocator to box it with, and a checksum is
+// made once, as a program starts, and kept, so its size costs nothing
+// later.
+#[allow(clippy::large_enum_variant)]
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Checksum {
+    /// A CRC, ready to compute.
+    Crc(Crc),
+    /// The sum or the exclusive or of the bytes.
+    Simple(&'static Simple),
+}
+
+impl Checksum {
+    /// Finds a checksum by any of its names: a CRC of the catalogue by its
+    /// name or an alias, or a simple checksum by its name, compared as
+    /// [`same_name`] compares them. No name is both.
+    ///
+    /// # Arguments
+    ///
+    /// * `name` - What was written, such as `CRC-16/KERMIT` or `sum8`.
+    ///
+    /// # Returns
+    ///
+    /// The checksum, its CRC's table made, or `None` where nothing has that
+    /// name.
+    #[must_use]
+    pub fn named(name: &str) -> Option<Checksum> {
+        find(name)
+            .map(|algorithm| Checksum::Crc(Crc::new(algorithm.params)))
+            .or_else(|| find_simple(name).map(Checksum::Simple))
+    }
+
+    /// How many bytes the checksum is written in.
+    ///
+    /// # Returns
+    ///
+    /// A CRC's width in bytes, rounded up, or a simple checksum's.
+    #[must_use]
+    pub fn bytes(&self) -> usize {
+        match self {
+            Checksum::Crc(crc) => crc.params().bytes(),
+            Checksum::Simple(simple) => simple.bytes(),
+        }
+    }
+
+    /// Computes the checksum of some bytes.
+    ///
+    /// # Arguments
+    ///
+    /// * `data` - The bytes.
+    ///
+    /// # Returns
+    ///
+    /// The checksum.
+    #[must_use]
+    pub fn checksum(&self, data: &[u8]) -> u128 {
+        match self {
+            Checksum::Crc(crc) => crc.checksum(data),
+            Checksum::Simple(simple) => simple.checksum(data),
+        }
+    }
 }
 
 /// A CRC ready to compute: its parameters and the table it computes a byte
@@ -656,16 +734,39 @@ mod tests {
             find("XMODEM").map(|a| a.name),
             find("xmodem").map(|a| a.name)
         );
+        // The simple checksums' names among them: no name is both.
         let every = || {
             CATALOGUE
                 .iter()
                 .flat_map(|a| core::iter::once(&a.name).chain(a.aliases))
+                .chain(SIMPLE.iter().map(|s| &s.name))
         };
         for (i, one) in every().enumerate() {
             for other in every().skip(i + 1) {
                 assert!(!same_name(one, other), "{one} and {other}");
             }
         }
+    }
+
+    /// The simple checksums give their check values, found by any spelling
+    /// of their names, whole and in pieces, and a name finds either kind.
+    #[test]
+    fn simple_checksums_give_their_checks() {
+        for simple in SIMPLE {
+            assert_eq!(simple.checksum(b"123456789"), simple.check);
+            let pieces = simple.update(simple.update(0, b"1234"), b"56789");
+            assert_eq!(pieces, simple.check, "{}", simple.name);
+        }
+        assert_eq!(find_simple("sum8").map(|s| s.name), Some("SUM-8"));
+        assert_eq!(find_simple("Xor_8").map(|s| s.name), Some("XOR-8"));
+        // A sum keeps only its width: 0xff and 0x02 make 0x01 in eight bits.
+        assert_eq!(find_simple("SUM-8").unwrap().checksum(&[0xff, 2]), 1);
+        assert_eq!(find_simple("SUM-16").unwrap().checksum(&[0xff, 2]), 0x101);
+        let sum = Checksum::named("sum-16").unwrap();
+        assert_eq!((sum.bytes(), sum.checksum(b"123456789")), (2, 0x1dd));
+        let kermit = Checksum::named("crc-16/ccitt").unwrap();
+        assert_eq!(kermit.checksum(b"123456789"), 0x2189);
+        assert!(Checksum::named("SUM-12").is_none());
     }
 
     /// Parameters out of range are refused, each with its own reason.

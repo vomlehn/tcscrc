@@ -244,6 +244,114 @@ fn catalogue() -> Vec<Algorithm> {
         .collect()
 }
 
+/// A simple checksum: the sum or the exclusive or of the bytes.
+#[pyclass(frozen, module = "tcscrc")]
+struct Simple {
+    /// The crate's checksum.
+    inner: &'static tcscrc::Simple,
+}
+
+#[pymethods]
+impl Simple {
+    /// A simple checksum, by its name.
+    ///
+    /// # Arguments
+    ///
+    /// * `name` - The name: `SUM-8`, `SUM-16`, `SUM-32` or `XOR-8`, in any
+    ///            case, with or without its hyphen.
+    ///
+    /// # Returns
+    ///
+    /// The checksum.
+    ///
+    /// # Errors
+    ///
+    /// `ValueError` for a name no simple checksum has.
+    #[new]
+    fn new(name: &str) -> PyResult<Simple> {
+        tcscrc::find_simple(name)
+            .map(|inner| Simple { inner })
+            .ok_or_else(|| {
+                PyValueError::new_err(format!(
+                    "there is no simple checksum called {name:?}: there \
+                     are SUM-8, SUM-16, SUM-32 and XOR-8"
+                ))
+            })
+    }
+
+    /// Its name.
+    #[getter]
+    fn name(&self) -> &'static str {
+        self.inner.name
+    }
+
+    /// How it combines the bytes: `sum` or `xor`.
+    #[getter]
+    fn combine(&self) -> &'static str {
+        match self.inner.combine {
+            tcscrc::Combine::Sum => "sum",
+            tcscrc::Combine::Xor => "xor",
+        }
+    }
+
+    /// How many bits it keeps.
+    #[getter]
+    fn width(&self) -> u8 {
+        self.inner.width
+    }
+
+    /// Its checksum of the nine bytes `123456789`.
+    #[getter]
+    fn check(&self) -> u128 {
+        self.inner.check
+    }
+
+    /// The checksum of some bytes, or of these and the pieces before.
+    ///
+    /// # Arguments
+    ///
+    /// * `data`   - The bytes, or anything with the buffer protocol.
+    /// * `so_far` - The checksum of the pieces before; 0 for none.
+    ///
+    /// # Returns
+    ///
+    /// The checksum.
+    ///
+    /// # Errors
+    ///
+    /// `TypeError` for what has no buffer protocol.
+    #[pyo3(signature = (data, so_far = 0))]
+    fn checksum(
+        &self,
+        data: &Bound<'_, PyAny>,
+        so_far: u128,
+    ) -> PyResult<u128> {
+        Ok(self.inner.update(so_far, &bytes_of(data)?))
+    }
+
+    /// The checksum, by name.
+    ///
+    /// # Returns
+    ///
+    /// The words.
+    fn __repr__(&self) -> String {
+        format!("tcscrc.Simple({:?})", self.inner.name)
+    }
+}
+
+/// Every simple checksum, in tcscrc's order.
+///
+/// # Returns
+///
+/// The checksums.
+#[pyfunction]
+fn simple() -> Vec<Simple> {
+    tcscrc::SIMPLE
+        .iter()
+        .map(|inner| Simple { inner })
+        .collect()
+}
+
 /// A CRC ready to compute.
 #[pyclass(frozen, module = "tcscrc")]
 struct Crc {
@@ -465,6 +573,8 @@ fn native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<Algorithm>()?;
     m.add_class::<Crc>()?;
     m.add_class::<Digest>()?;
+    m.add_class::<Simple>()?;
+    m.add_function(wrap_pyfunction!(simple, m)?)?;
     m.add_function(wrap_pyfunction!(find, m)?)?;
     m.add_function(wrap_pyfunction!(catalogue, m)?)?;
     m.add_function(wrap_pyfunction!(put, m)?)?;

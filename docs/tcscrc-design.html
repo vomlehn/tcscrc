@@ -371,20 +371,21 @@ ul.auto-toc {
 <li><a class="reference internal" href="#requirements" id="toc-entry-2">Requirements</a><ul>
 <li><a class="reference internal" href="#one-implementation" id="toc-entry-3">One implementation</a></li>
 <li><a class="reference internal" href="#every-crc" id="toc-entry-4">Every CRC</a></li>
-<li><a class="reference internal" href="#names" id="toc-entry-5">Names</a></li>
-<li><a class="reference internal" href="#flight-software" id="toc-entry-6">Flight software</a></li>
-<li><a class="reference internal" href="#c-and-c" id="toc-entry-7">C and C++</a></li>
-<li><a class="reference internal" href="#python" id="toc-entry-8">Python</a></li>
-<li><a class="reference internal" href="#delivery" id="toc-entry-9">Delivery</a></li>
+<li><a class="reference internal" href="#the-simple-checksums" id="toc-entry-5">The simple checksums</a></li>
+<li><a class="reference internal" href="#names" id="toc-entry-6">Names</a></li>
+<li><a class="reference internal" href="#flight-software" id="toc-entry-7">Flight software</a></li>
+<li><a class="reference internal" href="#c-and-c" id="toc-entry-8">C and C++</a></li>
+<li><a class="reference internal" href="#python" id="toc-entry-9">Python</a></li>
+<li><a class="reference internal" href="#delivery" id="toc-entry-10">Delivery</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#how-it-works" id="toc-entry-10">How It Works</a><ul>
-<li><a class="reference internal" href="#the-register" id="toc-entry-11">The register</a></li>
-<li><a class="reference internal" href="#a-digest-s-state" id="toc-entry-12">A digest's state</a></li>
-<li><a class="reference internal" href="#the-catalogue" id="toc-entry-13">The catalogue</a></li>
+<li><a class="reference internal" href="#how-it-works" id="toc-entry-11">How It Works</a><ul>
+<li><a class="reference internal" href="#the-register" id="toc-entry-12">The register</a></li>
+<li><a class="reference internal" href="#a-digest-s-state" id="toc-entry-13">A digest's state</a></li>
+<li><a class="reference internal" href="#the-catalogue" id="toc-entry-14">The catalogue</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#where-it-is-used" id="toc-entry-14">Where It Is Used</a></li>
+<li><a class="reference internal" href="#where-it-is-used" id="toc-entry-15">Where It Is Used</a></li>
 </ul>
 </div>
 <div class="section" id="what-it-is-for">
@@ -450,13 +451,30 @@ check value does not cover.</p>
 </dd>
 </dl>
 </div>
+<div class="section" id="the-simple-checksums">
+<h2><a class="toc-backref" href="#toc-entry-5">The simple checksums</a></h2>
+<dl class="docutils">
+<dt>Requirement</dt>
+<dd><p class="first">Beside the CRCs, the sum of the bytes in 8, 16 and 32 bits and their
+exclusive or in 8 are in <tt class="docutils literal"><span class="pre">tcscrc::SIMPLE</span></tt>, named <tt class="docutils literal"><span class="pre">SUM-8</span></tt>,
+<tt class="docutils literal"><span class="pre">SUM-16</span></tt>, <tt class="docutils literal"><span class="pre">SUM-32</span></tt> and <tt class="docutils literal"><span class="pre">XOR-8</span></tt>, each with its check value, which a
+test holds them to. <tt class="docutils literal"><span class="pre">tcscrc::Checksum</span></tt> is either kind, and
+<tt class="docutils literal"><span class="pre">Checksum::named</span></tt> finds either by any name, the CRCs first.</p>
+<p class="last">Why: some devices check their frames with a sum or an XOR and no CRC,
+and a configuration naming the checksum a device uses should name either
+kind the one way. They are not put in the catalogue's table, which holds
+only the catalogue's algorithms and is generated from it.</p>
+</dd>
+</dl>
+</div>
 <div class="section" id="names">
-<h2><a class="toc-backref" href="#toc-entry-5">Names</a></h2>
+<h2><a class="toc-backref" href="#toc-entry-6">Names</a></h2>
 <dl class="docutils">
 <dt>Requirement</dt>
 <dd><p class="first">An algorithm is found by its name or any of its aliases, comparing only
-letters and digits and ignoring case. No two names of the catalogue are
-the same name when compared so, and a test checks every pair.</p>
+letters and digits and ignoring case. No two names of the catalogue and
+the simple checksums are the same name when compared so, and a test
+checks every pair.</p>
 <p class="last">Why: a configuration's author writes the name they know, in the case and
 punctuation they remember -- <tt class="docutils literal"><span class="pre">CRC-32C</span></tt>, <tt class="docutils literal">crc32c</tt>, <tt class="docutils literal">crc16_kermit</tt>,
 which is how expectb's scripts spelled them -- and a lookup that missed
@@ -465,14 +483,15 @@ much is safe only while it never makes two algorithms one, which is what
 the test holds it to.</p>
 </dd>
 <dt>Requirement</dt>
-<dd><p class="first">The aliases are the catalogue's, and no others.</p>
+<dd><p class="first">The aliases are the catalogue's, and no others. The simple checksums
+have none.</p>
 <p class="last">Why: the catalogue is the one authority on what a name means; a TCS
 alias of its own would be a name nobody else uses the same way.</p>
 </dd>
 </dl>
 </div>
 <div class="section" id="flight-software">
-<h2><a class="toc-backref" href="#toc-entry-6">Flight software</a></h2>
+<h2><a class="toc-backref" href="#toc-entry-7">Flight software</a></h2>
 <dl class="docutils">
 <dt>Requirement</dt>
 <dd><p class="first">The <tt class="docutils literal">tcscrc</tt> crate is <tt class="docutils literal">no_std</tt> and allocates nothing. A <tt class="docutils literal">Crc</tt> can
@@ -492,7 +511,7 @@ digest changes with each update.</dd>
 </dl>
 </div>
 <div class="section" id="c-and-c">
-<h2><a class="toc-backref" href="#toc-entry-7">C and C++</a></h2>
+<h2><a class="toc-backref" href="#toc-entry-8">C and C++</a></h2>
 <dl class="docutils">
 <dt>Requirement</dt>
 <dd><p class="first">C and C++ include one header, <tt class="docutils literal"><span class="pre">tcscrc-c.h</span></tt>, which serves both: the C
@@ -510,7 +529,7 @@ built against the old header would no longer work.</dd>
 </dl>
 </div>
 <div class="section" id="python">
-<h2><a class="toc-backref" href="#toc-entry-8">Python</a></h2>
+<h2><a class="toc-backref" href="#toc-entry-9">Python</a></h2>
 <dl class="docutils">
 <dt>Requirement</dt>
 <dd>Python uses the crate through an extension module, built with PyO3 for
@@ -519,7 +538,7 @@ from 3.10 on and a wheel needs nothing compiled where it is installed.</dd>
 </dl>
 </div>
 <div class="section" id="delivery">
-<h2><a class="toc-backref" href="#toc-entry-9">Delivery</a></h2>
+<h2><a class="toc-backref" href="#toc-entry-10">Delivery</a></h2>
 <dl class="docutils">
 <dt>Requirement</dt>
 <dd>tcscrc is delivered as the <tt class="docutils literal">tcscrc</tt> crate on crates.io; the <tt class="docutils literal">tcscrc</tt>
@@ -531,9 +550,9 @@ Everything here is operational code, and named as operational code is:
 </div>
 </div>
 <div class="section" id="how-it-works">
-<h1><a class="toc-backref" href="#toc-entry-10">How It Works</a></h1>
+<h1><a class="toc-backref" href="#toc-entry-11">How It Works</a></h1>
 <div class="section" id="the-register">
-<h2><a class="toc-backref" href="#toc-entry-11">The register</a></h2>
+<h2><a class="toc-backref" href="#toc-entry-12">The register</a></h2>
 <p>A CRC is a register of <em>width</em> bits that each bit of the data is shifted
 through. <tt class="docutils literal"><span class="pre">Params::bitwise</span></tt> does exactly that, a bit at a time, and is the
 model the rest is tested against; it is too slow to fly.</p>
@@ -554,7 +573,7 @@ how CRC-12/UMTS comes out right.</p>
 <tt class="docutils literal">const fn</tt>.</p>
 </div>
 <div class="section" id="a-digest-s-state">
-<h2><a class="toc-backref" href="#toc-entry-12">A digest's state</a></h2>
+<h2><a class="toc-backref" href="#toc-entry-13">A digest's state</a></h2>
 <p>A <tt class="docutils literal">Digest</tt> borrows its <tt class="docutils literal">Crc</tt>. A C or Python caller cannot hold a Rust
 borrow between calls, so <tt class="docutils literal"><span class="pre">Digest::state</span></tt> gives the register, and
 <tt class="docutils literal"><span class="pre">Crc::resume</span></tt> takes it up again; the bridges keep the state in the
@@ -562,7 +581,7 @@ caller's <tt class="docutils literal">tcscrc_digest</tt> or <tt class="docutils 
 outside the library.</p>
 </div>
 <div class="section" id="the-catalogue">
-<h2><a class="toc-backref" href="#toc-entry-13">The catalogue</a></h2>
+<h2><a class="toc-backref" href="#toc-entry-14">The catalogue</a></h2>
 <p><tt class="docutils literal"><span class="pre">tools/gen-catalogue</span></tt> reads the catalogue's page of every algorithm and
 writes four files:</p>
 <ul class="simple">
@@ -579,7 +598,7 @@ saved from <a class="reference external" href="https://reveng.sourceforge.io/crc
 </div>
 </div>
 <div class="section" id="where-it-is-used">
-<h1><a class="toc-backref" href="#toc-entry-14">Where It Is Used</a></h1>
+<h1><a class="toc-backref" href="#toc-entry-15">Where It Is Used</a></h1>
 <ul class="simple">
 <li>tcspecial's <tt class="docutils literal">tcsprotocol</tt> names and computes the CRCs a configuration
 states, such as a framing node's checksum, through tcscrc.</li>

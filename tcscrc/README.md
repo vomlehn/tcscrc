@@ -30,6 +30,9 @@ assert_eq!(digest.finish(), 0x29b1);
 - `Crc`: a table-driven CRC, one byte a step, for any width from 1 to 128;
   `Crc::new` is a `const fn`.
 - `Digest`: a CRC over data that arrives in pieces.
+- `SIMPLE` and `find_simple`: the checksums that are not CRCs, the sum of
+  the bytes (`SUM-8`, `SUM-16`, `SUM-32`) and their exclusive or (`XOR-8`).
+- `Checksum::named`: a CRC or a simple checksum, by any of its names.
 - `put` and `get`: a CRC as bytes, in either order.
 
 tcscrc is the CRC of the TCS software, and has bridges for C and C++ and

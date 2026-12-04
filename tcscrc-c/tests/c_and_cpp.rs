@@ -27,6 +27,9 @@ highest term
 big 12 34 56
 little 56 34 12
 unknown none
+simple 4, SUM-16, 16 bits, sum
+sum 0x000000000000000000000000000001dd
+xor 0x00000000000000000000000000000031
 ";
 
 /// This crate's directory.

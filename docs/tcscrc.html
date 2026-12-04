@@ -371,20 +371,21 @@ ul.auto-toc {
 <li><a class="reference internal" href="#naming-a-crc" id="toc-entry-2">Naming a CRC</a><ul>
 <li><a class="reference internal" href="#the-classes" id="toc-entry-3">The classes</a></li>
 <li><a class="reference internal" href="#the-check-value" id="toc-entry-4">The check value</a></li>
+<li><a class="reference internal" href="#the-simple-checksums" id="toc-entry-5">The Simple Checksums</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#installing" id="toc-entry-5">Installing</a><ul>
-<li><a class="reference internal" href="#from-crates-io-for-rust" id="toc-entry-6">From crates.io, for Rust</a></li>
-<li><a class="reference internal" href="#as-a-deb-or-rpm-package-for-c-c-and-python" id="toc-entry-7">As a .deb or .rpm package, for C, C++ and Python</a></li>
-<li><a class="reference internal" href="#from-pypi-for-python-alone" id="toc-entry-8">From PyPI, for Python alone</a></li>
-<li><a class="reference internal" href="#from-the-source" id="toc-entry-9">From the source</a></li>
+<li><a class="reference internal" href="#installing" id="toc-entry-6">Installing</a><ul>
+<li><a class="reference internal" href="#from-crates-io-for-rust" id="toc-entry-7">From crates.io, for Rust</a></li>
+<li><a class="reference internal" href="#as-a-deb-or-rpm-package-for-c-c-and-python" id="toc-entry-8">As a .deb or .rpm package, for C, C++ and Python</a></li>
+<li><a class="reference internal" href="#from-pypi-for-python-alone" id="toc-entry-9">From PyPI, for Python alone</a></li>
+<li><a class="reference internal" href="#from-the-source" id="toc-entry-10">From the source</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#using-it-from-rust" id="toc-entry-10">Using It from Rust</a></li>
-<li><a class="reference internal" href="#using-it-from-c-and-c" id="toc-entry-11">Using It from C and C++</a></li>
-<li><a class="reference internal" href="#using-it-from-python" id="toc-entry-12">Using It from Python</a></li>
-<li><a class="reference internal" href="#what-can-go-wrong" id="toc-entry-13">What Can Go Wrong</a></li>
-<li><a class="reference internal" href="#see-also" id="toc-entry-14">See Also</a></li>
+<li><a class="reference internal" href="#using-it-from-rust" id="toc-entry-11">Using It from Rust</a></li>
+<li><a class="reference internal" href="#using-it-from-c-and-c" id="toc-entry-12">Using It from C and C++</a></li>
+<li><a class="reference internal" href="#using-it-from-python" id="toc-entry-13">Using It from Python</a></li>
+<li><a class="reference internal" href="#what-can-go-wrong" id="toc-entry-14">What Can Go Wrong</a></li>
+<li><a class="reference internal" href="#see-also" id="toc-entry-15">See Also</a></li>
 </ul>
 </div>
 <div class="section" id="what-tcscrc-is">
@@ -392,7 +393,9 @@ ul.auto-toc {
 <p>tcscrc computes CRCs: every algorithm of Greg Cook's <a class="reference external" href="https://reveng.sourceforge.io/crc-catalogue/">catalogue of
 parametrised CRC algorithms</a>,
 found by its name or by any of its aliases, and any other CRC stated by its
-parameters, of any width from 1 to 128 bits.</p>
+parameters, of any width from 1 to 128 bits. Beside them it has the simple
+checksums that are not CRCs: the sum of the bytes and their exclusive or
+(see <a class="reference internal" href="#the-simple-checksums">The Simple Checksums</a>).</p>
 <p>It is one library, written in Rust, with bridges to it for C and C++ and for
 Python, so that a CRC computed in any of the four languages is computed by
 the same code and comes out the same. It is the CRC of the TCS software:
@@ -542,12 +545,56 @@ whole.</dd>
 program, can be compared with tcscrc's by computing both over those nine
 bytes: if they differ, the two are not the same CRC.</p>
 </div>
+<div class="section" id="the-simple-checksums">
+<h2><a class="toc-backref" href="#toc-entry-5">The Simple Checksums</a></h2>
+<p>Some devices check a frame with no CRC, only the sum of its bytes or their
+exclusive or (an XOR, which some call a longitudinal redundancy check).
+tcscrc has these too, named as the CRCs are and found the same way, in any
+case and with or without the hyphen:</p>
+<table border="1" class="docutils">
+<colgroup>
+<col width="12%" />
+<col width="72%" />
+<col width="16%" />
+</colgroup>
+<thead valign="bottom">
+<tr><th class="head">Name</th>
+<th class="head">What it is</th>
+<th class="head">Check value</th>
+</tr>
+</thead>
+<tbody valign="top">
+<tr><td>SUM-8</td>
+<td>the sum of the bytes, its low 8 bits</td>
+<td>0xdd</td>
+</tr>
+<tr><td>SUM-16</td>
+<td>the sum of the bytes, its low 16 bits</td>
+<td>0x01dd</td>
+</tr>
+<tr><td>SUM-32</td>
+<td>the sum of the bytes, its low 32 bits</td>
+<td>0x000001dd</td>
+</tr>
+<tr><td>XOR-8</td>
+<td>the exclusive or of the bytes</td>
+<td>0x31</td>
+</tr>
+</tbody>
+</table>
+<p>The check value is each one's result for <tt class="docutils literal">123456789</tt>, as a CRC's is. No
+simple checksum's name is a CRC's, so where a configuration or a program
+takes the name of either -- a tcspecial framing node's <tt class="docutils literal">checksum</tt>, Rust's
+<tt class="docutils literal"><span class="pre">Checksum::named</span></tt> -- one name says which.</p>
+<p>Neither finds what a CRC finds: two bytes swapped give the same sum, and two
+errors in the same bit give the same XOR. Use one only where a device does.</p>
+</div>
 </div>
 <div class="section" id="installing">
-<h1><a class="toc-backref" href="#toc-entry-5">Installing</a></h1>
+<h1><a class="toc-backref" href="#toc-entry-6">Installing</a></h1>
 <p>tcscrc is delivered four ways. Choose the one for the language you work in.</p>
 <div class="section" id="from-crates-io-for-rust">
-<h2><a class="toc-backref" href="#toc-entry-6">From crates.io, for Rust</a></h2>
+<h2><a class="toc-backref" href="#toc-entry-7">From crates.io, for Rust</a></h2>
 <ol class="arabic">
 <li><p class="first">In your crate's directory, run:</p>
 <pre class="literal-block">
@@ -559,7 +606,7 @@ cargo add tcscrc
 </ol>
 </div>
 <div class="section" id="as-a-deb-or-rpm-package-for-c-c-and-python">
-<h2><a class="toc-backref" href="#toc-entry-7">As a .deb or .rpm package, for C, C++ and Python</a></h2>
+<h2><a class="toc-backref" href="#toc-entry-8">As a .deb or .rpm package, for C, C++ and Python</a></h2>
 <p>The <tt class="docutils literal">tcscrc</tt> package holds the C/C++ library, shared and static, its
 header <tt class="docutils literal"><span class="pre">tcscrc-c.h</span></tt> and pkg-config file <tt class="docutils literal"><span class="pre">tcscrc-c.pc</span></tt>, the Python
 package, these documents, and the C and C++ examples, all under
@@ -588,7 +635,7 @@ python3 -c 'import tcscrc; print(tcscrc.find(&quot;CRC-32&quot;).name)'
 </ol>
 </div>
 <div class="section" id="from-pypi-for-python-alone">
-<h2><a class="toc-backref" href="#toc-entry-8">From PyPI, for Python alone</a></h2>
+<h2><a class="toc-backref" href="#toc-entry-9">From PyPI, for Python alone</a></h2>
 <ol class="arabic">
 <li><p class="first">Run:</p>
 <pre class="literal-block">
@@ -605,12 +652,12 @@ python3 -c 'import tcscrc; print(tcscrc.find(&quot;CRC-32&quot;).name)'
 </ol>
 </div>
 <div class="section" id="from-the-source">
-<h2><a class="toc-backref" href="#toc-entry-9">From the source</a></h2>
+<h2><a class="toc-backref" href="#toc-entry-10">From the source</a></h2>
 <p>See &quot;Building&quot; in the <a class="reference external" href="../index.html">README</a>.</p>
 </div>
 </div>
 <div class="section" id="using-it-from-rust">
-<h1><a class="toc-backref" href="#toc-entry-10">Using It from Rust</a></h1>
+<h1><a class="toc-backref" href="#toc-entry-11">Using It from Rust</a></h1>
 <pre class="code rust literal-block">
 <span class="keyword">use</span><span class="whitespace"> </span><span class="name">tcscrc</span><span class="punctuation">::{</span><span class="name">find</span><span class="punctuation">,</span><span class="whitespace"> </span><span class="name">Crc</span><span class="punctuation">,</span><span class="whitespace"> </span><span class="name">Params</span><span class="punctuation">};</span><span class="whitespace">
 
@@ -644,10 +691,20 @@ in <tt class="docutils literal">static</tt> items and make nothing as it starts:
 <p><tt class="docutils literal"><span class="pre">tcscrc::put</span></tt> and <tt class="docutils literal"><span class="pre">tcscrc::get</span></tt> write a CRC as bytes and read it back,
 in either order, <tt class="docutils literal"><span class="pre">Order::Big</span></tt> (most significant byte first) or
 <tt class="docutils literal"><span class="pre">Order::Little</span></tt>; <tt class="docutils literal"><span class="pre">Params::bytes</span></tt> says how many bytes a CRC takes.</p>
+<p>The simple checksums are <tt class="docutils literal"><span class="pre">tcscrc::SIMPLE</span></tt>, found by
+<tt class="docutils literal"><span class="pre">tcscrc::find_simple</span></tt>; <tt class="docutils literal"><span class="pre">Simple::update</span></tt> goes on from the checksum of the
+pieces before. <tt class="docutils literal"><span class="pre">tcscrc::Checksum::named</span></tt> finds either kind by name, and
+computes either:</p>
+<pre class="code rust literal-block">
+<span class="keyword declaration">let</span><span class="whitespace"> </span><span class="name">sum</span><span class="whitespace"> </span><span class="operator">=</span><span class="whitespace"> </span><span class="name">tcscrc</span><span class="punctuation">::</span><span class="name">find_simple</span><span class="punctuation">(</span><span class="literal string">&quot;sum8&quot;</span><span class="punctuation">).</span><span class="name">expect</span><span class="punctuation">(</span><span class="literal string">&quot;a simple checksum&quot;</span><span class="punctuation">);</span><span class="whitespace">
+</span><span class="name function magic">assert_eq!</span><span class="punctuation">(</span><span class="name">sum</span><span class="punctuation">.</span><span class="name">checksum</span><span class="punctuation">(</span><span class="literal string">b&quot;123456789&quot;</span><span class="punctuation">),</span><span class="whitespace"> </span><span class="literal number hex">0xdd</span><span class="punctuation">);</span><span class="whitespace">
+</span><span class="keyword declaration">let</span><span class="whitespace"> </span><span class="name">either</span><span class="whitespace"> </span><span class="operator">=</span><span class="whitespace"> </span><span class="name">tcscrc</span><span class="punctuation">::</span><span class="name">Checksum</span><span class="punctuation">::</span><span class="name">named</span><span class="punctuation">(</span><span class="literal string">&quot;XOR-8&quot;</span><span class="punctuation">).</span><span class="name">expect</span><span class="punctuation">(</span><span class="literal string">&quot;a checksum&quot;</span><span class="punctuation">);</span><span class="whitespace">
+</span><span class="name function magic">assert_eq!</span><span class="punctuation">((</span><span class="name">either</span><span class="punctuation">.</span><span class="name">bytes</span><span class="punctuation">(),</span><span class="whitespace"> </span><span class="name">either</span><span class="punctuation">.</span><span class="name">checksum</span><span class="punctuation">(</span><span class="literal string">b&quot;123456789&quot;</span><span class="punctuation">)),</span><span class="whitespace"> </span><span class="punctuation">(</span><span class="literal number integer">1</span><span class="punctuation">,</span><span class="whitespace"> </span><span class="literal number hex">0x31</span><span class="punctuation">));</span>
+</pre>
 <p>The crate's API documentation is on <a class="reference external" href="https://docs.rs/tcscrc">docs.rs</a>.</p>
 </div>
 <div class="section" id="using-it-from-c-and-c">
-<h1><a class="toc-backref" href="#toc-entry-11">Using It from C and C++</a></h1>
+<h1><a class="toc-backref" href="#toc-entry-12">Using It from C and C++</a></h1>
 <p>Include <tt class="docutils literal"><span class="pre">tcscrc-c.h</span></tt>, and link with <tt class="docutils literal"><span class="pre">libtcscrc-c</span></tt>. With the package
 installed:</p>
 <ol class="arabic">
@@ -696,10 +753,19 @@ a name:</p>
 </span><span class="keyword">if</span><span class="whitespace"> </span><span class="punctuation">(</span><span class="operator">!</span><span class="name">crc</span><span class="punctuation">.</span><span class="name">ok</span><span class="punctuation">()</span><span class="whitespace"> </span><span class="operator">||</span><span class="whitespace"> </span><span class="name">crc</span><span class="punctuation">.</span><span class="name">checksum</span><span class="punctuation">(</span><span class="name">data</span><span class="punctuation">,</span><span class="whitespace"> </span><span class="name">len</span><span class="punctuation">,</span><span class="whitespace"> </span><span class="name">value</span><span class="punctuation">))</span><span class="whitespace">
         </span><span class="keyword">return</span><span class="whitespace"> </span><span class="literal number integer">1</span><span class="punctuation">;</span>
 </pre>
+<p>The simple checksums are found by <tt class="docutils literal">tcscrc_find_simple</tt> and computed by
+<tt class="docutils literal">tcscrc_simple_update</tt>, given 0 as the checksum so far for the first piece;
+nothing need be freed, since the library keeps them. In C++,
+<tt class="docutils literal"><span class="pre">tcscrc::Simple</span></tt>:</p>
+<pre class="code cpp literal-block">
+<span class="name">tcscrc</span><span class="operator">::</span><span class="name">Simple</span><span class="whitespace"> </span><span class="name">sum</span><span class="punctuation">(</span><span class="literal string">&quot;SUM-16&quot;</span><span class="punctuation">);</span><span class="whitespace">
+</span><span class="keyword">if</span><span class="whitespace"> </span><span class="punctuation">(</span><span class="operator">!</span><span class="name">sum</span><span class="punctuation">.</span><span class="name">ok</span><span class="punctuation">()</span><span class="whitespace"> </span><span class="operator">||</span><span class="whitespace"> </span><span class="name">sum</span><span class="punctuation">.</span><span class="name">checksum</span><span class="punctuation">(</span><span class="name">data</span><span class="punctuation">,</span><span class="whitespace"> </span><span class="name">len</span><span class="punctuation">,</span><span class="whitespace"> </span><span class="name">value</span><span class="punctuation">))</span><span class="whitespace">
+        </span><span class="keyword">return</span><span class="whitespace"> </span><span class="literal number integer">1</span><span class="punctuation">;</span>
+</pre>
 <p>The header is the documentation of every function, in Doxygen comments.</p>
 </div>
 <div class="section" id="using-it-from-python">
-<h1><a class="toc-backref" href="#toc-entry-12">Using It from Python</a></h1>
+<h1><a class="toc-backref" href="#toc-entry-13">Using It from Python</a></h1>
 <pre class="code python literal-block">
 <span class="keyword namespace">import</span><span class="whitespace"> </span><span class="name namespace">tcscrc</span><span class="whitespace">
 
@@ -714,15 +780,19 @@ a name:</p>
 </span><span class="name">digest</span><span class="operator">.</span><span class="name">update</span><span class="punctuation">(</span><span class="literal string affix">b</span><span class="literal string double">&quot;56789&quot;</span><span class="punctuation">)</span><span class="whitespace">
 </span><span class="name builtin">print</span><span class="punctuation">(</span><span class="name builtin">hex</span><span class="punctuation">(</span><span class="name">digest</span><span class="operator">.</span><span class="name">finish</span><span class="punctuation">()))</span>            <span class="comment single"># 0x29b1</span><span class="whitespace">
 
-</span><span class="name">tcscrc</span><span class="operator">.</span><span class="name">put</span><span class="punctuation">(</span><span class="literal number hex">0x29B1</span><span class="punctuation">,</span> <span class="literal string double">&quot;big&quot;</span><span class="punctuation">,</span> <span class="literal number integer">2</span><span class="punctuation">)</span>           <span class="comment single"># b')\xb1'</span>
+</span><span class="name">tcscrc</span><span class="operator">.</span><span class="name">put</span><span class="punctuation">(</span><span class="literal number hex">0x29B1</span><span class="punctuation">,</span> <span class="literal string double">&quot;big&quot;</span><span class="punctuation">,</span> <span class="literal number integer">2</span><span class="punctuation">)</span>           <span class="comment single"># b')\xb1'</span><span class="whitespace">
+
+</span><span class="name">xor</span> <span class="operator">=</span> <span class="name">tcscrc</span><span class="operator">.</span><span class="name">Simple</span><span class="punctuation">(</span><span class="literal string double">&quot;xor8&quot;</span><span class="punctuation">)</span>            <span class="comment single"># SUM-8, SUM-16, SUM-32, XOR-8</span><span class="whitespace">
+</span><span class="name builtin">print</span><span class="punctuation">(</span><span class="name builtin">hex</span><span class="punctuation">(</span><span class="name">xor</span><span class="operator">.</span><span class="name">checksum</span><span class="punctuation">(</span><span class="literal string affix">b</span><span class="literal string double">&quot;123456789&quot;</span><span class="punctuation">)))</span> <span class="comment single"># 0x31</span>
 </pre>
 <p><tt class="docutils literal">tcscrc.ParamsError</tt>, a <tt class="docutils literal">ValueError</tt>, says what is wrong with parameters
-that describe no CRC. <tt class="docutils literal">tcscrc.catalogue()</tt> is every algorithm. Python
+that describe no CRC. <tt class="docutils literal">tcscrc.catalogue()</tt> is every algorithm, and
+<tt class="docutils literal">tcscrc.simple()</tt> every simple checksum. Python
 calls the Rust library through the extension module <tt class="docutils literal">tcscrc._native</tt>:
 <tt class="docutils literal">help(tcscrc)</tt> documents each.</p>
 </div>
 <div class="section" id="what-can-go-wrong">
-<h1><a class="toc-backref" href="#toc-entry-13">What Can Go Wrong</a></h1>
+<h1><a class="toc-backref" href="#toc-entry-14">What Can Go Wrong</a></h1>
 <dl class="docutils">
 <dt>A CRC from tcscrc differs from a device's.</dt>
 <dd>Compute both over <tt class="docutils literal">123456789</tt> and compare with the catalogue's check
@@ -746,7 +816,7 @@ tells it in a <tt class="docutils literal">.pth</tt> file; otherwise set <tt cla
 </dl>
 </div>
 <div class="section" id="see-also">
-<h1><a class="toc-backref" href="#toc-entry-14">See Also</a></h1>
+<h1><a class="toc-backref" href="#toc-entry-15">See Also</a></h1>
 <ul class="simple">
 <li><a class="reference external" href="catalogue.html">The Catalogue of CRCs</a>: every algorithm.</li>
 <li><a class="reference external" href="tcscrc-design.html">tcscrc Design</a>: its requirements, and how it

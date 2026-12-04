@@ -20,6 +20,13 @@ pieces. :func:`put` and :func:`get` write and read a value as bytes, in
 either order. :class:`ParamsError`, a :class:`ValueError`, says what is
 wrong with parameters that describe no CRC.
 
+:class:`Simple` is a checksum that is not a CRC, the sum of the bytes
+(``SUM-8``, ``SUM-16``, ``SUM-32``) or their exclusive or (``XOR-8``), by
+its name; :func:`simple` lists them.
+
+>>> hex(tcscrc.Simple("xor8").checksum(b"123456789"))
+'0x31'
+
 Every class may be shared between threads.
 """
 
@@ -29,10 +36,12 @@ from tcscrc._native import (
     Digest,
     Params,
     ParamsError,
+    Simple,
     catalogue,
     find,
     get,
     put,
+    simple,
 )
 
 __all__ = [
@@ -41,8 +50,10 @@ __all__ = [
     "Digest",
     "Params",
     "ParamsError",
+    "Simple",
     "catalogue",
     "find",
     "get",
     "put",
+    "simple",
 ]

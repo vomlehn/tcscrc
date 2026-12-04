@@ -12,7 +12,9 @@ tcscrc computes CRCs. It has every algorithm of Greg Cook's
 113 of them, each found by its name or any of its aliases in any case, with
 or without its punctuation: `CRC-16/IBM-3740`, `crc16_ibm_3740` and
 `CRC-16/CCITT-FALSE` are one algorithm. Any other CRC is stated by its
-parameters, in the Rocksoft model the catalogue uses.
+parameters, in the Rocksoft model the catalogue uses. Beside them are the
+simple checksums that are not CRCs, by name too: the sum of the bytes
+(`SUM-8`, `SUM-16`, `SUM-32`) and their exclusive or (`XOR-8`).
 
 ```rust
 let kermit = tcscrc::find("CRC-16/CCITT").expect("an alias of KERMIT");

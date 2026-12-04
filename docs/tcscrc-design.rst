@@ -69,12 +69,27 @@ Requirement
    comparing with the bitwise model as well tests the table on data the
    check value does not cover.
 
+The simple checksums
+--------------------
+Requirement
+   Beside the CRCs, the sum of the bytes in 8, 16 and 32 bits and their
+   exclusive or in 8 are in ``tcscrc::SIMPLE``, named ``SUM-8``,
+   ``SUM-16``, ``SUM-32`` and ``XOR-8``, each with its check value, which a
+   test holds them to. ``tcscrc::Checksum`` is either kind, and
+   ``Checksum::named`` finds either by any name, the CRCs first.
+
+   Why: some devices check their frames with a sum or an XOR and no CRC,
+   and a configuration naming the checksum a device uses should name either
+   kind the one way. They are not put in the catalogue's table, which holds
+   only the catalogue's algorithms and is generated from it.
+
 Names
 -----
 Requirement
    An algorithm is found by its name or any of its aliases, comparing only
-   letters and digits and ignoring case. No two names of the catalogue are
-   the same name when compared so, and a test checks every pair.
+   letters and digits and ignoring case. No two names of the catalogue and
+   the simple checksums are the same name when compared so, and a test
+   checks every pair.
 
    Why: a configuration's author writes the name they know, in the case and
    punctuation they remember -- ``CRC-32C``, ``crc32c``, ``crc16_kermit``,
@@ -84,7 +99,8 @@ Requirement
    the test holds it to.
 
 Requirement
-   The aliases are the catalogue's, and no others.
+   The aliases are the catalogue's, and no others. The simple checksums
+   have none.
 
    Why: the catalogue is the one authority on what a name means; a TCS
    alias of its own would be a name nobody else uses the same way.

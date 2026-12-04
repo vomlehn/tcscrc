@@ -52,13 +52,11 @@ int main()
 		if (first.ok() || !crc.ok() || crc.checksum(nine, 9, got))
 			return 1;
 		show("whole", got);
+		const uint8_t *octets =
+			reinterpret_cast<const uint8_t *>(nine);
 		if (crc.begin(digest) ||
-		    tcscrc_digest_update(&digest,
-					 reinterpret_cast<const uint8_t *>(nine),
-					 4) ||
-		    tcscrc_digest_update(
-			    &digest,
-			    reinterpret_cast<const uint8_t *>(nine) + 4, 5) ||
+		    tcscrc_digest_update(&digest, octets, 4) ||
+		    tcscrc_digest_update(&digest, octets + 4, 5) ||
 		    tcscrc_digest_finish(&digest, &got))
 			return 1;
 		show("pieces", got);
@@ -91,5 +89,24 @@ int main()
 	std::printf("little %02x %02x %02x\n", bytes[0], bytes[1], bytes[2]);
 	std::printf("unknown %s\n",
 		    tcscrc_find("CRC-99/NOTHING") ? "found" : "none");
+
+	// The simple checksums, through the class.
+	{
+		tcscrc::Simple sum("sum16");
+		if (!sum.ok())
+			return 1;
+		std::printf("simple %zu, %s, %u bits, %s\n",
+			    tcscrc_simple_len(), sum.name(),
+			    static_cast<unsigned>(sum.width()),
+			    sum.combine() == TCSCRC_XOR ? "xor" : "sum");
+		tcscrc_u128 zero = {0, 0};
+		if (sum.update(zero, nine, 4, got) ||
+		    sum.update(got, nine + 4, 5, got))
+			return 1;
+		show("sum", got);
+		if (tcscrc::Simple("XOR-8").checksum(nine, 9, got))
+			return 1;
+		show("xor", got);
+	}
 	return 0;
 }

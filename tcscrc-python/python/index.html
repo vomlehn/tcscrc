@@ -263,6 +263,10 @@ any CRC of the Rocksoft model; <code>ParamsError</code>, a
 <code>ValueError</code>, says what is wrong with one that is not.</li>
 <li><code>Crc(params or name)</code>: <code>checksum(data)</code>, and
 <code>digest()</code> for data in pieces.</li>
+<li><code>Simple(name)</code>: the checksums that are not CRCs, the sum
+of the bytes (<code>SUM-8</code>, <code>SUM-16</code>,
+<code>SUM-32</code>) and their exclusive or (<code>XOR-8</code>);
+<code>simple()</code>: all four.</li>
 <li><code>put(value, order, n)</code> and <code>get(order, data)</code>:
 a CRC as bytes.</li>
 </ul>

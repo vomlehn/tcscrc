@@ -75,5 +75,27 @@ class TestBytes(unittest.TestCase):
             tcscrc.put(1, "middle", 2)
 
 
+class TestSimple(unittest.TestCase):
+    def test_checks(self) -> None:
+        for one in tcscrc.simple():
+            self.assertEqual(one.checksum(b"123456789"), one.check)
+            pieces = one.checksum(b"56789", one.checksum(b"1234"))
+            self.assertEqual(pieces, one.check, one.name)
+        self.assertEqual(
+            [s.name for s in tcscrc.simple()],
+            ["SUM-8", "SUM-16", "SUM-32", "XOR-8"],
+        )
+
+    def test_by_name(self) -> None:
+        sum8 = tcscrc.Simple("sum_8")
+        self.assertEqual(
+            (sum8.name, sum8.combine, sum8.width), ("SUM-8", "sum", 8)
+        )
+        self.assertEqual(sum8.checksum(b"\xff\x02"), 1)
+        self.assertEqual(tcscrc.Simple("XOR-8").combine, "xor")
+        with self.assertRaises(ValueError):
+            tcscrc.Simple("SUM-12")
+
+
 if __name__ == "__main__":
     unittest.main()

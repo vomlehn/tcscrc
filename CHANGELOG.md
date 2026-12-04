@@ -22,6 +22,9 @@ C ABI: 1.
   name or alias in any case and punctuation, and any CRC of the Rocksoft
   model from 1 to 128 bits, computed a byte at a time from a table a
   `const fn` makes; `no_std`, allocating nothing.
+- The simple checksums, which are not CRCs but are named and found beside
+  them: `SUM-8`, `SUM-16`, `SUM-32` and `XOR-8`, in every language; and
+  `Checksum`, either kind, by any name.
 - `libtcscrc-c` and its header `tcscrc-c.h`, for C and C++.
 - The `tcscrc` Python package, over the crate through `tcscrc._native`.
 - The `tcscrc` .deb and .rpm packages.
