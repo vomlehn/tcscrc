@@ -1,0 +1,13 @@
+# What cargo builds.
+/target
+# What make builds: the Python extension module in place, the Python
+# distribution, and what the packaging stages and builds.
+/tcscrc-python/python/tcscrc/_native.abi3.so
+/dist
+/build
+__pycache__/
+*.egg-info/
+*.swp
+**/*.rs.bk
+.mypy_cache/
+.ruff_cache/

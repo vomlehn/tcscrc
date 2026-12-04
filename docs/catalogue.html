@@ -1,0 +1,1074 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="generator" content="Docutils 0.22.4: https://docutils.sourceforge.io/" />
+<title>The Catalogue of CRCs</title>
+<style type="text/css">
+
+/*
+:Author: David Goodger (goodger@python.org)
+:Id: $Id: html4css1.css 9511 2024-01-13 09:50:07Z milde $
+:Copyright: This stylesheet has been placed in the public domain.
+
+Default cascading style sheet for the HTML output of Docutils.
+Despite the name, some widely supported CSS2 features are used.
+
+See https://docutils.sourceforge.io/docs/howto/html-stylesheets.html for how to
+customize this style sheet.
+*/
+
+/* used to remove borders from tables and images */
+.borderless, table.borderless td, table.borderless th {
+  border: 0 }
+
+table.borderless td, table.borderless th {
+  /* Override padding for "table.docutils td" with "! important".
+     The right padding separates the table cells. */
+  padding: 0 0.5em 0 0 ! important }
+
+.first {
+  /* Override more specific margin styles with "! important". */
+  margin-top: 0 ! important }
+
+.last, .with-subtitle {
+  margin-bottom: 0 ! important }
+
+.hidden {
+  display: none }
+
+.subscript {
+  vertical-align: sub;
+  font-size: smaller }
+
+.superscript {
+  vertical-align: super;
+  font-size: smaller }
+
+a.toc-backref {
+  text-decoration: none ;
+  color: black }
+
+blockquote.epigraph {
+  margin: 2em 5em ; }
+
+dl.docutils dd {
+  margin-bottom: 0.5em }
+
+object[type="image/svg+xml"], object[type="application/x-shockwave-flash"] {
+  overflow: hidden;
+}
+
+/* Uncomment (and remove this text!) to get bold-faced definition list terms
+dl.docutils dt {
+  font-weight: bold }
+*/
+
+div.abstract {
+  margin: 2em 5em }
+
+div.abstract p.topic-title {
+  font-weight: bold ;
+  text-align: center }
+
+div.admonition, div.attention, div.caution, div.danger, div.error,
+div.hint, div.important, div.note, div.tip, div.warning {
+  margin: 2em ;
+  border: medium outset ;
+  padding: 1em }
+
+div.admonition p.admonition-title, div.hint p.admonition-title,
+div.important p.admonition-title, div.note p.admonition-title,
+div.tip p.admonition-title {
+  font-weight: bold ;
+  font-family: sans-serif }
+
+div.attention p.admonition-title, div.caution p.admonition-title,
+div.danger p.admonition-title, div.error p.admonition-title,
+div.warning p.admonition-title, .code .error {
+  color: red ;
+  font-weight: bold ;
+  font-family: sans-serif }
+
+/* Uncomment (and remove this text!) to get reduced vertical space in
+   compound paragraphs.
+div.compound .compound-first, div.compound .compound-middle {
+  margin-bottom: 0.5em }
+
+div.compound .compound-last, div.compound .compound-middle {
+  margin-top: 0.5em }
+*/
+
+div.dedication {
+  margin: 2em 5em ;
+  text-align: center ;
+  font-style: italic }
+
+div.dedication p.topic-title {
+  font-weight: bold ;
+  font-style: normal }
+
+div.figure {
+  margin-left: 2em ;
+  margin-right: 2em }
+
+div.footer, div.header {
+  clear: both;
+  font-size: smaller }
+
+div.line-block {
+  display: block ;
+  margin-top: 1em ;
+  margin-bottom: 1em }
+
+div.line-block div.line-block {
+  margin-top: 0 ;
+  margin-bottom: 0 ;
+  margin-left: 1.5em }
+
+div.sidebar {
+  margin: 0 0 0.5em 1em ;
+  border: medium outset ;
+  padding: 1em ;
+  background-color: #ffffee ;
+  width: 40% ;
+  float: right ;
+  clear: right }
+
+div.sidebar p.rubric {
+  font-family: sans-serif ;
+  font-size: medium }
+
+div.system-messages {
+  margin: 5em }
+
+div.system-messages h1 {
+  color: red }
+
+div.system-message {
+  border: medium outset ;
+  padding: 1em }
+
+div.system-message p.system-message-title {
+  color: red ;
+  font-weight: bold }
+
+div.topic {
+  margin: 2em }
+
+h1.section-subtitle, h2.section-subtitle, h3.section-subtitle,
+h4.section-subtitle, h5.section-subtitle, h6.section-subtitle {
+  margin-top: 0.4em }
+
+h1.title {
+  text-align: center }
+
+h2.subtitle {
+  text-align: center }
+
+hr.docutils {
+  width: 75% }
+
+img.align-left, .figure.align-left, object.align-left, table.align-left {
+  clear: left ;
+  float: left ;
+  margin-right: 1em }
+
+img.align-right, .figure.align-right, object.align-right, table.align-right {
+  clear: right ;
+  float: right ;
+  margin-left: 1em }
+
+img.align-center, .figure.align-center, object.align-center {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+table.align-center {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.align-left {
+  text-align: left }
+
+.align-center {
+  clear: both ;
+  text-align: center }
+
+.align-right {
+  text-align: right }
+
+/* reset inner alignment in figures */
+div.align-right {
+  text-align: inherit }
+
+/* div.align-center * { */
+/*   text-align: left } */
+
+.align-top    {
+  vertical-align: top }
+
+.align-middle {
+  vertical-align: middle }
+
+.align-bottom {
+  vertical-align: bottom }
+
+ol.simple, ul.simple {
+  margin-bottom: 1em }
+
+ol.arabic {
+  list-style: decimal }
+
+ol.loweralpha {
+  list-style: lower-alpha }
+
+ol.upperalpha {
+  list-style: upper-alpha }
+
+ol.lowerroman {
+  list-style: lower-roman }
+
+ol.upperroman {
+  list-style: upper-roman }
+
+p.attribution {
+  text-align: right ;
+  margin-left: 50% }
+
+p.caption {
+  font-style: italic }
+
+p.credits {
+  font-style: italic ;
+  font-size: smaller }
+
+p.label {
+  white-space: nowrap }
+
+p.rubric {
+  font-weight: bold ;
+  font-size: larger ;
+  color: maroon ;
+  text-align: center }
+
+p.sidebar-title {
+  font-family: sans-serif ;
+  font-weight: bold ;
+  font-size: larger }
+
+p.sidebar-subtitle {
+  font-family: sans-serif ;
+  font-weight: bold }
+
+p.topic-title {
+  font-weight: bold }
+
+pre.address {
+  margin-bottom: 0 ;
+  margin-top: 0 ;
+  font: inherit }
+
+pre.literal-block, pre.doctest-block, pre.math, pre.code {
+  margin-left: 2em ;
+  margin-right: 2em }
+
+pre.code .ln { color: gray; } /* line numbers */
+pre.code, code { background-color: #eeeeee }
+pre.code .comment, code .comment { color: #5C6576 }
+pre.code .keyword, code .keyword { color: #3B0D06; font-weight: bold }
+pre.code .literal.string, code .literal.string { color: #0C5404 }
+pre.code .name.builtin, code .name.builtin { color: #352B84 }
+pre.code .deleted, code .deleted { background-color: #DEB0A1}
+pre.code .inserted, code .inserted { background-color: #A3D289}
+
+span.classifier {
+  font-family: sans-serif ;
+  font-style: oblique }
+
+span.classifier-delimiter {
+  font-family: sans-serif ;
+  font-weight: bold }
+
+span.interpreted {
+  font-family: sans-serif }
+
+span.option {
+  white-space: nowrap }
+
+span.pre {
+  white-space: pre }
+
+span.problematic, pre.problematic {
+  color: red }
+
+span.section-subtitle {
+  /* font-size relative to parent (h1..h6 element) */
+  font-size: 80% }
+
+table.citation {
+  border-left: solid 1px gray;
+  margin-left: 1px }
+
+table.docinfo {
+  margin: 2em 4em }
+
+table.docutils {
+  margin-top: 0.5em ;
+  margin-bottom: 0.5em }
+
+table.footnote {
+  border-left: solid 1px black;
+  margin-left: 1px }
+
+table.docutils td, table.docutils th,
+table.docinfo td, table.docinfo th {
+  padding-left: 0.5em ;
+  padding-right: 0.5em ;
+  vertical-align: top }
+
+table.docutils th.field-name, table.docinfo th.docinfo-name {
+  font-weight: bold ;
+  text-align: left ;
+  white-space: nowrap ;
+  padding-left: 0 }
+
+/* "booktabs" style (no vertical lines) */
+table.docutils.booktabs {
+  border: 0px;
+  border-top: 2px solid;
+  border-bottom: 2px solid;
+  border-collapse: collapse;
+}
+table.docutils.booktabs * {
+  border: 0px;
+}
+table.docutils.booktabs th {
+  border-bottom: thin solid;
+  text-align: left;
+}
+
+h1 tt.docutils, h2 tt.docutils, h3 tt.docutils,
+h4 tt.docutils, h5 tt.docutils, h6 tt.docutils {
+  font-size: 100% }
+
+ul.auto-toc {
+  list-style-type: none }
+
+</style>
+</head>
+<body>
+<div class="document" id="the-catalogue-of-crcs">
+<h1 class="title">The Catalogue of CRCs</h1>
+
+<!-- @generated by tools/gen-catalogue from the catalogue of
+parametrised CRC algorithms; do not edit by hand. -->
+<p>Every algorithm tcscrc has, in the catalogue's order: by width,
+then by name. Any of an algorithm's names finds it, in any case
+and with or without its punctuation. Its check value is its CRC
+of the nine ASCII bytes <tt class="docutils literal">123456789</tt>; its class says how well
+the catalogue knows it is right: see <a class="reference external" href="tcscrc.html#the-classes">The classes</a> in the manual.</p>
+<p>There are 113.</p>
+<table border="1" class="docutils">
+<colgroup>
+<col width="30%" />
+<col width="36%" />
+<col width="8%" />
+<col width="12%" />
+<col width="14%" />
+</colgroup>
+<thead valign="bottom">
+<tr><th class="head">Name</th>
+<th class="head">Aliases</th>
+<th class="head">Width</th>
+<th class="head">Class</th>
+<th class="head">Check</th>
+</tr>
+</thead>
+<tbody valign="top">
+<tr><td><tt class="docutils literal"><span class="pre">CRC-3/GSM</span></tt></td>
+<td>--</td>
+<td>3</td>
+<td>academic</td>
+<td><tt class="docutils literal">0x4</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-3/ROHC</span></tt></td>
+<td>--</td>
+<td>3</td>
+<td>academic</td>
+<td><tt class="docutils literal">0x6</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-4/G-704</span></tt></td>
+<td><tt class="docutils literal"><span class="pre">CRC-4/ITU</span></tt></td>
+<td>4</td>
+<td>academic</td>
+<td><tt class="docutils literal">0x7</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-4/INTERLAKEN</span></tt></td>
+<td>--</td>
+<td>4</td>
+<td>academic</td>
+<td><tt class="docutils literal">0xb</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-5/EPC-C1G2</span></tt></td>
+<td><tt class="docutils literal"><span class="pre">CRC-5/EPC</span></tt></td>
+<td>5</td>
+<td>attested</td>
+<td><tt class="docutils literal">0x00</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-5/G-704</span></tt></td>
+<td><tt class="docutils literal"><span class="pre">CRC-5/ITU</span></tt></td>
+<td>5</td>
+<td>academic</td>
+<td><tt class="docutils literal">0x07</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-5/USB</span></tt></td>
+<td>--</td>
+<td>5</td>
+<td>confirmed</td>
+<td><tt class="docutils literal">0x19</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-6/CDMA2000-A</span></tt></td>
+<td>--</td>
+<td>6</td>
+<td>attested</td>
+<td><tt class="docutils literal">0x0d</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-6/CDMA2000-B</span></tt></td>
+<td>--</td>
+<td>6</td>
+<td>academic</td>
+<td><tt class="docutils literal">0x3b</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-6/DARC</span></tt></td>
+<td>--</td>
+<td>6</td>
+<td>attested</td>
+<td><tt class="docutils literal">0x26</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-6/G-704</span></tt></td>
+<td><tt class="docutils literal"><span class="pre">CRC-6/ITU</span></tt></td>
+<td>6</td>
+<td>academic</td>
+<td><tt class="docutils literal">0x06</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-6/GSM</span></tt></td>
+<td>--</td>
+<td>6</td>
+<td>academic</td>
+<td><tt class="docutils literal">0x13</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-7/MMC</span></tt></td>
+<td><tt class="docutils literal"><span class="pre">CRC-7</span></tt></td>
+<td>7</td>
+<td>academic</td>
+<td><tt class="docutils literal">0x75</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-7/ROHC</span></tt></td>
+<td>--</td>
+<td>7</td>
+<td>academic</td>
+<td><tt class="docutils literal">0x53</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-7/UMTS</span></tt></td>
+<td>--</td>
+<td>7</td>
+<td>academic</td>
+<td><tt class="docutils literal">0x61</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-8/AUTOSAR</span></tt></td>
+<td>--</td>
+<td>8</td>
+<td>attested</td>
+<td><tt class="docutils literal">0xdf</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-8/BLUETOOTH</span></tt></td>
+<td>--</td>
+<td>8</td>
+<td>attested</td>
+<td><tt class="docutils literal">0x26</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-8/CDMA2000</span></tt></td>
+<td>--</td>
+<td>8</td>
+<td>academic</td>
+<td><tt class="docutils literal">0xda</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-8/DARC</span></tt></td>
+<td>--</td>
+<td>8</td>
+<td>attested</td>
+<td><tt class="docutils literal">0x15</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-8/DVB-S2</span></tt></td>
+<td>--</td>
+<td>8</td>
+<td>academic</td>
+<td><tt class="docutils literal">0xbc</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-8/GSM-A</span></tt></td>
+<td>--</td>
+<td>8</td>
+<td>academic</td>
+<td><tt class="docutils literal">0x37</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-8/GSM-B</span></tt></td>
+<td>--</td>
+<td>8</td>
+<td>academic</td>
+<td><tt class="docutils literal">0x94</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-8/HITAG</span></tt></td>
+<td>--</td>
+<td>8</td>
+<td>attested</td>
+<td><tt class="docutils literal">0xb4</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-8/I-432-1</span></tt></td>
+<td><tt class="docutils literal"><span class="pre">CRC-8/ITU</span></tt></td>
+<td>8</td>
+<td>academic</td>
+<td><tt class="docutils literal">0xa1</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-8/I-CODE</span></tt></td>
+<td>--</td>
+<td>8</td>
+<td>attested</td>
+<td><tt class="docutils literal">0x7e</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-8/LTE</span></tt></td>
+<td>--</td>
+<td>8</td>
+<td>academic</td>
+<td><tt class="docutils literal">0xea</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-8/MAXIM-DOW</span></tt></td>
+<td><tt class="docutils literal"><span class="pre">CRC-8/MAXIM</span></tt>, <tt class="docutils literal"><span class="pre">DOW-CRC</span></tt></td>
+<td>8</td>
+<td>attested</td>
+<td><tt class="docutils literal">0xa1</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-8/MIFARE-MAD</span></tt></td>
+<td>--</td>
+<td>8</td>
+<td>attested</td>
+<td><tt class="docutils literal">0x99</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-8/NRSC-5</span></tt></td>
+<td>--</td>
+<td>8</td>
+<td>attested</td>
+<td><tt class="docutils literal">0xf7</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-8/OPENSAFETY</span></tt></td>
+<td>--</td>
+<td>8</td>
+<td>attested</td>
+<td><tt class="docutils literal">0x3e</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-8/ROHC</span></tt></td>
+<td>--</td>
+<td>8</td>
+<td>academic</td>
+<td><tt class="docutils literal">0xd0</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-8/SAE-J1850</span></tt></td>
+<td>--</td>
+<td>8</td>
+<td>attested</td>
+<td><tt class="docutils literal">0x4b</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-8/SMBUS</span></tt></td>
+<td><tt class="docutils literal"><span class="pre">CRC-8</span></tt></td>
+<td>8</td>
+<td>attested</td>
+<td><tt class="docutils literal">0xf4</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-8/TECH-3250</span></tt></td>
+<td><tt class="docutils literal"><span class="pre">CRC-8/AES</span></tt>, <tt class="docutils literal"><span class="pre">CRC-8/EBU</span></tt></td>
+<td>8</td>
+<td>attested</td>
+<td><tt class="docutils literal">0x97</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-8/WCDMA</span></tt></td>
+<td>--</td>
+<td>8</td>
+<td>third-party</td>
+<td><tt class="docutils literal">0x25</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-10/ATM</span></tt></td>
+<td><tt class="docutils literal"><span class="pre">CRC-10</span></tt>, <tt class="docutils literal"><span class="pre">CRC-10/I-610</span></tt></td>
+<td>10</td>
+<td>attested</td>
+<td><tt class="docutils literal">0x199</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-10/CDMA2000</span></tt></td>
+<td>--</td>
+<td>10</td>
+<td>academic</td>
+<td><tt class="docutils literal">0x233</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-10/GSM</span></tt></td>
+<td>--</td>
+<td>10</td>
+<td>academic</td>
+<td><tt class="docutils literal">0x12a</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-11/FLEXRAY</span></tt></td>
+<td><tt class="docutils literal"><span class="pre">CRC-11</span></tt></td>
+<td>11</td>
+<td>attested</td>
+<td><tt class="docutils literal">0x5a3</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-11/UMTS</span></tt></td>
+<td>--</td>
+<td>11</td>
+<td>academic</td>
+<td><tt class="docutils literal">0x061</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-12/CDMA2000</span></tt></td>
+<td>--</td>
+<td>12</td>
+<td>academic</td>
+<td><tt class="docutils literal">0xd4d</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-12/DECT</span></tt></td>
+<td><tt class="docutils literal"><span class="pre">X-CRC-12</span></tt></td>
+<td>12</td>
+<td>academic</td>
+<td><tt class="docutils literal">0xf5b</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-12/GSM</span></tt></td>
+<td>--</td>
+<td>12</td>
+<td>academic</td>
+<td><tt class="docutils literal">0xb34</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-12/UMTS</span></tt></td>
+<td><tt class="docutils literal"><span class="pre">CRC-12/3GPP</span></tt></td>
+<td>12</td>
+<td>academic</td>
+<td><tt class="docutils literal">0xdaf</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-13/BBC</span></tt></td>
+<td>--</td>
+<td>13</td>
+<td>attested</td>
+<td><tt class="docutils literal">0x04fa</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-14/DARC</span></tt></td>
+<td>--</td>
+<td>14</td>
+<td>attested</td>
+<td><tt class="docutils literal">0x082d</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-14/GSM</span></tt></td>
+<td>--</td>
+<td>14</td>
+<td>academic</td>
+<td><tt class="docutils literal">0x30ae</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-15/CAN</span></tt></td>
+<td><tt class="docutils literal"><span class="pre">CRC-15</span></tt></td>
+<td>15</td>
+<td>academic</td>
+<td><tt class="docutils literal">0x059e</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-15/MPT1327</span></tt></td>
+<td>--</td>
+<td>15</td>
+<td>attested</td>
+<td><tt class="docutils literal">0x2566</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-16/ARC</span></tt></td>
+<td><tt class="docutils literal">ARC</tt>, <tt class="docutils literal"><span class="pre">CRC-16</span></tt>, <tt class="docutils literal"><span class="pre">CRC-16/LHA</span></tt>, <tt class="docutils literal"><span class="pre">CRC-IBM</span></tt></td>
+<td>16</td>
+<td>attested</td>
+<td><tt class="docutils literal">0xbb3d</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-16/CDMA2000</span></tt></td>
+<td>--</td>
+<td>16</td>
+<td>academic</td>
+<td><tt class="docutils literal">0x4c06</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-16/CMS</span></tt></td>
+<td>--</td>
+<td>16</td>
+<td>third-party</td>
+<td><tt class="docutils literal">0xaee7</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-16/DDS-110</span></tt></td>
+<td>--</td>
+<td>16</td>
+<td>attested</td>
+<td><tt class="docutils literal">0x9ecf</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-16/DECT-R</span></tt></td>
+<td><tt class="docutils literal"><span class="pre">R-CRC-16</span></tt></td>
+<td>16</td>
+<td>attested</td>
+<td><tt class="docutils literal">0x007e</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-16/DECT-X</span></tt></td>
+<td><tt class="docutils literal"><span class="pre">X-CRC-16</span></tt></td>
+<td>16</td>
+<td>attested</td>
+<td><tt class="docutils literal">0x007f</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-16/DNP</span></tt></td>
+<td>--</td>
+<td>16</td>
+<td>confirmed</td>
+<td><tt class="docutils literal">0xea82</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-16/EN-13757</span></tt></td>
+<td>--</td>
+<td>16</td>
+<td>confirmed</td>
+<td><tt class="docutils literal">0xc2b7</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-16/GENIBUS</span></tt></td>
+<td><tt class="docutils literal"><span class="pre">CRC-16/DARC</span></tt>, <tt class="docutils literal"><span class="pre">CRC-16/EPC</span></tt>, <tt class="docutils literal"><span class="pre">CRC-16/EPC-C1G2</span></tt>, <tt class="docutils literal"><span class="pre">CRC-16/I-CODE</span></tt></td>
+<td>16</td>
+<td>attested</td>
+<td><tt class="docutils literal">0xd64e</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-16/GSM</span></tt></td>
+<td>--</td>
+<td>16</td>
+<td>attested</td>
+<td><tt class="docutils literal">0xce3c</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-16/IBM-3740</span></tt></td>
+<td><tt class="docutils literal"><span class="pre">CRC-16/AUTOSAR</span></tt>, <tt class="docutils literal"><span class="pre">CRC-16/CCITT-FALSE</span></tt></td>
+<td>16</td>
+<td>attested</td>
+<td><tt class="docutils literal">0x29b1</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-16/IBM-SDLC</span></tt></td>
+<td><tt class="docutils literal"><span class="pre">CRC-16/ISO-HDLC</span></tt>, <tt class="docutils literal"><span class="pre">CRC-16/ISO-IEC-14443-3-B</span></tt>, <tt class="docutils literal"><span class="pre">CRC-16/X-25</span></tt>, <tt class="docutils literal"><span class="pre">CRC-B</span></tt>, <tt class="docutils literal"><span class="pre">X-25</span></tt></td>
+<td>16</td>
+<td>attested</td>
+<td><tt class="docutils literal">0x906e</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-16/ISO-IEC-14443-3-A</span></tt></td>
+<td><tt class="docutils literal"><span class="pre">CRC-A</span></tt></td>
+<td>16</td>
+<td>attested</td>
+<td><tt class="docutils literal">0xbf05</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-16/KERMIT</span></tt></td>
+<td><tt class="docutils literal"><span class="pre">CRC-16/BLUETOOTH</span></tt>, <tt class="docutils literal"><span class="pre">CRC-16/CCITT</span></tt>, <tt class="docutils literal"><span class="pre">CRC-16/CCITT-TRUE</span></tt>, <tt class="docutils literal"><span class="pre">CRC-16/V-41-LSB</span></tt>, <tt class="docutils literal"><span class="pre">CRC-CCITT</span></tt>, <tt class="docutils literal">KERMIT</tt></td>
+<td>16</td>
+<td>attested</td>
+<td><tt class="docutils literal">0x2189</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-16/LJ1200</span></tt></td>
+<td>--</td>
+<td>16</td>
+<td>third-party</td>
+<td><tt class="docutils literal">0xbdf4</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-16/M17</span></tt></td>
+<td>--</td>
+<td>16</td>
+<td>attested</td>
+<td><tt class="docutils literal">0x772b</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-16/MAXIM-DOW</span></tt></td>
+<td><tt class="docutils literal"><span class="pre">CRC-16/MAXIM</span></tt></td>
+<td>16</td>
+<td>attested</td>
+<td><tt class="docutils literal">0x44c2</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-16/MCRF4XX</span></tt></td>
+<td>--</td>
+<td>16</td>
+<td>attested</td>
+<td><tt class="docutils literal">0x6f91</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-16/MODBUS</span></tt></td>
+<td><tt class="docutils literal">MODBUS</tt></td>
+<td>16</td>
+<td>attested</td>
+<td><tt class="docutils literal">0x4b37</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-16/NRSC-5</span></tt></td>
+<td>--</td>
+<td>16</td>
+<td>attested</td>
+<td><tt class="docutils literal">0xa066</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-16/OPENSAFETY-A</span></tt></td>
+<td>--</td>
+<td>16</td>
+<td>attested</td>
+<td><tt class="docutils literal">0x5d38</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-16/OPENSAFETY-B</span></tt></td>
+<td>--</td>
+<td>16</td>
+<td>attested</td>
+<td><tt class="docutils literal">0x20fe</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-16/PROFIBUS</span></tt></td>
+<td><tt class="docutils literal"><span class="pre">CRC-16/IEC-61158-2</span></tt></td>
+<td>16</td>
+<td>attested</td>
+<td><tt class="docutils literal">0xa819</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-16/RIELLO</span></tt></td>
+<td>--</td>
+<td>16</td>
+<td>third-party</td>
+<td><tt class="docutils literal">0x63d0</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-16/SPI-FUJITSU</span></tt></td>
+<td><tt class="docutils literal"><span class="pre">CRC-16/AUG-CCITT</span></tt></td>
+<td>16</td>
+<td>attested</td>
+<td><tt class="docutils literal">0xe5cc</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-16/T10-DIF</span></tt></td>
+<td>--</td>
+<td>16</td>
+<td>attested</td>
+<td><tt class="docutils literal">0xd0db</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-16/TELEDISK</span></tt></td>
+<td>--</td>
+<td>16</td>
+<td>confirmed</td>
+<td><tt class="docutils literal">0x0fb3</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-16/TMS37157</span></tt></td>
+<td>--</td>
+<td>16</td>
+<td>attested</td>
+<td><tt class="docutils literal">0x26b1</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-16/UMTS</span></tt></td>
+<td><tt class="docutils literal"><span class="pre">CRC-16/BUYPASS</span></tt>, <tt class="docutils literal"><span class="pre">CRC-16/VERIFONE</span></tt></td>
+<td>16</td>
+<td>attested</td>
+<td><tt class="docutils literal">0xfee8</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-16/USB</span></tt></td>
+<td>--</td>
+<td>16</td>
+<td>confirmed</td>
+<td><tt class="docutils literal">0xb4c8</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-16/XMODEM</span></tt></td>
+<td><tt class="docutils literal"><span class="pre">CRC-16/ACORN</span></tt>, <tt class="docutils literal"><span class="pre">CRC-16/LTE</span></tt>, <tt class="docutils literal"><span class="pre">CRC-16/V-41-MSB</span></tt>, <tt class="docutils literal">XMODEM</tt>, <tt class="docutils literal">ZMODEM</tt></td>
+<td>16</td>
+<td>attested</td>
+<td><tt class="docutils literal">0x31c3</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-17/CAN-FD</span></tt></td>
+<td>--</td>
+<td>17</td>
+<td>academic</td>
+<td><tt class="docutils literal">0x04f03</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-21/CAN-FD</span></tt></td>
+<td>--</td>
+<td>21</td>
+<td>academic</td>
+<td><tt class="docutils literal">0x0ed841</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-24/BLE</span></tt></td>
+<td>--</td>
+<td>24</td>
+<td>attested</td>
+<td><tt class="docutils literal">0xc25a56</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-24/FLEXRAY-A</span></tt></td>
+<td>--</td>
+<td>24</td>
+<td>attested</td>
+<td><tt class="docutils literal">0x7979bd</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-24/FLEXRAY-B</span></tt></td>
+<td>--</td>
+<td>24</td>
+<td>attested</td>
+<td><tt class="docutils literal">0x1f23b8</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-24/INTERLAKEN</span></tt></td>
+<td>--</td>
+<td>24</td>
+<td>academic</td>
+<td><tt class="docutils literal">0xb4f3e6</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-24/LTE-A</span></tt></td>
+<td>--</td>
+<td>24</td>
+<td>academic</td>
+<td><tt class="docutils literal">0xcde703</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-24/LTE-B</span></tt></td>
+<td>--</td>
+<td>24</td>
+<td>academic</td>
+<td><tt class="docutils literal">0x23ef52</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-24/OPENPGP</span></tt></td>
+<td><tt class="docutils literal"><span class="pre">CRC-24</span></tt></td>
+<td>24</td>
+<td>attested</td>
+<td><tt class="docutils literal">0x21cf02</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-24/OS-9</span></tt></td>
+<td>--</td>
+<td>24</td>
+<td>attested</td>
+<td><tt class="docutils literal">0x200fa5</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-30/CDMA</span></tt></td>
+<td>--</td>
+<td>30</td>
+<td>academic</td>
+<td><tt class="docutils literal">0x04c34abf</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-31/PHILIPS</span></tt></td>
+<td>--</td>
+<td>31</td>
+<td>confirmed</td>
+<td><tt class="docutils literal">0x0ce9e46c</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-32/AIXM</span></tt></td>
+<td><tt class="docutils literal"><span class="pre">CRC-32Q</span></tt></td>
+<td>32</td>
+<td>attested</td>
+<td><tt class="docutils literal">0x3010bf7f</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-32/AUTOSAR</span></tt></td>
+<td>--</td>
+<td>32</td>
+<td>attested</td>
+<td><tt class="docutils literal">0x1697d06a</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-32/BASE91-D</span></tt></td>
+<td><tt class="docutils literal"><span class="pre">CRC-32D</span></tt></td>
+<td>32</td>
+<td>confirmed</td>
+<td><tt class="docutils literal">0x87315576</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-32/BZIP2</span></tt></td>
+<td><tt class="docutils literal"><span class="pre">CRC-32/AAL5</span></tt>, <tt class="docutils literal"><span class="pre">CRC-32/DECT-B</span></tt>, <tt class="docutils literal"><span class="pre">B-CRC-32</span></tt></td>
+<td>32</td>
+<td>attested</td>
+<td><tt class="docutils literal">0xfc891918</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-32/CD-ROM-EDC</span></tt></td>
+<td>--</td>
+<td>32</td>
+<td>academic</td>
+<td><tt class="docutils literal">0x6ec2edc4</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-32/CKSUM</span></tt></td>
+<td><tt class="docutils literal">CKSUM</tt>, <tt class="docutils literal"><span class="pre">CRC-32/POSIX</span></tt></td>
+<td>32</td>
+<td>attested</td>
+<td><tt class="docutils literal">0x765e7680</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-32/ISCSI</span></tt></td>
+<td><tt class="docutils literal"><span class="pre">CRC-32/BASE91-C</span></tt>, <tt class="docutils literal"><span class="pre">CRC-32/CASTAGNOLI</span></tt>, <tt class="docutils literal"><span class="pre">CRC-32/INTERLAKEN</span></tt>, <tt class="docutils literal"><span class="pre">CRC-32C</span></tt>, <tt class="docutils literal"><span class="pre">CRC-32/NVME</span></tt></td>
+<td>32</td>
+<td>attested</td>
+<td><tt class="docutils literal">0xe3069283</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-32/ISO-HDLC</span></tt></td>
+<td><tt class="docutils literal"><span class="pre">CRC-32</span></tt>, <tt class="docutils literal"><span class="pre">CRC-32/ADCCP</span></tt>, <tt class="docutils literal"><span class="pre">CRC-32/V-42</span></tt>, <tt class="docutils literal"><span class="pre">CRC-32/XZ</span></tt>, <tt class="docutils literal">PKZIP</tt></td>
+<td>32</td>
+<td>attested</td>
+<td><tt class="docutils literal">0xcbf43926</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-32/JAMCRC</span></tt></td>
+<td><tt class="docutils literal">JAMCRC</tt></td>
+<td>32</td>
+<td>confirmed</td>
+<td><tt class="docutils literal">0x340bc6d9</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-32/MEF</span></tt></td>
+<td>--</td>
+<td>32</td>
+<td>attested</td>
+<td><tt class="docutils literal">0xd2c22f51</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-32/MPEG-2</span></tt></td>
+<td>--</td>
+<td>32</td>
+<td>attested</td>
+<td><tt class="docutils literal">0x0376e6e7</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-32/XFER</span></tt></td>
+<td><tt class="docutils literal">XFER</tt></td>
+<td>32</td>
+<td>confirmed</td>
+<td><tt class="docutils literal">0xbd0be338</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-40/GSM</span></tt></td>
+<td>--</td>
+<td>40</td>
+<td>academic</td>
+<td><tt class="docutils literal">0xd4164fc646</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-64/ECMA-182</span></tt></td>
+<td><tt class="docutils literal"><span class="pre">CRC-64</span></tt></td>
+<td>64</td>
+<td>academic</td>
+<td><tt class="docutils literal">0x6c40df5f0b497347</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-64/GO-ISO</span></tt></td>
+<td>--</td>
+<td>64</td>
+<td>confirmed</td>
+<td><tt class="docutils literal">0xb90956c775a41001</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-64/MS</span></tt></td>
+<td>--</td>
+<td>64</td>
+<td>attested</td>
+<td><tt class="docutils literal">0x75d4b74f024eceea</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-64/NVME</span></tt></td>
+<td>--</td>
+<td>64</td>
+<td>attested</td>
+<td><tt class="docutils literal">0xae8b14860a799888</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-64/REDIS</span></tt></td>
+<td>--</td>
+<td>64</td>
+<td>academic</td>
+<td><tt class="docutils literal">0xe9c6d914c4b8d9ca</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-64/WE</span></tt></td>
+<td>--</td>
+<td>64</td>
+<td>confirmed</td>
+<td><tt class="docutils literal">0x62ec59e3f1a4f00a</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-64/XZ</span></tt></td>
+<td><tt class="docutils literal"><span class="pre">CRC-64/GO-ECMA</span></tt></td>
+<td>64</td>
+<td>attested</td>
+<td><tt class="docutils literal">0x995dc9bbdf1939fa</tt></td>
+</tr>
+<tr><td><tt class="docutils literal"><span class="pre">CRC-82/DARC</span></tt></td>
+<td>--</td>
+<td>82</td>
+<td>attested</td>
+<td><tt class="docutils literal">0x09ea83f625023801fd612</tt></td>
+</tr>
+</tbody>
+</table>
+</div>
+</body>
+</html>

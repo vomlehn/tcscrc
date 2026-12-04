@@ -1,0 +1,37 @@
+# What each directory of tcscrc is, by the TCS code categories: see "Code
+# categories" in tcs-helpers' README. A directory stands for everything
+# under it but what a deeper path covers, and a file at the top is
+# infrastructure. make operational-names holds this to the files git
+# tracks, and to the names of the crates and Python packages in each.
+
+[categories]
+# tcscrc, in Rust, for C and C++, and for Python.
+operational = [
+	"tcscrc",
+	"tcscrc-c",
+	"tcscrc-python",
+]
+
+# The generator of the catalogue, which makes what operational code is
+# built from.
+software-tools = [
+	"tools",
+]
+
+# Every test.
+verification-tools = [
+	"*/tests",
+	"tcscrc-python/python/tests",
+]
+
+# What builds, documents and checks the rest.
+infrastructure = [
+	".github",
+	"docs",
+	"packaging",
+]
+
+# The programs that show how each interface is used.
+examples = [
+	"*/examples",
+]

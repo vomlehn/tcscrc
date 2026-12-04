@@ -1,0 +1,20 @@
+Package: tcscrc
+Version: @VERSION@
+Architecture: @ARCH@
+Maintainer: David VomLehn <dvomlehn@gmail.com>
+Installed-Size: @SIZE@
+Depends: @SHLIBS@
+Recommends: python3 (>= 3.10)
+Section: libs
+Priority: optional
+Homepage: https://github.com/vomlehn/tcscrc
+Description: every CRC, by name or by its parameters
+ tcscrc computes every CRC: each algorithm of the reveng catalogue of
+ parametrised CRC algorithms, found by its name or any alias, in any case,
+ and any other stated by its parameters, of any width from 1 to 128 bits.
+ It is operational code: it allocates nothing to compute, and is the one
+ CRC implementation tcspecial and expectb use.
+ .
+ This package holds the C/C++ library (shared and static), its header,
+ tcscrc-c.h, and pkg-config file, the Python 3 package over it, and the
+ documentation, all under /opt/tcs.

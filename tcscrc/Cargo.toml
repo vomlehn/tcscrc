@@ -1,0 +1,26 @@
+[package]
+name = "tcscrc"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = """\
+Every CRC: the reveng catalogue's algorithms by name or alias, and any \
+other by its parameters, of any width from 1 to 128 bits; no_std and \
+allocation-free"""
+readme = "README.md"
+documentation = "https://docs.rs/tcscrc"
+homepage = "https://vomlehn.github.io/tcscrc/"
+keywords = ["crc", "checksum", "reveng", "no_std", "embedded"]
+categories = ["algorithms", "no-std", "embedded"]
+
+[dependencies]
+
+[dev-dependencies]
+# What the generated catalogue is held to: see tools/gen-catalogue.
+crc-catalog = "2.5"
+
+[lints]
+workspace = true

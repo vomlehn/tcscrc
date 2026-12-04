@@ -1,0 +1,591 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="generator" content="Docutils 0.22.4: https://docutils.sourceforge.io/" />
+<title>tcscrc Design</title>
+<style type="text/css">
+
+/*
+:Author: David Goodger (goodger@python.org)
+:Id: $Id: html4css1.css 9511 2024-01-13 09:50:07Z milde $
+:Copyright: This stylesheet has been placed in the public domain.
+
+Default cascading style sheet for the HTML output of Docutils.
+Despite the name, some widely supported CSS2 features are used.
+
+See https://docutils.sourceforge.io/docs/howto/html-stylesheets.html for how to
+customize this style sheet.
+*/
+
+/* used to remove borders from tables and images */
+.borderless, table.borderless td, table.borderless th {
+  border: 0 }
+
+table.borderless td, table.borderless th {
+  /* Override padding for "table.docutils td" with "! important".
+     The right padding separates the table cells. */
+  padding: 0 0.5em 0 0 ! important }
+
+.first {
+  /* Override more specific margin styles with "! important". */
+  margin-top: 0 ! important }
+
+.last, .with-subtitle {
+  margin-bottom: 0 ! important }
+
+.hidden {
+  display: none }
+
+.subscript {
+  vertical-align: sub;
+  font-size: smaller }
+
+.superscript {
+  vertical-align: super;
+  font-size: smaller }
+
+a.toc-backref {
+  text-decoration: none ;
+  color: black }
+
+blockquote.epigraph {
+  margin: 2em 5em ; }
+
+dl.docutils dd {
+  margin-bottom: 0.5em }
+
+object[type="image/svg+xml"], object[type="application/x-shockwave-flash"] {
+  overflow: hidden;
+}
+
+/* Uncomment (and remove this text!) to get bold-faced definition list terms
+dl.docutils dt {
+  font-weight: bold }
+*/
+
+div.abstract {
+  margin: 2em 5em }
+
+div.abstract p.topic-title {
+  font-weight: bold ;
+  text-align: center }
+
+div.admonition, div.attention, div.caution, div.danger, div.error,
+div.hint, div.important, div.note, div.tip, div.warning {
+  margin: 2em ;
+  border: medium outset ;
+  padding: 1em }
+
+div.admonition p.admonition-title, div.hint p.admonition-title,
+div.important p.admonition-title, div.note p.admonition-title,
+div.tip p.admonition-title {
+  font-weight: bold ;
+  font-family: sans-serif }
+
+div.attention p.admonition-title, div.caution p.admonition-title,
+div.danger p.admonition-title, div.error p.admonition-title,
+div.warning p.admonition-title, .code .error {
+  color: red ;
+  font-weight: bold ;
+  font-family: sans-serif }
+
+/* Uncomment (and remove this text!) to get reduced vertical space in
+   compound paragraphs.
+div.compound .compound-first, div.compound .compound-middle {
+  margin-bottom: 0.5em }
+
+div.compound .compound-last, div.compound .compound-middle {
+  margin-top: 0.5em }
+*/
+
+div.dedication {
+  margin: 2em 5em ;
+  text-align: center ;
+  font-style: italic }
+
+div.dedication p.topic-title {
+  font-weight: bold ;
+  font-style: normal }
+
+div.figure {
+  margin-left: 2em ;
+  margin-right: 2em }
+
+div.footer, div.header {
+  clear: both;
+  font-size: smaller }
+
+div.line-block {
+  display: block ;
+  margin-top: 1em ;
+  margin-bottom: 1em }
+
+div.line-block div.line-block {
+  margin-top: 0 ;
+  margin-bottom: 0 ;
+  margin-left: 1.5em }
+
+div.sidebar {
+  margin: 0 0 0.5em 1em ;
+  border: medium outset ;
+  padding: 1em ;
+  background-color: #ffffee ;
+  width: 40% ;
+  float: right ;
+  clear: right }
+
+div.sidebar p.rubric {
+  font-family: sans-serif ;
+  font-size: medium }
+
+div.system-messages {
+  margin: 5em }
+
+div.system-messages h1 {
+  color: red }
+
+div.system-message {
+  border: medium outset ;
+  padding: 1em }
+
+div.system-message p.system-message-title {
+  color: red ;
+  font-weight: bold }
+
+div.topic {
+  margin: 2em }
+
+h1.section-subtitle, h2.section-subtitle, h3.section-subtitle,
+h4.section-subtitle, h5.section-subtitle, h6.section-subtitle {
+  margin-top: 0.4em }
+
+h1.title {
+  text-align: center }
+
+h2.subtitle {
+  text-align: center }
+
+hr.docutils {
+  width: 75% }
+
+img.align-left, .figure.align-left, object.align-left, table.align-left {
+  clear: left ;
+  float: left ;
+  margin-right: 1em }
+
+img.align-right, .figure.align-right, object.align-right, table.align-right {
+  clear: right ;
+  float: right ;
+  margin-left: 1em }
+
+img.align-center, .figure.align-center, object.align-center {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+table.align-center {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.align-left {
+  text-align: left }
+
+.align-center {
+  clear: both ;
+  text-align: center }
+
+.align-right {
+  text-align: right }
+
+/* reset inner alignment in figures */
+div.align-right {
+  text-align: inherit }
+
+/* div.align-center * { */
+/*   text-align: left } */
+
+.align-top    {
+  vertical-align: top }
+
+.align-middle {
+  vertical-align: middle }
+
+.align-bottom {
+  vertical-align: bottom }
+
+ol.simple, ul.simple {
+  margin-bottom: 1em }
+
+ol.arabic {
+  list-style: decimal }
+
+ol.loweralpha {
+  list-style: lower-alpha }
+
+ol.upperalpha {
+  list-style: upper-alpha }
+
+ol.lowerroman {
+  list-style: lower-roman }
+
+ol.upperroman {
+  list-style: upper-roman }
+
+p.attribution {
+  text-align: right ;
+  margin-left: 50% }
+
+p.caption {
+  font-style: italic }
+
+p.credits {
+  font-style: italic ;
+  font-size: smaller }
+
+p.label {
+  white-space: nowrap }
+
+p.rubric {
+  font-weight: bold ;
+  font-size: larger ;
+  color: maroon ;
+  text-align: center }
+
+p.sidebar-title {
+  font-family: sans-serif ;
+  font-weight: bold ;
+  font-size: larger }
+
+p.sidebar-subtitle {
+  font-family: sans-serif ;
+  font-weight: bold }
+
+p.topic-title {
+  font-weight: bold }
+
+pre.address {
+  margin-bottom: 0 ;
+  margin-top: 0 ;
+  font: inherit }
+
+pre.literal-block, pre.doctest-block, pre.math, pre.code {
+  margin-left: 2em ;
+  margin-right: 2em }
+
+pre.code .ln { color: gray; } /* line numbers */
+pre.code, code { background-color: #eeeeee }
+pre.code .comment, code .comment { color: #5C6576 }
+pre.code .keyword, code .keyword { color: #3B0D06; font-weight: bold }
+pre.code .literal.string, code .literal.string { color: #0C5404 }
+pre.code .name.builtin, code .name.builtin { color: #352B84 }
+pre.code .deleted, code .deleted { background-color: #DEB0A1}
+pre.code .inserted, code .inserted { background-color: #A3D289}
+
+span.classifier {
+  font-family: sans-serif ;
+  font-style: oblique }
+
+span.classifier-delimiter {
+  font-family: sans-serif ;
+  font-weight: bold }
+
+span.interpreted {
+  font-family: sans-serif }
+
+span.option {
+  white-space: nowrap }
+
+span.pre {
+  white-space: pre }
+
+span.problematic, pre.problematic {
+  color: red }
+
+span.section-subtitle {
+  /* font-size relative to parent (h1..h6 element) */
+  font-size: 80% }
+
+table.citation {
+  border-left: solid 1px gray;
+  margin-left: 1px }
+
+table.docinfo {
+  margin: 2em 4em }
+
+table.docutils {
+  margin-top: 0.5em ;
+  margin-bottom: 0.5em }
+
+table.footnote {
+  border-left: solid 1px black;
+  margin-left: 1px }
+
+table.docutils td, table.docutils th,
+table.docinfo td, table.docinfo th {
+  padding-left: 0.5em ;
+  padding-right: 0.5em ;
+  vertical-align: top }
+
+table.docutils th.field-name, table.docinfo th.docinfo-name {
+  font-weight: bold ;
+  text-align: left ;
+  white-space: nowrap ;
+  padding-left: 0 }
+
+/* "booktabs" style (no vertical lines) */
+table.docutils.booktabs {
+  border: 0px;
+  border-top: 2px solid;
+  border-bottom: 2px solid;
+  border-collapse: collapse;
+}
+table.docutils.booktabs * {
+  border: 0px;
+}
+table.docutils.booktabs th {
+  border-bottom: thin solid;
+  text-align: left;
+}
+
+h1 tt.docutils, h2 tt.docutils, h3 tt.docutils,
+h4 tt.docutils, h5 tt.docutils, h6 tt.docutils {
+  font-size: 100% }
+
+ul.auto-toc {
+  list-style-type: none }
+
+</style>
+</head>
+<body>
+<div class="document" id="tcscrc-design">
+<h1 class="title">tcscrc Design</h1>
+
+<div class="contents local topic" id="table-of-contents">
+<p class="topic-title"><a class="reference internal" href="#top">Table of Contents</a></p>
+<ul class="simple">
+<li><a class="reference internal" href="#what-it-is-for" id="toc-entry-1">What It Is For</a></li>
+<li><a class="reference internal" href="#requirements" id="toc-entry-2">Requirements</a><ul>
+<li><a class="reference internal" href="#one-implementation" id="toc-entry-3">One implementation</a></li>
+<li><a class="reference internal" href="#every-crc" id="toc-entry-4">Every CRC</a></li>
+<li><a class="reference internal" href="#names" id="toc-entry-5">Names</a></li>
+<li><a class="reference internal" href="#flight-software" id="toc-entry-6">Flight software</a></li>
+<li><a class="reference internal" href="#c-and-c" id="toc-entry-7">C and C++</a></li>
+<li><a class="reference internal" href="#python" id="toc-entry-8">Python</a></li>
+<li><a class="reference internal" href="#delivery" id="toc-entry-9">Delivery</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#how-it-works" id="toc-entry-10">How It Works</a><ul>
+<li><a class="reference internal" href="#the-register" id="toc-entry-11">The register</a></li>
+<li><a class="reference internal" href="#a-digest-s-state" id="toc-entry-12">A digest's state</a></li>
+<li><a class="reference internal" href="#the-catalogue" id="toc-entry-13">The catalogue</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#where-it-is-used" id="toc-entry-14">Where It Is Used</a></li>
+</ul>
+</div>
+<div class="section" id="what-it-is-for">
+<h1><a class="toc-backref" href="#toc-entry-1">What It Is For</a></h1>
+<p>The TCS software computes CRCs in several places: tcspecial checks what it
+keeps on storage and the frames a device sends, and expectb's scripts check
+what a device says. Each had a CRC of its own: tcspecial one, through
+tcs-xtce's routine, and expectb a table of the whole catalogue. tcscrc is the
+one they share, so that a CRC is named, stated and computed one way across
+the TCS software, and a mistake in it is fixed once.</p>
+<p>The qualities that decide its design are the TCS software's, in their order:
+<strong>reliability</strong>, then <strong>ease of use</strong>, then <strong>maintainability</strong>, then
+<strong>flexibility</strong>.</p>
+</div>
+<div class="section" id="requirements">
+<h1><a class="toc-backref" href="#toc-entry-2">Requirements</a></h1>
+<p>Each requirement says why it is there. A requirement the code no longer
+meets is a bug in one or the other.</p>
+<div class="section" id="one-implementation">
+<h2><a class="toc-backref" href="#toc-entry-3">One implementation</a></h2>
+<dl class="docutils">
+<dt>Requirement</dt>
+<dd><p class="first">There is one implementation of the CRC, in Rust, the <tt class="docutils literal">tcscrc</tt> crate.
+C, C++ and Python use it through bridges -- <tt class="docutils literal"><span class="pre">tcscrc-c</span></tt> and
+<tt class="docutils literal"><span class="pre">tcscrc-python</span></tt> -- that hold no CRC arithmetic of their own.</p>
+<p class="last">Why: two implementations are two sets of bugs, and a CRC two languages
+computed differently is a link that fails only between them.</p>
+</dd>
+</dl>
+</div>
+<div class="section" id="every-crc">
+<h2><a class="toc-backref" href="#toc-entry-4">Every CRC</a></h2>
+<dl class="docutils">
+<dt>Requirement</dt>
+<dd><p class="first">Any CRC of the Rocksoft model can be stated: a width from 1 to 128 bits,
+a polynomial, an initial register, whether bytes go in reflected,
+whether the result comes out reflected, and a final XOR, each value in
+the low <em>width</em> bits. Parameters outside that -- a width out of range, a
+value with a bit at or above the width, an even polynomial -- are
+refused, with what is wrong, when they are stated, not computed with.</p>
+<p class="last">Why: a device may use any CRC, and a configuration that states a
+CRC wrongly should be refused when it is loaded, not fail in flight.
+Input and output reflection are separate because some CRCs, such as
+CRC-12/UMTS, reflect one and not the other.</p>
+</dd>
+<dt>Requirement</dt>
+<dd><p class="first">Every algorithm of the reveng catalogue is in <tt class="docutils literal"><span class="pre">tcscrc::CATALOGUE</span></tt>,
+with its name, aliases, class, parameters, check value and residue.
+The table is generated from the catalogue by <tt class="docutils literal"><span class="pre">tools/gen-catalogue</span></tt>,
+and a test holds every entry to the <tt class="docutils literal"><span class="pre">crc-catalog</span></tt> crate's statement of
+it, a second reading of the same catalogue.</p>
+<p class="last">Why: typed in by hand, 113 sets of parameters are 113 chances of a typo;
+generated and checked against a second source, a mistake in either is
+found.</p>
+</dd>
+<dt>Requirement</dt>
+<dd><p class="first">Every algorithm gives its check value, computed by the table and by the
+model a bit at a time, and the two agree on data of every length up to
+three bytes past a table's span, whole and in pieces.</p>
+<p class="last">Why: the check value is the catalogue's own test of an algorithm;
+comparing with the bitwise model as well tests the table on data the
+check value does not cover.</p>
+</dd>
+</dl>
+</div>
+<div class="section" id="names">
+<h2><a class="toc-backref" href="#toc-entry-5">Names</a></h2>
+<dl class="docutils">
+<dt>Requirement</dt>
+<dd><p class="first">An algorithm is found by its name or any of its aliases, comparing only
+letters and digits and ignoring case. No two names of the catalogue are
+the same name when compared so, and a test checks every pair.</p>
+<p class="last">Why: a configuration's author writes the name they know, in the case and
+punctuation they remember -- <tt class="docutils literal"><span class="pre">CRC-32C</span></tt>, <tt class="docutils literal">crc32c</tt>, <tt class="docutils literal">crc16_kermit</tt>,
+which is how expectb's scripts spelled them -- and a lookup that missed
+on a hyphen would be a configuration refused for nothing. Ignoring so
+much is safe only while it never makes two algorithms one, which is what
+the test holds it to.</p>
+</dd>
+<dt>Requirement</dt>
+<dd><p class="first">The aliases are the catalogue's, and no others.</p>
+<p class="last">Why: the catalogue is the one authority on what a name means; a TCS
+alias of its own would be a name nobody else uses the same way.</p>
+</dd>
+</dl>
+</div>
+<div class="section" id="flight-software">
+<h2><a class="toc-backref" href="#toc-entry-6">Flight software</a></h2>
+<dl class="docutils">
+<dt>Requirement</dt>
+<dd><p class="first">The <tt class="docutils literal">tcscrc</tt> crate is <tt class="docutils literal">no_std</tt> and allocates nothing. A <tt class="docutils literal">Crc</tt> can
+be made by a <tt class="docutils literal">const fn</tt>, so that it can be a <tt class="docutils literal">static</tt>.</p>
+<p class="last">Why: it runs on the vehicle, where nothing may allocate once a program
+is running, and may run where there is no operating system.</p>
+</dd>
+<dt>Requirement</dt>
+<dd>Computing a CRC allocates nothing in any language. The C bridge
+allocates a CRC's table only in <tt class="docutils literal">tcscrc_crc_new</tt>, which a program
+calls as it starts; the Python bridge allocates the objects Python
+makes for every value.</dd>
+<dt>Requirement</dt>
+<dd>Every type may be sent between threads, and every type but a digest may
+be shared by threads at once. A <tt class="docutils literal">Crc</tt> never changes once made; a
+digest changes with each update.</dd>
+</dl>
+</div>
+<div class="section" id="c-and-c">
+<h2><a class="toc-backref" href="#toc-entry-7">C and C++</a></h2>
+<dl class="docutils">
+<dt>Requirement</dt>
+<dd><p class="first">C and C++ include one header, <tt class="docutils literal"><span class="pre">tcscrc-c.h</span></tt>, which serves both: the C
+declarations under <tt class="docutils literal">extern &quot;C&quot;</tt>, and, for C++ alone, a class that
+frees its CRC itself. A test compiles a program against it with gcc as
+C11 and with g++ as C++11, with every warning an error, and runs both,
+which must print the catalogue's figures.</p>
+<p class="last">Why: the header is written by hand, so nothing else proves it says what
+the library does.</p>
+</dd>
+<dt>Requirement</dt>
+<dd>The shared library's soname is <tt class="docutils literal"><span class="pre">libtcscrc-c.so.&lt;ABI&gt;</span></tt>, the ABI's
+version in <tt class="docutils literal"><span class="pre">tcscrc-c/abi-version</span></tt>, which goes up only when a program
+built against the old header would no longer work.</dd>
+</dl>
+</div>
+<div class="section" id="python">
+<h2><a class="toc-backref" href="#toc-entry-8">Python</a></h2>
+<dl class="docutils">
+<dt>Requirement</dt>
+<dd>Python uses the crate through an extension module, built with PyO3 for
+the stable ABI of Python 3.10, so that one build serves every Python
+from 3.10 on and a wheel needs nothing compiled where it is installed.</dd>
+</dl>
+</div>
+<div class="section" id="delivery">
+<h2><a class="toc-backref" href="#toc-entry-9">Delivery</a></h2>
+<dl class="docutils">
+<dt>Requirement</dt>
+<dd>tcscrc is delivered as the <tt class="docutils literal">tcscrc</tt> crate on crates.io; the <tt class="docutils literal">tcscrc</tt>
+.deb and .rpm packages, holding the C/C++ library and the Python
+package under <tt class="docutils literal">/opt/tcs</tt>; and the <tt class="docutils literal">tcscrc</tt> distribution on PyPI.
+Everything here is operational code, and named as operational code is:
+<tt class="docutils literal">tcs</tt> followed by a letter.</dd>
+</dl>
+</div>
+</div>
+<div class="section" id="how-it-works">
+<h1><a class="toc-backref" href="#toc-entry-10">How It Works</a></h1>
+<div class="section" id="the-register">
+<h2><a class="toc-backref" href="#toc-entry-11">The register</a></h2>
+<p>A CRC is a register of <em>width</em> bits that each bit of the data is shifted
+through. <tt class="docutils literal"><span class="pre">Params::bitwise</span></tt> does exactly that, a bit at a time, and is the
+model the rest is tested against; it is too slow to fly.</p>
+<p><tt class="docutils literal">Crc</tt> does it a byte at a time, from a table of what each value of the byte
+the register meets does to it. To make one loop serve every width, the
+register is kept where a byte lines up with it whatever the width:</p>
+<ul class="simple">
+<li>Where bytes go in reflected, the register is kept reflected, in the low
+bits of a <tt class="docutils literal">u128</tt>, and a byte meets its low eight bits.</li>
+<li>Otherwise it is kept in the <em>high</em> bits of the <tt class="docutils literal">u128</tt>, and a byte meets
+its top eight.</li>
+</ul>
+<p>So a CRC-3 and a CRC-82 take the same steps, and a width less than eight
+needs nothing special. At the end the register is moved back to the low bits
+and reflected if the output's reflection differs from the input's, which is
+how CRC-12/UMTS comes out right.</p>
+<p>The table is 256 <tt class="docutils literal">u128</tt> registers, 4 KiB, made by <tt class="docutils literal"><span class="pre">Crc::new</span></tt>, a
+<tt class="docutils literal">const fn</tt>.</p>
+</div>
+<div class="section" id="a-digest-s-state">
+<h2><a class="toc-backref" href="#toc-entry-12">A digest's state</a></h2>
+<p>A <tt class="docutils literal">Digest</tt> borrows its <tt class="docutils literal">Crc</tt>. A C or Python caller cannot hold a Rust
+borrow between calls, so <tt class="docutils literal"><span class="pre">Digest::state</span></tt> gives the register, and
+<tt class="docutils literal"><span class="pre">Crc::resume</span></tt> takes it up again; the bridges keep the state in the
+caller's <tt class="docutils literal">tcscrc_digest</tt> or <tt class="docutils literal">Digest</tt> object. The state means nothing
+outside the library.</p>
+</div>
+<div class="section" id="the-catalogue">
+<h2><a class="toc-backref" href="#toc-entry-13">The catalogue</a></h2>
+<p><tt class="docutils literal"><span class="pre">tools/gen-catalogue</span></tt> reads the catalogue's page of every algorithm and
+writes four files:</p>
+<ul class="simple">
+<li><tt class="docutils literal">tcscrc/src/catalogue.rs</tt>, the table;</li>
+<li><tt class="docutils literal">tcscrc/tests/against_crc_catalog.rs</tt>, the test against
+<tt class="docutils literal"><span class="pre">crc-catalog</span></tt>;</li>
+<li><tt class="docutils literal"><span class="pre">tcscrc-c/src/names.rs</span></tt>, the names as C strings, which a test holds to
+the table's;</li>
+<li><tt class="docutils literal">docs/catalogue.rst</tt>, the manual's list.</li>
+</ul>
+<p>It takes only facts from the page: numbers and names. The page is not kept
+here; <tt class="docutils literal">make catalogue <span class="pre">PAGE=&lt;all.htm&gt;</span></tt> remakes the four files from a copy
+saved from <a class="reference external" href="https://reveng.sourceforge.io/crc-catalogue/all.htm">https://reveng.sourceforge.io/crc-catalogue/all.htm</a>.</p>
+</div>
+</div>
+<div class="section" id="where-it-is-used">
+<h1><a class="toc-backref" href="#toc-entry-14">Where It Is Used</a></h1>
+<ul class="simple">
+<li>tcspecial's <tt class="docutils literal">tcsprotocol</tt> names and computes the CRCs a configuration
+states, such as a framing node's checksum, through tcscrc.</li>
+<li>expectb's scripts name a CRC as tcscrc does.</li>
+</ul>
+</div>
+</div>
+</body>
+</html>

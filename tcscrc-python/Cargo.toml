@@ -1,0 +1,34 @@
+[package]
+name = "tcscrc-python"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = """\
+The bridge from Python to tcscrc: the extension module tcscrc._native, \
+which the tcscrc Python distribution is built on"""
+# It reaches users only inside the tcscrc Python wheels, which maturin
+# builds from python/pyproject.toml, and the system packages.
+publish = false
+
+[lib]
+# libtcscrc_python.so, which make copies to python/tcscrc/_native.abi3.so.
+# Python is what calls it, so it has no test harness of its own: its
+# tests are the Python ones, python/tests. A harness would have to link
+# libpython, which an extension module does not.
+name = "_native"
+crate-type = ["cdylib"]
+test = false
+doctest = false
+
+[dependencies]
+# abi3 from Python 3.10, so one build serves every Python from 3.10 on; and
+# extension-module, so that it takes libpython from the interpreter that
+# loads it rather than linking one of its own.
+pyo3 = { version = "0.30", features = ["extension-module", "abi3-py310"] }
+tcscrc = { path = "../tcscrc", version = "=0.1.0" }
+
+[lints]
+workspace = true

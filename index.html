@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>tcscrc</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">tcscrc</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<h2 id="toc-title">Table of Contents</h2>
+<ul>
+<li><a href="#languages" id="toc-languages">Languages</a></li>
+<li><a href="#memory-and-threads" id="toc-memory-and-threads">Memory and
+threads</a></li>
+<li><a href="#changing-the-catalogue"
+id="toc-changing-the-catalogue">Changing the catalogue</a></li>
+<li><a href="#publishing-a-release"
+id="toc-publishing-a-release">Publishing a release</a></li>
+</ul>
+</nav>
+<p>Operational code: every CRC – the reveng catalogue’s algorithms by
+name or by any alias, and any other by its parameters, of any width from
+1 to 128 bits – in Rust, for C and C++, and for Python, allocating
+nothing to compute.</p>
+<p>Summary</p>
+<p>tcscrc computes CRCs. It has every algorithm of Greg Cook’s <a
+href="https://reveng.sourceforge.io/crc-catalogue/">catalogue of
+parametrised CRC algorithms</a>, 113 of them, each found by its name or
+any of its aliases in any case, with or without its punctuation:
+<code>CRC-16/IBM-3740</code>, <code>crc16_ibm_3740</code> and
+<code>CRC-16/CCITT-FALSE</code> are one algorithm. Any other CRC is
+stated by its parameters, in the Rocksoft model the catalogue uses.</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode rust"><code class="sourceCode rust"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">let</span> kermit <span class="op">=</span> <span class="pp">tcscrc::</span>find(<span class="st">&quot;CRC-16/CCITT&quot;</span>)<span class="op">.</span>expect(<span class="st">&quot;an alias of KERMIT&quot;</span>)<span class="op">;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">let</span> crc <span class="op">=</span> <span class="pp">tcscrc::Crc::</span>new(kermit<span class="op">.</span>params)<span class="op">;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="pp">assert_eq!</span>(crc<span class="op">.</span>checksum(<span class="st">b&quot;123456789&quot;</span>)<span class="op">,</span> kermit<span class="op">.</span>check)<span class="op">;</span></span></code></pre></div>
+<p>It is the CRC of the TCS software, used by <a
+href="https://github.com/vomlehn/tcspecial">tcspecial</a> and <a
+href="https://github.com/vomlehn/expectb">expectb</a>, so that a CRC is
+named and computed one way across them.</p>
+<h1 id="languages">Languages</h1>
+<p>One library, written once, in Rust, with bridges to it:</p>
+<ul>
+<li>Rust: the <code>tcscrc</code> crate, <code>no_std</code>.</li>
+<li>C and C++: <code>libtcscrc-c</code>, built from
+<code>tcscrc-c</code>, with one header, <code>tcscrc-c.h</code>, for
+both languages; a test compiles a program against it as C and as C++ and
+runs both.</li>
+<li>Python 3.10 and later: the <code>tcscrc</code> package, the crate
+through the extension module <code>tcscrc._native</code>, built from
+<code>tcscrc-python</code>.</li>
+</ul>
+<p>All three are operational code, which a mission depends on while it
+operates; the catalogue’s generator, <code>tools/gen-catalogue</code>,
+is a software tool, and the tests are verification tools.
+<code>categories.toml</code> puts each directory in its category, as
+“Code categories” in <a
+href="https://github.com/vomlehn/tcs-helpers#code-categories">tcs-helpers’
+README</a> defines them.</p>
+<h1 id="memory-and-threads">Memory and threads</h1>
+<p>Computing a CRC allocates nothing, in any language. A CRC’s table, 4
+KiB, is made once: in Rust by a <code>const fn</code>, so it can be a
+<code>static</code>; in C by <code>tcscrc_crc_new</code>, as a program
+starts. Everything may be shared between threads, except a digest, a CRC
+running over data in pieces, which one thread uses at a time.</p>
+<p>Documentation</p>
+<ul>
+<li><a href="docs/tcscrc.html">tcscrc User Guide</a>: installing it, and
+using it from each language.</li>
+<li><a href="docs/catalogue.html">The Catalogue of CRCs</a>: every
+algorithm.</li>
+<li><a href="docs/tcscrc-design.html">tcscrc Design</a>: its
+requirements, and how it meets them.</li>
+<li>The crate’s API: <a
+href="https://docs.rs/tcscrc">docs.rs/tcscrc</a>. The C and C++ API: the
+Doxygen comments in <a
+href="tcscrc-c/include/tcscrc-c.h"><code>tcscrc-c/include/tcscrc-c.h</code></a>.
+The Python API: <code>help(tcscrc)</code>.</li>
+</ul>
+<p>Deliverables</p>
+<p>None is published yet.</p>
+<ul>
+<li><strong>crates.io:</strong>
+<ul>
+<li><code>tcscrc</code>, the library (not yet published). Needs:
+<ul>
+<li>a Rust toolchain: <a href="https://rustup.rs">rustup</a> or the
+system; not supplied.</li>
+<li>nothing else.</li>
+</ul></li>
+</ul></li>
+<li><strong>rpm</strong> and <strong>deb:</strong>
+<ul>
+<li><code>tcscrc</code> (not yet published): the C/C++ library
+<code>libtcscrc-c</code>, shared and static, its header
+<code>tcscrc-c.h</code> and <code>tcscrc-c.pc</code>; the Python package
+<code>tcscrc</code>; the documents; the C and C++ examples. Needs:
+<ul>
+<li>the C library: the distribution; installed with it.</li>
+<li>Python 3.10 or later (<code>python3</code>): the distribution;
+recommended, for the Python package.</li>
+</ul></li>
+</ul></li>
+<li><strong>PyPI:</strong>
+<ul>
+<li><code>tcscrc</code> (not yet published): the Python package, with
+the compiled library in each wheel. Needs:
+<ul>
+<li>Python 3.10 or later: <a
+href="https://www.python.org">python.org</a> or the system; not
+supplied.</li>
+<li>to build from the sdist, a Rust toolchain; not supplied.</li>
+</ul></li>
+</ul></li>
+</ul>
+<p>Building</p>
+<p>From the repository root:</p>
+<ol type="1">
+<li><p>Have a Rust toolchain, the newest stable
+(<code>rustup update stable</code>), and Python 3.10 or later with
+<code>ruff</code> and <code>mypy</code> for the checks.</p></li>
+<li><p>Have <a
+href="https://github.com/vomlehn/tcs-helpers">tcs-helpers</a> checked
+out beside this repository, or set <code>TCS_HELPERS</code> to where it
+is: the checks and the packaging use it from its checkout.</p></li>
+<li><p>Build and test:</p>
+<pre><code>make build     # the crates, and the Python module in place
+make test      # Rust, C and C++ (needs gcc and g++), and Python
+make check     # everything make test does, and clippy, rustfmt, ruff,
+               # mypy, line widths, the HTML pages and the names</code></pre>
+<p><code>make help</code> lists every target.</p></li>
+<li><p>To build the packages, <code>make packages</code> (needs
+<code>dpkg-deb</code> and <code>rpmbuild</code>); they are written to
+<code>build/packages</code>. To build the Python wheel and sdist,
+<code>make python-dist</code>, which needs <code>maturin</code> and
+<code>twine</code>.</p></li>
+</ol>
+<h1 id="changing-the-catalogue">Changing the catalogue</h1>
+<p>The catalogue’s four generated files are committed. When the reveng
+catalogue changes:</p>
+<ol type="1">
+<li>Save its page of every algorithm,
+https://reveng.sourceforge.io/crc-catalogue/all.htm, somewhere outside
+this repository.</li>
+<li>Run <code>make catalogue PAGE=&lt;that file&gt;</code>.</li>
+<li>Run <code>make check</code>. The test against the
+<code>crc-catalog</code> crate fails where that crate has not caught up;
+update it in <code>tcscrc/Cargo.toml</code> when it has.</li>
+</ol>
+<h1 id="publishing-a-release">Publishing a release</h1>
+<p>Publishing is outward and cannot be taken back, so it is done by
+hand:</p>
+<ol type="1">
+<li>Set the version in <code>Cargo.toml</code>’s
+<code>[workspace.package]</code>, the <code>version = "=..."</code> of
+each crate’s <code>tcscrc</code> dependency, and
+<code>tcscrc-python/python/pyproject.toml</code>; add the release’s
+entry to <code>CHANGELOG.md</code> and
+<code>docs/release-notes/&lt;version&gt;.md</code>;
+<code>make check</code>.</li>
+<li>crates.io: <code>cargo publish -p tcscrc</code>.</li>
+<li>PyPI: <code>make python-dist</code>, then
+<code>python3 -m twine upload dist/*</code>. A wheel built here is for
+this platform alone; build the others in CI.</li>
+<li>The .deb and .rpm:
+<code>make publish-release RELEASE_TAG=v&lt;version&gt; RELEASE_NOTES=docs/release-notes/&lt;version&gt;.md</code>,
+which builds the packages and publishes them as the GitHub release.</li>
+</ol>
+<p>License</p>
+<p>Licensed under either of the <a href="LICENSE-APACHE">Apache License,
+Version 2.0</a> or the <a href="LICENSE-MIT">MIT license</a>, at your
+option.</p>
+<p>The catalogue’s figures – each algorithm’s parameters, check value,
+residue, class and names – are from Greg Cook’s <a
+href="https://reveng.sourceforge.io/crc-catalogue/">catalogue of
+parametrised CRC algorithms</a>, and are checked against the <a
+href="https://crates.io/crates/crc-catalog">crc-catalog</a> crate’s.</p>
+</body>
+</html>

@@ -1,0 +1,30 @@
+# Builds and tests tcscrc on every push and pull request: the crates, the
+# C and C++ programs against the header, and the Python package, with the
+# checks make check runs that need nothing outside this repository.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+          targets: thumbv7em-none-eabihf
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - run: python3 -m pip install ruff mypy
+      - run: cargo clippy --workspace --all-targets -- -D warnings
+      - run: cargo fmt --all -- --check
+      - run: cargo build -p tcscrc --target thumbv7em-none-eabihf
+      - run: make test
+      - run: make line-width
+      - run: >-
+          cd tcscrc-python/python && ruff check . && ruff format --check .
+          && mypy --strict tcscrc tests

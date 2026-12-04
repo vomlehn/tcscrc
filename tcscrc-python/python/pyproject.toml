@@ -1,0 +1,85 @@
+# tcscrc for Python: the Rust crate tcscrc, through the extension module
+# tcscrc._native, which maturin builds from ../Cargo.toml (tcscrc-python),
+# with PyO3's stable ABI from Python 3.10, so that each wheel is for one
+# platform and every Python from 3.10 on, and building the sdist needs a
+# Rust toolchain. `make install-files` installs the package without pip,
+# for the system packages; this file is for the wheels and the sdist that
+# go to PyPI, built by `make python-dist`.
+#
+# LICENSE-APACHE and LICENSE-MIT here are links to the repository's,
+# which the sdist and the wheel hold as files. README.md is this
+# distribution's page on PyPI, with every link absolute.
+
+[build-system]
+requires = ["maturin>=1.9,<2"]
+build-backend = "maturin"
+
+[project]
+name = "tcscrc"
+# The workspace's version, in ../../Cargo.toml, which make check holds
+# this to.
+version = "0.1.0"
+description = """\
+Every CRC: the reveng catalogue's algorithms by name or alias, and any \
+other by its parameters, of any width from 1 to 128 bits\
+"""
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT OR Apache-2.0"
+license-files = ["LICENSE-APACHE", "LICENSE-MIT"]
+authors = [{ name = "David VomLehn" }]
+keywords = ["crc", "checksum", "reveng", "telemetry", "spacecraft"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Rust",
+    "Topic :: Software Development :: Libraries",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Repository = "https://github.com/vomlehn/tcscrc"
+Documentation = "https://vomlehn.github.io/tcscrc/docs/tcscrc.html"
+"Rust crate" = "https://crates.io/crates/tcscrc"
+
+[tool.maturin]
+python-source = "."
+module-name = "tcscrc._native"
+manifest-path = "../Cargo.toml"
+# Without its symbols, which a user's wheel has no use for.
+strip = true
+# The extension module make builds in place, which the wheel's own build
+# replaces, and the bytecode.
+exclude = ["tcscrc/_native*.so", "tcscrc/__pycache__/**"]
+
+# `make check` runs `ruff check`, `ruff format --check`, and
+# `mypy --strict` here, as it runs clippy and rustfmt over the crates.
+[tool.ruff]
+line-length = 80
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "I", "SIM", "UP", "D"]
+ignore = [
+    # The docstrings are this repository's prose, not pydocstyle's: a
+    # summary may run past one line and need not end the line.
+    "D200", "D205", "D209", "D212", "D213", "D400", "D401", "D415",
+    "D105", "D107", "D203",
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Tests are described by their module docstrings, and a stub's methods
+# by its classes'.
+"tests/*" = ["D101", "D102", "D103", "D104", "D107"]
+"*.pyi" = ["D102", "D103", "D105", "D107"]
+
+[tool.mypy]
+strict = true

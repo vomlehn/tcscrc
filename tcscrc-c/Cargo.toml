@@ -1,0 +1,28 @@
+[package]
+name = "tcscrc-c"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = """\
+tcscrc for C and C++: the reveng catalogue's CRCs by name or alias, and \
+any other by its parameters, behind one header"""
+# Not on crates.io: a C program links the library this builds and includes
+# the header beside it, neither of which cargo delivers. It reaches users
+# as libtcscrc-c, in the tcscrc system package.
+publish = false
+
+[lib]
+# libtcscrc_c.a and libtcscrc_c.so, which a C or C++ program links with
+# include/tcscrc-c.h; and the rlib, for this crate's own tests. A crate's
+# name has no hyphen, so the Makefile installs them as libtcscrc-c.
+name = "tcscrc_c"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[dependencies]
+tcscrc = { path = "../tcscrc", version = "=0.1.0" }
+
+[lints]
+workspace = true
