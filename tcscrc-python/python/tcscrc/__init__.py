@@ -1,5 +1,6 @@
 """tcscrc for Python: every CRC of the reveng catalogue by name or alias,
-and any other by its parameters, of any width from 1 to 128 bits.
+and any other by its parameters, of any width from 1 to 128 bits, and the
+simple checksums, the sum and the exclusive or of the bytes.
 
 The package is the Rust crate tcscrc, through the extension module
 ``tcscrc._native``, so that a CRC computed here is the one Rust, C and C++

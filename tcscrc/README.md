@@ -1,8 +1,10 @@
 # tcscrc
 
 Every CRC: the reveng catalogue's algorithms by name or by any alias, and
-any other by its parameters, of any width from 1 to 128 bits. `no_std`,
-allocation-free, and usable in a `static`.
+any other by its parameters, of any width from 1 to 128 bits; and the
+simple checksums, the sum of the bytes (`SUM-8`, `SUM-16`, `SUM-32`) and
+their exclusive or (`XOR-8`). `no_std`, allocation-free, and usable in a
+`static`.
 
 ```rust
 // Any of an algorithm's names, in any case, with or without punctuation.

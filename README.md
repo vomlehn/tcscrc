@@ -2,8 +2,9 @@
 
 Operational code: every CRC -- the reveng catalogue's algorithms by name or
 by any alias, and any other by its parameters, of any width from 1 to 128
-bits -- in Rust, for C and C++, and for Python, allocating nothing to
-compute.
+bits -- and the simple checksums, the sum of the bytes (SUM-8, SUM-16,
+SUM-32) and their exclusive or (XOR-8), in Rust, for C and C++, and for
+Python, allocating nothing to compute.
 
 Summary
 =======

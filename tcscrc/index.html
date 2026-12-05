@@ -236,9 +236,11 @@
 <body>
 <h1 id="tcscrc">tcscrc</h1>
 <p>Every CRC: the reveng catalogue’s algorithms by name or by any alias,
-and any other by its parameters, of any width from 1 to 128 bits.
-<code>no_std</code>, allocation-free, and usable in a
-<code>static</code>.</p>
+and any other by its parameters, of any width from 1 to 128 bits; and
+the simple checksums, the sum of the bytes (<code>SUM-8</code>,
+<code>SUM-16</code>, <code>SUM-32</code>) and their exclusive or
+(<code>XOR-8</code>). <code>no_std</code>, allocation-free, and usable
+in a <code>static</code>.</p>
 <div class="sourceCode" id="cb1"><pre
 class="sourceCode rust"><code class="sourceCode rust"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Any of an algorithm&#39;s names, in any case, with or without punctuation.</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">let</span> kermit <span class="op">=</span> <span class="pp">tcscrc::</span>find(<span class="st">&quot;crc-16/ccitt&quot;</span>)<span class="op">.</span>expect(<span class="st">&quot;an alias of KERMIT&quot;</span>)<span class="op">;</span></span>
