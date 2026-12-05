@@ -256,6 +256,37 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a hr
 href="https://crates.io/crates/tcscrc">tcscrc</a>, through a compiled
 extension module, so that it computes exactly what Rust, C and C++ do.
 Each wheel serves every Python from 3.10 on.</p>
+<h2 id="installing">Installing</h2>
+<pre><code>python3 -m pip install tcscrc</code></pre>
+<p><strong>Where pip has no wheel for your system it builds the package
+from its source, and that needs a Rust compiler, Rust 1.85 or later, and
+a C linker.</strong> The wheels are for Linux with glibc 2.17 or later,
+on x86-64 and 64-bit ARM, and Python 3.10 or later. Elsewhere – macOS,
+Windows, Alpine and other musl systems, other processors – and whenever
+you build from a checkout, install Rust first:</p>
+<ol type="1">
+<li><p>Have a C compiler and linker:
+<code>sudo apt install build-essential</code> on Debian and Ubuntu,
+<code>sudo dnf install gcc</code> on Fedora and RHEL, or
+<code>xcode-select --install</code> on macOS.</p></li>
+<li><p>Install Rust with rustup, the Rust project’s own installer, as <a
+href="https://www.rust-lang.org/tools/install">rust-lang.org</a>
+describes:</p>
+<pre><code>curl --proto &#39;=https&#39; --tlsv1.2 -sSf https://sh.rustup.rs | sh</code></pre>
+<p>It asks how to install; the default is right. On Windows, download
+and run <code>rustup-init.exe</code> from <a
+href="https://rustup.rs">rustup.rs</a> instead.</p></li>
+<li><p>Open a new terminal, or run <code>. "$HOME/.cargo/env"</code>, so
+that <code>cargo</code> is on your path, and check the version:
+<code>rustc --version</code> must say 1.85 or later. If Rust was already
+installed with rustup, <code>rustup update stable</code> brings it up to
+date.</p></li>
+<li><p>Run <code>python3 -m pip install tcscrc</code> again. Building
+takes a minute or so.</p></li>
+</ol>
+<p>A distribution’s own Rust package (<code>rustc</code> and
+<code>cargo</code>) serves too, if it is 1.85 or later; many long-term
+releases’ are older, which is why rustup is the way given here.</p>
 <ul>
 <li><code>find(name)</code>: an algorithm of Greg Cook’s <a
 href="https://reveng.sourceforge.io/crc-catalogue/">catalogue</a> by its

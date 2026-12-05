@@ -23,6 +23,42 @@ The package is the Rust crate [tcscrc](https://crates.io/crates/tcscrc),
 through a compiled extension module, so that it computes exactly what Rust,
 C and C++ do. Each wheel serves every Python from 3.10 on.
 
+Installing
+----------
+```
+python3 -m pip install tcscrc
+```
+
+**Where pip has no wheel for your system it builds the package from its
+source, and that needs a Rust compiler, Rust 1.85 or later, and a C
+linker.** The wheels are for Linux with glibc 2.17 or later, on x86-64
+and 64-bit ARM, and Python 3.10 or later. Elsewhere -- macOS, Windows,
+Alpine and other musl systems, other processors -- and whenever you build
+from a checkout, install Rust first:
+
+1. Have a C compiler and linker: `sudo apt install build-essential` on
+   Debian and Ubuntu, `sudo dnf install gcc` on Fedora and RHEL, or
+   `xcode-select --install` on macOS.
+2. Install Rust with rustup, the Rust project's own installer, as
+   [rust-lang.org](https://www.rust-lang.org/tools/install) describes:
+
+   ```
+   curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+   ```
+
+   It asks how to install; the default is right. On Windows, download and
+   run `rustup-init.exe` from [rustup.rs](https://rustup.rs) instead.
+3. Open a new terminal, or run `. "$HOME/.cargo/env"`, so that `cargo`
+   is on your path, and check the version: `rustc --version` must say
+   1.85 or later. If Rust was already installed with rustup,
+   `rustup update stable` brings it up to date.
+4. Run `python3 -m pip install tcscrc` again. Building takes a minute or
+   so.
+
+A distribution's own Rust package (`rustc` and `cargo`) serves too, if it
+is 1.85 or later; many long-term releases' are older, which is why rustup
+is the way given here.
+
 - `find(name)`: an algorithm of Greg Cook's
   [catalogue](https://reveng.sourceforge.io/crc-catalogue/) by its name or
   an alias; `catalogue()`: all 113.

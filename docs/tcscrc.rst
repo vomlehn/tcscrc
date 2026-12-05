@@ -209,14 +209,69 @@ From PyPI, for Python alone
       python3 -m pip install tcscrc
 
    Use a virtual environment where your system's Python refuses packages
-   from pip. The wheel holds the compiled library, so nothing is built.
+   from pip. Where there is a wheel for your system -- Linux with glibc
+   2.17 or later, on x86-64 or 64-bit ARM -- it holds the compiled
+   library, and nothing is built. **Anywhere else pip builds the package
+   from its source, which needs Rust 1.85 or later and a C linker**:
+   install them first, as `Installing Rust`_ says. A ``.deb`` or ``.rpm``
+   package never needs Rust.
 2. Check it::
 
       python3 -c 'import tcscrc; print(tcscrc.find("CRC-32").name)'
 
 From the source
 ---------------
-See "Building" in the `README <../index.html>`__.
+Building from a checkout always needs Rust (see `Installing Rust`_). Then
+see "Building" in the `README <../index.html>`__.
+
+Installing Rust
+---------------
+Rust is needed to build tcscrc from its source: to install the Python
+package where pip has no wheel for your system, or to build anything from
+a checkout. The Python package needs Rust 1.85 or later, the Rust library
+alone 1.77 or later. The Rust project's own installer, rustup, is the way
+given here, as `rust-lang.org <https://www.rust-lang.org/tools/install>`__
+describes it.
+
+1. Have a C compiler and linker, which Rust links with:
+
+   - Debian or Ubuntu: ``sudo apt install build-essential``
+   - Fedora or RHEL: ``sudo dnf install gcc``
+   - macOS: ``xcode-select --install``
+
+2. Install rustup and, with it, the newest stable Rust::
+
+      curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+
+   It asks how to install; the default is right. It installs into your
+   home directory, under ``~/.cargo`` and ``~/.rustup``, and needs no
+   ``sudo``. On Windows, download and run ``rustup-init.exe`` from
+   `rustup.rs <https://rustup.rs>`__ instead.
+
+3. Open a new terminal, or run ``. "$HOME/.cargo/env"``, so that ``cargo``
+   and ``rustc`` are on your path.
+
+4. Check it::
+
+      rustc --version
+
+   It prints the version, which must be 1.85 or later for the Python
+   package. If Rust was installed with rustup before,
+   ``rustup update stable`` brings it up to date.
+
+What can go wrong:
+
+- pip says "Cargo, the Rust package manager, is not installed or is not
+  on PATH": Rust is not installed, or not on the path pip runs with. Open a new terminal, or run ``. "$HOME/.cargo/env"``,
+  and run pip again.
+- ``linker `cc` not found``: step 1 was skipped.
+- A message that a package "requires rustc 1.85" or later: the Rust found
+  is older, often a distribution's own package. Install rustup as above;
+  its Rust comes first on the path.
+
+A distribution's own Rust (``rustc`` and ``cargo``) serves too if it is new
+enough; many long-term releases' are not, which is why rustup is given
+here.
 
 Using It from Rust
 ==================

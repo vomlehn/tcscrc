@@ -2,7 +2,8 @@
 name = "tcscrc-python"
 version.workspace = true
 edition.workspace = true
-rust-version.workspace = true
+# PyO3 0.30's own, newer than the library's.
+rust-version = "1.85"
 authors.workspace = true
 license.workspace = true
 repository.workspace = true

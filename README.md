@@ -87,14 +87,20 @@ None is published yet.
     library in each wheel. Needs:
     - Python 3.10 or later: [python.org](https://www.python.org) or the
       system; not supplied.
-    - to build from the sdist, a Rust toolchain; not supplied.
+    - where pip finds no wheel for the system, which it then builds from
+      the sdist: Rust 1.85 or later and a C linker, from
+      [rustup](https://rustup.rs); not supplied. The user guide's
+      "Installing Rust" gives the steps.
 
 Building
 ========
 From the repository root:
 
-1. Have a Rust toolchain, the newest stable (`rustup update stable`), and
-   Python 3.10 or later with `ruff` and `mypy` for the checks.
+1. Have a Rust toolchain, the newest stable, and a C compiler: the user
+   guide's
+   [Installing Rust](https://vomlehn.github.io/tcscrc/docs/tcscrc.html#installing-rust)
+   gives the steps. Have Python 3.10 or later, with `ruff` and `mypy` for
+   the checks.
 2. Have [tcs-helpers](https://github.com/vomlehn/tcs-helpers) checked out
    beside this repository, or set `TCS_HELPERS` to where it is: the checks
    and the packaging use it from its checkout.

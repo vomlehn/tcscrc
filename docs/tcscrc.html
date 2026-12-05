@@ -379,13 +379,14 @@ ul.auto-toc {
 <li><a class="reference internal" href="#as-a-deb-or-rpm-package-for-c-c-and-python" id="toc-entry-8">As a .deb or .rpm package, for C, C++ and Python</a></li>
 <li><a class="reference internal" href="#from-pypi-for-python-alone" id="toc-entry-9">From PyPI, for Python alone</a></li>
 <li><a class="reference internal" href="#from-the-source" id="toc-entry-10">From the source</a></li>
+<li><a class="reference internal" href="#installing-rust" id="toc-entry-11">Installing Rust</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#using-it-from-rust" id="toc-entry-11">Using It from Rust</a></li>
-<li><a class="reference internal" href="#using-it-from-c-and-c" id="toc-entry-12">Using It from C and C++</a></li>
-<li><a class="reference internal" href="#using-it-from-python" id="toc-entry-13">Using It from Python</a></li>
-<li><a class="reference internal" href="#what-can-go-wrong" id="toc-entry-14">What Can Go Wrong</a></li>
-<li><a class="reference internal" href="#see-also" id="toc-entry-15">See Also</a></li>
+<li><a class="reference internal" href="#using-it-from-rust" id="toc-entry-12">Using It from Rust</a></li>
+<li><a class="reference internal" href="#using-it-from-c-and-c" id="toc-entry-13">Using It from C and C++</a></li>
+<li><a class="reference internal" href="#using-it-from-python" id="toc-entry-14">Using It from Python</a></li>
+<li><a class="reference internal" href="#what-can-go-wrong" id="toc-entry-15">What Can Go Wrong</a></li>
+<li><a class="reference internal" href="#see-also" id="toc-entry-16">See Also</a></li>
 </ul>
 </div>
 <div class="section" id="what-tcscrc-is">
@@ -642,7 +643,12 @@ python3 -c 'import tcscrc; print(tcscrc.find(&quot;CRC-32&quot;).name)'
 python3 -m pip install tcscrc
 </pre>
 <p>Use a virtual environment where your system's Python refuses packages
-from pip. The wheel holds the compiled library, so nothing is built.</p>
+from pip. Where there is a wheel for your system -- Linux with glibc
+2.17 or later, on x86-64 or 64-bit ARM -- it holds the compiled
+library, and nothing is built. <strong>Anywhere else pip builds the package
+from its source, which needs Rust 1.85 or later and a C linker</strong>:
+install them first, as <a class="reference internal" href="#installing-rust">Installing Rust</a> says. A <tt class="docutils literal">.deb</tt> or <tt class="docutils literal">.rpm</tt>
+package never needs Rust.</p>
 </li>
 <li><p class="first">Check it:</p>
 <pre class="literal-block">
@@ -653,11 +659,63 @@ python3 -c 'import tcscrc; print(tcscrc.find(&quot;CRC-32&quot;).name)'
 </div>
 <div class="section" id="from-the-source">
 <h2><a class="toc-backref" href="#toc-entry-10">From the source</a></h2>
-<p>See &quot;Building&quot; in the <a class="reference external" href="../index.html">README</a>.</p>
+<p>Building from a checkout always needs Rust (see <a class="reference internal" href="#installing-rust">Installing Rust</a>). Then
+see &quot;Building&quot; in the <a class="reference external" href="../index.html">README</a>.</p>
+</div>
+<div class="section" id="installing-rust">
+<h2><a class="toc-backref" href="#toc-entry-11">Installing Rust</a></h2>
+<p>Rust is needed to build tcscrc from its source: to install the Python
+package where pip has no wheel for your system, or to build anything from
+a checkout. The Python package needs Rust 1.85 or later, the Rust library
+alone 1.77 or later. The Rust project's own installer, rustup, is the way
+given here, as <a class="reference external" href="https://www.rust-lang.org/tools/install">rust-lang.org</a>
+describes it.</p>
+<ol class="arabic">
+<li><p class="first">Have a C compiler and linker, which Rust links with:</p>
+<ul class="simple">
+<li>Debian or Ubuntu: <tt class="docutils literal">sudo apt install <span class="pre">build-essential</span></tt></li>
+<li>Fedora or RHEL: <tt class="docutils literal">sudo dnf install gcc</tt></li>
+<li>macOS: <tt class="docutils literal"><span class="pre">xcode-select</span> <span class="pre">--install</span></tt></li>
+</ul>
+</li>
+<li><p class="first">Install rustup and, with it, the newest stable Rust:</p>
+<pre class="literal-block">
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+</pre>
+<p>It asks how to install; the default is right. It installs into your
+home directory, under <tt class="docutils literal"><span class="pre">~/.cargo</span></tt> and <tt class="docutils literal"><span class="pre">~/.rustup</span></tt>, and needs no
+<tt class="docutils literal">sudo</tt>. On Windows, download and run <tt class="docutils literal"><span class="pre">rustup-init.exe</span></tt> from
+<a class="reference external" href="https://rustup.rs">rustup.rs</a> instead.</p>
+</li>
+<li><p class="first">Open a new terminal, or run <tt class="docutils literal">. <span class="pre">&quot;$HOME/.cargo/env&quot;</span></tt>, so that <tt class="docutils literal">cargo</tt>
+and <tt class="docutils literal">rustc</tt> are on your path.</p>
+</li>
+<li><p class="first">Check it:</p>
+<pre class="literal-block">
+rustc --version
+</pre>
+<p>It prints the version, which must be 1.85 or later for the Python
+package. If Rust was installed with rustup before,
+<tt class="docutils literal">rustup update stable</tt> brings it up to date.</p>
+</li>
+</ol>
+<p>What can go wrong:</p>
+<ul class="simple">
+<li>pip says &quot;Cargo, the Rust package manager, is not installed or is not
+on PATH&quot;: Rust is not installed, or not on the path pip runs with. Open a new terminal, or run <tt class="docutils literal">. <span class="pre">&quot;$HOME/.cargo/env&quot;</span></tt>,
+and run pip again.</li>
+<li><tt class="docutils literal">linker `cc` not found</tt>: step 1 was skipped.</li>
+<li>A message that a package &quot;requires rustc 1.85&quot; or later: the Rust found
+is older, often a distribution's own package. Install rustup as above;
+its Rust comes first on the path.</li>
+</ul>
+<p>A distribution's own Rust (<tt class="docutils literal">rustc</tt> and <tt class="docutils literal">cargo</tt>) serves too if it is new
+enough; many long-term releases' are not, which is why rustup is given
+here.</p>
 </div>
 </div>
 <div class="section" id="using-it-from-rust">
-<h1><a class="toc-backref" href="#toc-entry-11">Using It from Rust</a></h1>
+<h1><a class="toc-backref" href="#toc-entry-12">Using It from Rust</a></h1>
 <pre class="code rust literal-block">
 <span class="keyword">use</span><span class="whitespace"> </span><span class="name">tcscrc</span><span class="punctuation">::{</span><span class="name">find</span><span class="punctuation">,</span><span class="whitespace"> </span><span class="name">Crc</span><span class="punctuation">,</span><span class="whitespace"> </span><span class="name">Params</span><span class="punctuation">};</span><span class="whitespace">
 
@@ -704,7 +762,7 @@ computes either:</p>
 <p>The crate's API documentation is on <a class="reference external" href="https://docs.rs/tcscrc">docs.rs</a>.</p>
 </div>
 <div class="section" id="using-it-from-c-and-c">
-<h1><a class="toc-backref" href="#toc-entry-12">Using It from C and C++</a></h1>
+<h1><a class="toc-backref" href="#toc-entry-13">Using It from C and C++</a></h1>
 <p>Include <tt class="docutils literal"><span class="pre">tcscrc-c.h</span></tt>, and link with <tt class="docutils literal"><span class="pre">libtcscrc-c</span></tt>. With the package
 installed:</p>
 <ol class="arabic">
@@ -765,7 +823,7 @@ nothing need be freed, since the library keeps them. In C++,
 <p>The header is the documentation of every function, in Doxygen comments.</p>
 </div>
 <div class="section" id="using-it-from-python">
-<h1><a class="toc-backref" href="#toc-entry-13">Using It from Python</a></h1>
+<h1><a class="toc-backref" href="#toc-entry-14">Using It from Python</a></h1>
 <pre class="code python literal-block">
 <span class="keyword namespace">import</span><span class="whitespace"> </span><span class="name namespace">tcscrc</span><span class="whitespace">
 
@@ -792,7 +850,7 @@ calls the Rust library through the extension module <tt class="docutils literal"
 <tt class="docutils literal">help(tcscrc)</tt> documents each.</p>
 </div>
 <div class="section" id="what-can-go-wrong">
-<h1><a class="toc-backref" href="#toc-entry-14">What Can Go Wrong</a></h1>
+<h1><a class="toc-backref" href="#toc-entry-15">What Can Go Wrong</a></h1>
 <dl class="docutils">
 <dt>A CRC from tcscrc differs from a device's.</dt>
 <dd>Compute both over <tt class="docutils literal">123456789</tt> and compare with the catalogue's check
@@ -816,7 +874,7 @@ tells it in a <tt class="docutils literal">.pth</tt> file; otherwise set <tt cla
 </dl>
 </div>
 <div class="section" id="see-also">
-<h1><a class="toc-backref" href="#toc-entry-15">See Also</a></h1>
+<h1><a class="toc-backref" href="#toc-entry-16">See Also</a></h1>
 <ul class="simple">
 <li><a class="reference external" href="catalogue.html">The Catalogue of CRCs</a>: every algorithm.</li>
 <li><a class="reference external" href="tcscrc-design.html">tcscrc Design</a>: its requirements, and how it
