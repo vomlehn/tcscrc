@@ -135,8 +135,13 @@ Publishing is outward and cannot be taken back, so it is done by hand:
    `tcscrc-python/python/pyproject.toml`; add the release's entry to
    `CHANGELOG.md` and `docs/release-notes/<version>.md`; `make check`.
 2. crates.io: `cargo publish -p tcscrc`.
-3. PyPI: `make python-dist`, then `python3 -m twine upload dist/*`. A wheel
-   built here is for this platform alone; build the others in CI.
+3. PyPI: take the wheels and the sdist from the release commit's run of
+   the Wheels workflow (`.github/workflows/wheels.yml`), which builds them
+   in the manylinux2014 containers, for x86-64 and 64-bit ARM, and tests
+   each installed on an old and a new system: `gh run download <run-id>
+   -D dist`, then `python3 -m twine upload dist/*/*`. Not
+   `make python-dist`'s wheel, which is for this machine's glibc and newer
+   alone, and which pip refuses on most systems.
 4. The .deb and .rpm: `make publish-release RELEASE_TAG=v<version>
    RELEASE_NOTES=docs/release-notes/<version>.md`, which builds the packages
    and publishes them as the GitHub release.

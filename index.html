@@ -394,9 +394,14 @@ entry to <code>CHANGELOG.md</code> and
 <code>docs/release-notes/&lt;version&gt;.md</code>;
 <code>make check</code>.</li>
 <li>crates.io: <code>cargo publish -p tcscrc</code>.</li>
-<li>PyPI: <code>make python-dist</code>, then
-<code>python3 -m twine upload dist/*</code>. A wheel built here is for
-this platform alone; build the others in CI.</li>
+<li>PyPI: take the wheels and the sdist from the release commit’s run of
+the Wheels workflow (<code>.github/workflows/wheels.yml</code>), which
+builds them in the manylinux2014 containers, for x86-64 and 64-bit ARM,
+and tests each installed on an old and a new system:
+<code>gh run download &lt;run-id&gt; -D dist</code>, then
+<code>python3 -m twine upload dist/*/*</code>. Not
+<code>make python-dist</code>’s wheel, which is for this machine’s glibc
+and newer alone, and which pip refuses on most systems.</li>
 <li>The .deb and .rpm:
 <code>make publish-release RELEASE_TAG=v&lt;version&gt; RELEASE_NOTES=docs/release-notes/&lt;version&gt;.md</code>,
 which builds the packages and publishes them as the GitHub release.</li>

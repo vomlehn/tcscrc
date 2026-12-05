@@ -1,0 +1,86 @@
+# Builds the Python distribution as PyPI would have it -- the wheels and
+# the sdist -- and installs each wheel on a system older and one newer than
+# the build's, then runs the Python tests against what was installed.
+#
+# A wheel built on a desktop is tied to the desktop's glibc and refused by
+# pip on anything older, so the wheels are built here instead, in the
+# manylinux2014 containers, whose glibc is 2.17: one wheel then serves
+# nearly every Linux in use, x86-64 and 64-bit ARM, and every Python from
+# 3.10 (PyO3's stable ABI). Nothing is published: the wheels and the sdist
+# are left as the run's artifacts, for "Publishing a release" in README.md
+# to upload.
+name: Wheels
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  wheels:
+    strategy:
+      matrix:
+        target: [x86_64, aarch64]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: PyO3/maturin-action@v1
+        with:
+          working-directory: tcscrc-python/python
+          target: ${{ matrix.target }}
+          manylinux: "2014"
+          args: --release --out dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheel-${{ matrix.target }}
+          path: tcscrc-python/python/dist/*.whl
+
+  sdist:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: PyO3/maturin-action@v1
+        with:
+          working-directory: tcscrc-python/python
+          command: sdist
+          args: --out dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sdist
+          path: tcscrc-python/python/dist/*.tar.gz
+
+  # Each wheel installed where a user would install it: Debian 11 (glibc
+  # 2.31) with the oldest Python served, and the newest Debian and Python,
+  # on each architecture. The tests are copied out of the checkout so that
+  # they import the installed package, not the source beside them.
+  test:
+    needs: wheels
+    strategy:
+      matrix:
+        include:
+          - runner: ubuntu-latest
+            target: x86_64
+            image: python:3.10-slim-bullseye
+          - runner: ubuntu-latest
+            target: x86_64
+            image: python:3-slim
+          - runner: ubuntu-24.04-arm
+            target: aarch64
+            image: python:3.10-slim-bullseye
+          - runner: ubuntu-24.04-arm
+            target: aarch64
+            image: python:3-slim
+    runs-on: ${{ matrix.runner }}
+    container: ${{ matrix.image }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: wheel-${{ matrix.target }}
+          path: dist
+      - run: python3 -m pip install --no-index --find-links dist tcscrc
+      - run: |
+          mkdir -p "$RUNNER_TEMP/t"
+          cp -r tcscrc-python/python/tests "$RUNNER_TEMP/t/"
+          cd "$RUNNER_TEMP/t"
+          python3 -m unittest discover -s tests -t .
