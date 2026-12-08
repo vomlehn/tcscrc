@@ -36,7 +36,7 @@ STRIP   ?= 1
 # https://github.com/vomlehn/tcs-helpers, beside this one unless
 # TCS_HELPERS names another, used where it is rather than installed.
 TCS_HELPERS ?= $(abspath $(CURDIR)/../tcs-helpers)
-TCS_HELPERS_REQUIRED := 0.13.0
+TCS_HELPERS_REQUIRED := 0.15.0
 
 INCDIR  := $(DESTDIR)$(PREFIX)/include
 LIBDIR  := $(DESTDIR)$(PREFIX)/lib
@@ -178,6 +178,7 @@ check:			## Run every check: clippy, fmt, ruff, mypy, and more
 	$(MAKE) --no-print-directory line-width
 	$(MAKE) --no-print-directory html-check
 	$(MAKE) --no-print-directory operational-names
+	$(MAKE) --no-print-directory release-set
 	$(MAKE) --no-print-directory test
 
 .PHONY: format
@@ -210,6 +211,15 @@ rust-current: tcs-helpers	## Fail unless Rust is the newest stable
 operational-names: tcs-helpers	## Check names and code categories
 	$(TCS_HELPERS)/bin/operational-names \
 		--pyproject $(PYPKG)/pyproject.toml
+
+# Fail where a TCS deliverable this is built from -- a crate on crates.io
+# or a Python distribution -- is at another version than the release
+# set's, or taken from a checkout of another project rather than from
+# crates.io. The set, and the check, are tcs-helpers' release-set: see
+# "The release set" in its README.
+.PHONY: release-set
+release-set: tcs-helpers	## Check deliverables are the release set's
+	"$(TCS_HELPERS)/bin/release-set"
 
 # Have git run tcs-helpers' pre-commit hook in this checkout, which checks
 # the names and remakes the page of each document a commit changes.

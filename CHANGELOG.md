@@ -12,6 +12,13 @@ when a program built against the old header would no longer work.
 
 ## [Unreleased]
 
+### Added
+
+- `make release-set`, which `make check` runs, fails where a TCS
+  deliverable this is built from is at another version than tcs-helpers'
+  release set, or comes from a checkout of another project. It needs
+  tcs-helpers 0.15.0.
+
 ## [0.1.0]
 
 C ABI: 1.
