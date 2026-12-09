@@ -38,6 +38,11 @@ STRIP   ?= 1
 TCS_HELPERS ?= $(abspath $(CURDIR)/../tcs-helpers)
 TCS_HELPERS_REQUIRED := 0.15.0
 
+# Where cargo puts its release build: under target, or under
+# CARGO_TARGET_DIR where that is set, as portable-packages sets it for its
+# container's build, so that what is installed is what was just built.
+RELEASE_DIR := $(or $(CARGO_TARGET_DIR),target)/release
+
 INCDIR  := $(DESTDIR)$(PREFIX)/include
 LIBDIR  := $(DESTDIR)$(PREFIX)/lib
 PCDIR   := $(LIBDIR)/pkgconfig
@@ -95,7 +100,7 @@ build:			## Build the crates and the Python module
 $(NATIVE): $(wildcard tcscrc-python/src/*.rs tcscrc/src/*.rs) \
 	tcscrc-python/Cargo.toml
 	cargo build --release -p tcscrc-python
-	cp target/release/lib_native.so $@
+	cp $(RELEASE_DIR)/lib_native.so $@
 
 # The catalogue, generated from Greg Cook's catalogue's page of every
 # algorithm, saved as PAGE: see tools/gen-catalogue. Not part of the
@@ -258,9 +263,9 @@ install-tcscrc: tcs-helpers $(NATIVE)
 	@echo "Installing tcscrc $(VERSION) to $(DESTDIR)$(PREFIX)..."
 	cargo build --release -p tcscrc-c
 	install -D -m 644 -t $(INCDIR) tcscrc-c/include/tcscrc-c.h
-	install -D -m 644 target/release/libtcscrc_c.so $(LIBDIR)/$(SONAME)
+	install -D -m 644 $(RELEASE_DIR)/libtcscrc_c.so $(LIBDIR)/$(SONAME)
 	ln -sf $(SONAME) $(LIBDIR)/libtcscrc-c.so
-	install -D -m 644 target/release/libtcscrc_c.a $(LIBDIR)/libtcscrc-c.a
+	install -D -m 644 $(RELEASE_DIR)/libtcscrc_c.a $(LIBDIR)/libtcscrc-c.a
 	if [ "$(STRIP)" = 1 ]; then \
 		strip --strip-unneeded $(LIBDIR)/$(SONAME); \
 		strip --strip-debug $(LIBDIR)/libtcscrc-c.a; \
