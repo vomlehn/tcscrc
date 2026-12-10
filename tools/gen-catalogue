@@ -243,7 +243,7 @@ def listing(found):
         "the catalogue knows it is right: see `The classes\n"
         "<tcscrc.html#the-classes>`__ in the manual.\n\n",
         f"There are {len(found)}.\n\n",
-        ".. list-table::\n",
+        ".. list-table:: Every CRC tcscrc has\n",
         "   :header-rows: 1\n",
         "   :widths: 30 36 8 12 14\n\n",
         "   * - Name\n     - Aliases\n     - Width\n     - Class\n"

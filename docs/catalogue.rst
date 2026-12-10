@@ -14,7 +14,7 @@ the catalogue knows it is right: see `The classes
 
 There are 113.
 
-.. list-table::
+.. list-table:: Every CRC tcscrc has
    :header-rows: 1
    :widths: 30 36 8 12 14
 

@@ -279,7 +279,7 @@ People often know the protocol rather than the CRC's name. These are the
 CRCs most often wanted, with their catalogue names and the aliases people
 use for them; `The Catalogue of CRCs <catalogue.html>`__ lists every one.
 
-.. list-table::
+.. list-table:: The CRCs most often wanted
    :header-rows: 1
    :widths: 28 30 42
 
@@ -375,14 +375,16 @@ exclusive or (an XOR, which some call a longitudinal redundancy check).
 tcscrc has these too, named as the CRCs are and found the same way, in any
 case and with or without the hyphen:
 
-========  ==================================================  ===========
-Name      What it is                                          Check value
-========  ==================================================  ===========
-SUM-8     the sum of the bytes, its low 8 bits                0xdd
-SUM-16    the sum of the bytes, its low 16 bits               0x01dd
-SUM-32    the sum of the bytes, its low 32 bits               0x000001dd
-XOR-8     the exclusive or of the bytes                       0x31
-========  ==================================================  ===========
+.. table:: The simple checksums
+
+   ========  ==================================================  ===========
+   Name      What it is                                          Check value
+   ========  ==================================================  ===========
+   SUM-8     the sum of the bytes, its low 8 bits                0xdd
+   SUM-16    the sum of the bytes, its low 16 bits               0x01dd
+   SUM-32    the sum of the bytes, its low 32 bits               0x000001dd
+   XOR-8     the exclusive or of the bytes                       0x31
+   ========  ==================================================  ===========
 
 The check value is each one's result for ``123456789``, as a CRC's is. No
 simple checksum's name is a CRC's, so where a configuration or a program
