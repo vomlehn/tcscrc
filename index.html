@@ -240,13 +240,15 @@
 <nav id="TOC" role="doc-toc">
 <h2 id="toc-title">Table of Contents</h2>
 <ul>
+<li><a href="#installing" id="toc-installing">Installing</a></li>
+<li><a href="#documentation"
+id="toc-documentation">Documentation</a></li>
 <li><a href="#languages" id="toc-languages">Languages</a></li>
 <li><a href="#memory-and-threads" id="toc-memory-and-threads">Memory and
 threads</a></li>
-<li><a href="#changing-the-catalogue"
-id="toc-changing-the-catalogue">Changing the catalogue</a></li>
-<li><a href="#publishing-a-release"
-id="toc-publishing-a-release">Publishing a release</a></li>
+<li><a href="#deliverables" id="toc-deliverables">Deliverables</a></li>
+<li><a href="#building" id="toc-building">Building</a></li>
+<li><a href="#license" id="toc-license">License</a></li>
 </ul>
 </nav>
 <p>Operational code: every CRC – the reveng catalogue’s algorithms by
@@ -254,7 +256,13 @@ name or by any alias, and any other by its parameters, of any width from
 1 to 128 bits – and the simple checksums, the sum of the bytes (SUM-8,
 SUM-16, SUM-32) and their exclusive or (XOR-8), in Rust, for C and C++,
 and for Python, allocating nothing to compute.</p>
-<p>Summary</p>
+<blockquote>
+<p><strong>Status:</strong> 0.1.0 is on <a
+href="https://crates.io/crates/tcscrc">crates.io</a>, and its .deb and
+.rpm are on the <a
+href="https://github.com/vomlehn/tcscrc/releases">GitHub releases</a>.
+The Python package is not on PyPI yet.</p>
+</blockquote>
 <p>tcscrc computes CRCs. It has every algorithm of Greg Cook’s <a
 href="https://reveng.sourceforge.io/crc-catalogue/">catalogue of
 parametrised CRC algorithms</a>, 113 of them, each found by its name or
@@ -273,6 +281,38 @@ class="sourceCode rust"><code class="sourceCode rust"><span id="cb1-1"><a href="
 href="https://github.com/vomlehn/tcspecial">tcspecial</a> and <a
 href="https://github.com/vomlehn/expectb">expectb</a>, so that a CRC is
 named and computed one way across them.</p>
+<h1 id="installing">Installing</h1>
+<p>The <a
+href="https://vomlehn.github.io/tcscrc/docs/tcscrc.html#installing">user
+guide’s Installing</a> gives each way step by step, and its <a
+href="https://vomlehn.github.io/tcscrc/docs/tcscrc.html#getting-started">Getting
+Started</a> a first program in each language. In short:</p>
+<ul>
+<li><strong>Rust:</strong> <code>cargo add tcscrc</code>.</li>
+<li><strong>C, C++ and Python:</strong> download the .deb or .rpm from
+the latest <a
+href="https://github.com/vomlehn/tcscrc/releases">release</a> and
+install it with
+<code>sudo apt install ./tcscrc_&lt;version&gt;-1_amd64.deb</code> or
+<code>sudo dnf install ./tcscrc-&lt;version&gt;-1.x86_64.rpm</code>;
+then log in again.</li>
+</ul>
+<h1 id="documentation">Documentation</h1>
+<ul>
+<li><a href="https://vomlehn.github.io/tcscrc/docs/tcscrc.html">tcscrc
+User Guide</a>: installing it, a first program, naming a CRC, using it
+from each language, troubleshooting, and building it.</li>
+<li><a href="https://vomlehn.github.io/tcscrc/docs/catalogue.html">The
+Catalogue of CRCs</a>: every algorithm.</li>
+<li><a
+href="https://vomlehn.github.io/tcscrc/docs/tcscrc-design.html">tcscrc
+Design</a>: its requirements, and how it meets them.</li>
+<li>The crate’s API: <a
+href="https://docs.rs/tcscrc">docs.rs/tcscrc</a>. The C and C++ API: the
+Doxygen comments in <a
+href="tcscrc-c/include/tcscrc-c.h"><code>tcscrc-c/include/tcscrc-c.h</code></a>.
+The Python API: <code>help(tcscrc)</code>.</li>
+</ul>
 <h1 id="languages">Languages</h1>
 <p>One library, written once, in Rust, with bridges to it:</p>
 <ul>
@@ -298,26 +338,12 @@ KiB, is made once: in Rust by a <code>const fn</code>, so it can be a
 <code>static</code>; in C by <code>tcscrc_crc_new</code>, as a program
 starts. Everything may be shared between threads, except a digest, a CRC
 running over data in pieces, which one thread uses at a time.</p>
-<p>Documentation</p>
-<ul>
-<li><a href="docs/tcscrc.html">tcscrc User Guide</a>: installing it, and
-using it from each language.</li>
-<li><a href="docs/catalogue.html">The Catalogue of CRCs</a>: every
-algorithm.</li>
-<li><a href="docs/tcscrc-design.html">tcscrc Design</a>: its
-requirements, and how it meets them.</li>
-<li>The crate’s API: <a
-href="https://docs.rs/tcscrc">docs.rs/tcscrc</a>. The C and C++ API: the
-Doxygen comments in <a
-href="tcscrc-c/include/tcscrc-c.h"><code>tcscrc-c/include/tcscrc-c.h</code></a>.
-The Python API: <code>help(tcscrc)</code>.</li>
-</ul>
-<p>Deliverables</p>
-<p>None is published yet.</p>
+<h1 id="deliverables">Deliverables</h1>
 <ul>
 <li><strong>crates.io:</strong>
 <ul>
-<li><code>tcscrc</code>, the library (not yet published). Needs:
+<li><a href="https://crates.io/crates/tcscrc"><code>tcscrc</code></a>,
+the library. Needs:
 <ul>
 <li>a Rust toolchain: <a href="https://rustup.rs">rustup</a> or the
 system; not supplied.</li>
@@ -326,10 +352,12 @@ system; not supplied.</li>
 </ul></li>
 <li><strong>rpm</strong> and <strong>deb:</strong>
 <ul>
-<li><code>tcscrc</code> (not yet published): the C/C++ library
-<code>libtcscrc-c</code>, shared and static, its header
-<code>tcscrc-c.h</code> and <code>tcscrc-c.pc</code>; the Python package
-<code>tcscrc</code>; the documents; the C and C++ examples. Needs:
+<li><code>tcscrc</code>, from the <a
+href="https://github.com/vomlehn/tcscrc/releases">GitHub releases</a>:
+the C/C++ library <code>libtcscrc-c</code>, shared and static, its
+header <code>tcscrc-c.h</code> and <code>tcscrc-c.pc</code>; the Python
+package <code>tcscrc</code>; the documents; the C and C++ examples.
+Needs:
 <ul>
 <li>the C library: the distribution; installed with it.</li>
 <li>Python 3.10 or later (<code>python3</code>): the distribution;
@@ -338,8 +366,9 @@ recommended, for the Python package.</li>
 </ul></li>
 <li><strong>PyPI:</strong>
 <ul>
-<li><code>tcscrc</code> (not yet published): the Python package, with
-the compiled library in each wheel. Needs:
+<li><code>tcscrc</code> (not yet published; until it is, the .deb and
+.rpm carry the Python package): the Python package, with the compiled
+library in each wheel. Needs:
 <ul>
 <li>Python 3.10 or later: <a
 href="https://www.python.org">python.org</a> or the system; not
@@ -351,67 +380,18 @@ href="https://rustup.rs">rustup</a>; not supplied. The user guide’s
 </ul></li>
 </ul></li>
 </ul>
-<p>Building</p>
-<p>From the repository root:</p>
-<ol type="1">
-<li><p>Have a Rust toolchain, the newest stable, and a C compiler: the
-user guide’s <a
-href="https://vomlehn.github.io/tcscrc/docs/tcscrc.html#installing-rust">Installing
-Rust</a> gives the steps. Have Python 3.10 or later, with
-<code>ruff</code> and <code>mypy</code> for the checks.</p></li>
-<li><p>Have <a
+<h1 id="building">Building</h1>
+<p><a
+href="https://vomlehn.github.io/tcscrc/docs/tcscrc.html#building-from-the-source">Building
+from the Source</a> in the user guide says what building needs and how;
+in short, with <a
 href="https://github.com/vomlehn/tcs-helpers">tcs-helpers</a> checked
-out beside this repository, or set <code>TCS_HELPERS</code> to where it
-is: the checks and the packaging use it from its checkout.</p></li>
-<li><p>Build and test:</p>
-<pre><code>make build     # the crates, and the Python module in place
-make test      # Rust, C and C++ (needs gcc and g++), and Python
-make check     # everything make test does, and clippy, rustfmt, ruff,
-               # mypy, line widths, the HTML pages and the names</code></pre>
-<p><code>make help</code> lists every target.</p></li>
-<li><p>To build the packages, <code>make packages</code> (needs
-<code>dpkg-deb</code> and <code>rpmbuild</code>); they are written to
-<code>build/packages</code>. To build the Python wheel and sdist,
-<code>make python-dist</code>, which needs <code>maturin</code> and
-<code>twine</code>.</p></li>
-</ol>
-<h1 id="changing-the-catalogue">Changing the catalogue</h1>
-<p>The catalogue’s four generated files are committed. When the reveng
-catalogue changes:</p>
-<ol type="1">
-<li>Save its page of every algorithm,
-https://reveng.sourceforge.io/crc-catalogue/all.htm, somewhere outside
-this repository.</li>
-<li>Run <code>make catalogue PAGE=&lt;that file&gt;</code>.</li>
-<li>Run <code>make check</code>. The test against the
-<code>crc-catalog</code> crate fails where that crate has not caught up;
-update it in <code>tcscrc/Cargo.toml</code> when it has.</li>
-</ol>
-<h1 id="publishing-a-release">Publishing a release</h1>
-<p>Publishing is outward and cannot be taken back, so it is done by
-hand:</p>
-<ol type="1">
-<li>Set the version in <code>Cargo.toml</code>’s
-<code>[workspace.package]</code>, the <code>version = "=..."</code> of
-each crate’s <code>tcscrc</code> dependency, and
-<code>tcscrc-python/python/pyproject.toml</code>; add the release’s
-entry to <code>CHANGELOG.md</code> and
-<code>docs/release-notes/&lt;version&gt;.md</code>;
-<code>make check</code>.</li>
-<li>crates.io: <code>cargo publish -p tcscrc</code>.</li>
-<li>PyPI: take the wheels and the sdist from the release commit’s run of
-the Wheels workflow (<code>.github/workflows/wheels.yml</code>), which
-builds them in the manylinux2014 containers, for x86-64 and 64-bit ARM,
-and tests each installed on an old and a new system:
-<code>gh run download &lt;run-id&gt; -D dist</code>, then
-<code>python3 -m twine upload dist/*/*</code>. Not
-<code>make python-dist</code>’s wheel, which is for this machine’s glibc
-and newer alone, and which pip refuses on most systems.</li>
-<li>The .deb and .rpm:
-<code>make publish-release RELEASE_TAG=v&lt;version&gt; RELEASE_NOTES=docs/release-notes/&lt;version&gt;.md</code>,
-which builds the packages and publishes them as the GitHub release.</li>
-</ol>
-<p>License</p>
+out beside this repository, <code>make check</code> builds everything
+and runs every check, and <code>make help</code> lists every target.
+Changing the catalogue and publishing a release are in its <a
+href="https://vomlehn.github.io/tcscrc/docs/tcscrc.html#maintaining-tcscrc">Maintaining
+tcscrc</a>.</p>
+<h1 id="license">License</h1>
 <p>Licensed under either of the <a href="LICENSE-APACHE">Apache License,
 Version 2.0</a> or the <a href="LICENSE-MIT">MIT license</a>, at your
 option.</p>

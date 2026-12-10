@@ -368,25 +368,42 @@ ul.auto-toc {
 <p class="topic-title"><a class="reference internal" href="#top">Table of Contents</a></p>
 <ul class="simple">
 <li><a class="reference internal" href="#what-tcscrc-is" id="toc-entry-1">What tcscrc Is</a></li>
-<li><a class="reference internal" href="#naming-a-crc" id="toc-entry-2">Naming a CRC</a><ul>
-<li><a class="reference internal" href="#the-classes" id="toc-entry-3">The classes</a></li>
-<li><a class="reference internal" href="#the-check-value" id="toc-entry-4">The check value</a></li>
-<li><a class="reference internal" href="#the-simple-checksums" id="toc-entry-5">The Simple Checksums</a></li>
+<li><a class="reference internal" href="#installing" id="toc-entry-2">Installing</a><ul>
+<li><a class="reference internal" href="#from-crates-io-for-rust" id="toc-entry-3">From crates.io, for Rust</a></li>
+<li><a class="reference internal" href="#as-a-deb-or-rpm-package-for-c-c-and-python" id="toc-entry-4">As a .deb or .rpm package, for C, C++ and Python</a></li>
+<li><a class="reference internal" href="#from-pypi-for-python-alone" id="toc-entry-5">From PyPI, for Python alone</a></li>
+<li><a class="reference internal" href="#installing-rust" id="toc-entry-6">Installing Rust</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#installing" id="toc-entry-6">Installing</a><ul>
-<li><a class="reference internal" href="#from-crates-io-for-rust" id="toc-entry-7">From crates.io, for Rust</a></li>
-<li><a class="reference internal" href="#as-a-deb-or-rpm-package-for-c-c-and-python" id="toc-entry-8">As a .deb or .rpm package, for C, C++ and Python</a></li>
-<li><a class="reference internal" href="#from-pypi-for-python-alone" id="toc-entry-9">From PyPI, for Python alone</a></li>
-<li><a class="reference internal" href="#from-the-source" id="toc-entry-10">From the source</a></li>
-<li><a class="reference internal" href="#installing-rust" id="toc-entry-11">Installing Rust</a></li>
+<li><a class="reference internal" href="#getting-started" id="toc-entry-7">Getting Started</a><ul>
+<li><a class="reference internal" href="#python" id="toc-entry-8">Python</a></li>
+<li><a class="reference internal" href="#c-and-c" id="toc-entry-9">C and C++</a></li>
+<li><a class="reference internal" href="#rust" id="toc-entry-10">Rust</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#using-it-from-rust" id="toc-entry-12">Using It from Rust</a></li>
-<li><a class="reference internal" href="#using-it-from-c-and-c" id="toc-entry-13">Using It from C and C++</a></li>
-<li><a class="reference internal" href="#using-it-from-python" id="toc-entry-14">Using It from Python</a></li>
-<li><a class="reference internal" href="#what-can-go-wrong" id="toc-entry-15">What Can Go Wrong</a></li>
-<li><a class="reference internal" href="#see-also" id="toc-entry-16">See Also</a></li>
+<li><a class="reference internal" href="#naming-a-crc" id="toc-entry-11">Naming a CRC</a><ul>
+<li><a class="reference internal" href="#the-classes" id="toc-entry-12">The classes</a></li>
+<li><a class="reference internal" href="#the-check-value" id="toc-entry-13">The check value</a></li>
+<li><a class="reference internal" href="#the-simple-checksums" id="toc-entry-14">The Simple Checksums</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#using-it-from-rust" id="toc-entry-15">Using It from Rust</a></li>
+<li><a class="reference internal" href="#using-it-from-c-and-c" id="toc-entry-16">Using It from C and C++</a></li>
+<li><a class="reference internal" href="#using-it-from-python" id="toc-entry-17">Using It from Python</a></li>
+<li><a class="reference internal" href="#troubleshooting" id="toc-entry-18">Troubleshooting</a><ul>
+<li><a class="reference internal" href="#installing-it" id="toc-entry-19">Installing it</a></li>
+<li><a class="reference internal" href="#building-a-program" id="toc-entry-20">Building a program</a></li>
+<li><a class="reference internal" href="#running-a-program" id="toc-entry-21">Running a program</a></li>
+<li><a class="reference internal" href="#getting-a-crc" id="toc-entry-22">Getting a CRC</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#building-from-the-source" id="toc-entry-23">Building from the Source</a></li>
+<li><a class="reference internal" href="#maintaining-tcscrc" id="toc-entry-24">Maintaining tcscrc</a><ul>
+<li><a class="reference internal" href="#changing-the-catalogue" id="toc-entry-25">Changing the catalogue</a></li>
+<li><a class="reference internal" href="#publishing-a-release" id="toc-entry-26">Publishing a release</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#see-also" id="toc-entry-27">See Also</a></li>
 </ul>
 </div>
 <div class="section" id="what-tcscrc-is">
@@ -414,8 +431,248 @@ running CRC over data that arrives in pieces (a <em>digest</em>), which one
 thread uses at a time.</li>
 </ul>
 </div>
+<div class="section" id="installing">
+<h1><a class="toc-backref" href="#toc-entry-2">Installing</a></h1>
+<p>tcscrc is delivered three ways. Choose the one for the language you work
+in; <a class="reference internal" href="#building-from-the-source">Building from the Source</a> says how to build it yourself.</p>
+<div class="section" id="from-crates-io-for-rust">
+<h2><a class="toc-backref" href="#toc-entry-3">From crates.io, for Rust</a></h2>
+<ol class="arabic">
+<li><p class="first">In your crate's directory, run:</p>
+<pre class="literal-block">
+cargo add tcscrc
+</pre>
+<p>It adds <tt class="docutils literal">tcscrc = &quot;&lt;version&gt;&quot;</tt> to <tt class="docutils literal">Cargo.toml</tt>'s
+<tt class="docutils literal">[dependencies]</tt>.</p>
+</li>
+<li><p class="first">Build as usual, with <tt class="docutils literal">cargo build</tt>. Cargo fetches tcscrc.</p>
+</li>
+</ol>
+</div>
+<div class="section" id="as-a-deb-or-rpm-package-for-c-c-and-python">
+<h2><a class="toc-backref" href="#toc-entry-4">As a .deb or .rpm package, for C, C++ and Python</a></h2>
+<p>The <tt class="docutils literal">tcscrc</tt> package holds the C/C++ library, shared and static, its
+header <tt class="docutils literal"><span class="pre">tcscrc-c.h</span></tt> and pkg-config file <tt class="docutils literal"><span class="pre">tcscrc-c.pc</span></tt>, the Python
+package, these documents, and the C and C++ examples, all under
+<tt class="docutils literal">/opt/tcs</tt>, the tree every TCS package shares.</p>
+<p>The packages are for x86-64 and need glibc 2.34 or later, so they
+install on Ubuntu 22.04 or later, Debian 12 or later, RHEL 9 or later
+and a current Fedora.</p>
+<ol class="arabic">
+<li><p class="first">Download the package for your system from the latest release on
+GitHub, <a class="reference external" href="https://github.com/vomlehn/tcscrc/releases">https://github.com/vomlehn/tcscrc/releases</a>: for 0.1.0,</p>
+<pre class="literal-block">
+curl -LO https://github.com/vomlehn/tcscrc/releases/download/v0.1.0/tcscrc_0.1.0-1_amd64.deb
+curl -LO https://github.com/vomlehn/tcscrc/releases/download/v0.1.0/tcscrc-0.1.0-1.x86_64.rpm
+</pre>
+<p>The <tt class="docutils literal">.deb</tt> is for Debian and Ubuntu, the <tt class="docutils literal">.rpm</tt> for Fedora and
+RHEL. The <tt class="docutils literal">./</tt> in the next step matters: without it, <tt class="docutils literal">apt</tt> looks
+for a package of that name in its archive.</p>
+</li>
+<li><p class="first">Install it:</p>
+<ul class="simple">
+<li>Debian or Ubuntu: <tt class="docutils literal">sudo apt install <span class="pre">./tcscrc_&lt;version&gt;-1_amd64.deb</span></tt></li>
+<li>Fedora or RHEL: <tt class="docutils literal">sudo dnf install <span class="pre">./tcscrc-&lt;version&gt;-1.x86_64.rpm</span></tt></li>
+</ul>
+</li>
+<li><p class="first">Log out and in again, or run <tt class="docutils literal">. /etc/profile.d/tcscrc.sh</tt>, so that
+<tt class="docutils literal"><span class="pre">pkg-config</span></tt> finds <tt class="docutils literal"><span class="pre">tcscrc-c.pc</span></tt>.</p>
+</li>
+<li><p class="first">Check it:</p>
+<pre class="literal-block">
+pkg-config --modversion tcscrc-c
+python3 -c 'import tcscrc; print(tcscrc.find(&quot;CRC-32&quot;).name)'
+</pre>
+<p>The first prints the version, <tt class="docutils literal">0.1.0</tt>; the second prints
+<tt class="docutils literal"><span class="pre">CRC-32/ISO-HDLC</span></tt>.</p>
+</li>
+</ol>
+<p>To remove it: <tt class="docutils literal">sudo apt remove tcscrc</tt> or <tt class="docutils literal">sudo dnf remove tcscrc</tt>.</p>
+</div>
+<div class="section" id="from-pypi-for-python-alone">
+<h2><a class="toc-backref" href="#toc-entry-5">From PyPI, for Python alone</a></h2>
+<p>tcscrc is not on PyPI yet. Until it is, take the Python package from the
+.deb or .rpm, or build its wheel (see <a class="reference internal" href="#building-from-the-source">Building from the Source</a>). Once
+it is:</p>
+<ol class="arabic">
+<li><p class="first">Run:</p>
+<pre class="literal-block">
+python3 -m pip install tcscrc
+</pre>
+<p>Use a virtual environment where your system's Python refuses packages
+from pip. Where there is a wheel for your system -- Linux with glibc
+2.17 or later, on x86-64 or 64-bit ARM -- it holds the compiled
+library, and nothing is built. <strong>Anywhere else pip builds the package
+from its source, which needs Rust 1.85 or later and a C linker</strong>:
+install them first, as <a class="reference internal" href="#installing-rust">Installing Rust</a> says. A <tt class="docutils literal">.deb</tt> or <tt class="docutils literal">.rpm</tt>
+package never needs Rust.</p>
+</li>
+<li><p class="first">Check it:</p>
+<pre class="literal-block">
+python3 -c 'import tcscrc; print(tcscrc.find(&quot;CRC-32&quot;).name)'
+</pre>
+</li>
+</ol>
+</div>
+<div class="section" id="installing-rust">
+<h2><a class="toc-backref" href="#toc-entry-6">Installing Rust</a></h2>
+<p>Rust is needed to build tcscrc from its source: to install the Python
+package where pip has no wheel for your system, or to build anything from
+a checkout. The Python package needs Rust 1.85 or later, the Rust library
+alone 1.77 or later. The Rust project's own installer, rustup, is the way
+given here, as <a class="reference external" href="https://www.rust-lang.org/tools/install">rust-lang.org</a>
+describes it.</p>
+<ol class="arabic">
+<li><p class="first">Have a C compiler and linker, which Rust links with:</p>
+<ul class="simple">
+<li>Debian or Ubuntu: <tt class="docutils literal">sudo apt install <span class="pre">build-essential</span></tt></li>
+<li>Fedora or RHEL: <tt class="docutils literal">sudo dnf install gcc</tt></li>
+<li>macOS: <tt class="docutils literal"><span class="pre">xcode-select</span> <span class="pre">--install</span></tt></li>
+</ul>
+</li>
+<li><p class="first">Install rustup and, with it, the newest stable Rust:</p>
+<pre class="literal-block">
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+</pre>
+<p>It asks how to install; the default is right. It installs into your
+home directory, under <tt class="docutils literal"><span class="pre">~/.cargo</span></tt> and <tt class="docutils literal"><span class="pre">~/.rustup</span></tt>, and needs no
+<tt class="docutils literal">sudo</tt>. On Windows, download and run <tt class="docutils literal"><span class="pre">rustup-init.exe</span></tt> from
+<a class="reference external" href="https://rustup.rs">rustup.rs</a> instead.</p>
+</li>
+<li><p class="first">Open a new terminal, or run <tt class="docutils literal">. <span class="pre">&quot;$HOME/.cargo/env&quot;</span></tt>, so that <tt class="docutils literal">cargo</tt>
+and <tt class="docutils literal">rustc</tt> are on your path.</p>
+</li>
+<li><p class="first">Check it:</p>
+<pre class="literal-block">
+rustc --version
+</pre>
+<p>It prints the version, which must be 1.85 or later for the Python
+package. If Rust was installed with rustup before,
+<tt class="docutils literal">rustup update stable</tt> brings it up to date.</p>
+</li>
+</ol>
+<p>A distribution's own Rust (<tt class="docutils literal">rustc</tt> and <tt class="docutils literal">cargo</tt>) serves too if it is
+new enough; many long-term releases' are not, which is why rustup is
+given here. If pip or cargo stops with a message about Rust, see
+<a class="reference internal" href="#installing-it">Installing it</a> under Troubleshooting.</p>
+</div>
+</div>
+<div class="section" id="getting-started">
+<h1><a class="toc-backref" href="#toc-entry-7">Getting Started</a></h1>
+<p>In each language, this computes CRC-32, the CRC of Ethernet, zip and
+PNG, over the nine bytes <tt class="docutils literal">123456789</tt>, and prints it: the catalogue's
+check value for the algorithm, which says the CRC is right. Install tcscrc first, as <a class="reference internal" href="#installing">Installing</a>
+says.</p>
+<div class="section" id="python">
+<h2><a class="toc-backref" href="#toc-entry-8">Python</a></h2>
+<ol class="arabic">
+<li><p class="first">Save this as <tt class="docutils literal"><span class="pre">first-crc.py</span></tt>:</p>
+<pre class="code python literal-block">
+<span class="keyword namespace">import</span><span class="whitespace"> </span><span class="name namespace">tcscrc</span><span class="whitespace">
+
+</span><span class="name">algorithm</span> <span class="operator">=</span> <span class="name">tcscrc</span><span class="operator">.</span><span class="name">find</span><span class="punctuation">(</span><span class="literal string double">&quot;CRC-32&quot;</span><span class="punctuation">)</span><span class="whitespace">
+</span><span class="name">crc</span> <span class="operator">=</span> <span class="name">tcscrc</span><span class="operator">.</span><span class="name">Crc</span><span class="punctuation">(</span><span class="name">algorithm</span><span class="operator">.</span><span class="name">params</span><span class="punctuation">)</span><span class="whitespace">
+</span><span class="name">value</span> <span class="operator">=</span> <span class="name">crc</span><span class="operator">.</span><span class="name">checksum</span><span class="punctuation">(</span><span class="literal string affix">b</span><span class="literal string double">&quot;123456789&quot;</span><span class="punctuation">)</span><span class="whitespace">
+</span><span class="name builtin">print</span><span class="punctuation">(</span><span class="literal string affix">f</span><span class="literal string double">&quot;</span><span class="literal string interpol">{</span><span class="name">algorithm</span><span class="operator">.</span><span class="name">name</span><span class="literal string interpol">}</span><span class="literal string double">: </span><span class="literal string interpol">{</span><span class="name">value</span><span class="literal string interpol">:</span><span class="literal string double">#x</span><span class="literal string interpol">}</span><span class="literal string double">&quot;</span><span class="punctuation">)</span>
+</pre>
+</li>
+<li><p class="first">Run it:</p>
+<pre class="literal-block">
+python3 first-crc.py
+</pre>
+<p>It prints:</p>
+<pre class="literal-block">
+CRC-32/ISO-HDLC: 0xcbf43926
+</pre>
+<p><tt class="docutils literal">find</tt> took <tt class="docutils literal"><span class="pre">CRC-32</span></tt>, an alias, and gave the algorithm's own
+name, <tt class="docutils literal"><span class="pre">CRC-32/ISO-HDLC</span></tt>; <tt class="docutils literal">0xcbf43926</tt> is its check value in <a class="reference external" href="catalogue.html">The
+Catalogue of CRCs</a>.</p>
+</li>
+</ol>
+</div>
+<div class="section" id="c-and-c">
+<h2><a class="toc-backref" href="#toc-entry-9">C and C++</a></h2>
+<ol class="arabic">
+<li><p class="first">Save this as <tt class="docutils literal"><span class="pre">first-crc.c</span></tt>:</p>
+<pre class="code c literal-block">
+<span class="comment preproc">#include</span><span class="whitespace"> </span><span class="comment preprocfile">&lt;inttypes.h&gt;</span><span class="comment preproc">
+#include</span><span class="whitespace"> </span><span class="comment preprocfile">&lt;stdio.h&gt;</span><span class="comment preproc">
+</span><span class="whitespace">
+</span><span class="comment preproc">#include</span><span class="whitespace"> </span><span class="comment preprocfile">&quot;tcscrc-c.h&quot;</span><span class="comment preproc">
+</span><span class="whitespace">
+</span><span class="keyword type">int</span><span class="whitespace"> </span><span class="name function">main</span><span class="punctuation">(</span><span class="keyword type">void</span><span class="punctuation">)</span><span class="whitespace">
+</span><span class="punctuation">{</span><span class="whitespace">
+        </span><span class="keyword">const</span><span class="whitespace"> </span><span class="name">tcscrc_algorithm</span><span class="whitespace"> </span><span class="operator">*</span><span class="name">algorithm</span><span class="whitespace"> </span><span class="operator">=</span><span class="whitespace"> </span><span class="name">tcscrc_find</span><span class="punctuation">(</span><span class="literal string">&quot;CRC-32&quot;</span><span class="punctuation">);</span><span class="whitespace">
+        </span><span class="name">tcscrc_params</span><span class="whitespace"> </span><span class="name">params</span><span class="punctuation">;</span><span class="whitespace">
+        </span><span class="name">tcscrc_crc</span><span class="whitespace"> </span><span class="operator">*</span><span class="name">crc</span><span class="punctuation">;</span><span class="whitespace">
+        </span><span class="name">tcscrc_u128</span><span class="whitespace"> </span><span class="name">value</span><span class="punctuation">;</span><span class="whitespace">
+
+        </span><span class="keyword">if</span><span class="whitespace"> </span><span class="punctuation">(</span><span class="operator">!</span><span class="name">algorithm</span><span class="whitespace"> </span><span class="operator">||</span><span class="whitespace"> </span><span class="name">tcscrc_algorithm_params</span><span class="punctuation">(</span><span class="name">algorithm</span><span class="punctuation">,</span><span class="whitespace"> </span><span class="operator">&amp;</span><span class="name">params</span><span class="punctuation">,</span><span class="whitespace"> </span><span class="name builtin">NULL</span><span class="punctuation">,</span><span class="whitespace">
+                                                  </span><span class="name builtin">NULL</span><span class="punctuation">)</span><span class="whitespace"> </span><span class="operator">||</span><span class="whitespace">
+            </span><span class="name">tcscrc_crc_new</span><span class="punctuation">(</span><span class="operator">&amp;</span><span class="name">params</span><span class="punctuation">,</span><span class="whitespace"> </span><span class="operator">&amp;</span><span class="name">crc</span><span class="punctuation">))</span><span class="whitespace">
+                </span><span class="keyword">return</span><span class="whitespace"> </span><span class="literal number integer">1</span><span class="punctuation">;</span><span class="whitespace">
+        </span><span class="keyword">if</span><span class="whitespace"> </span><span class="punctuation">(</span><span class="name">tcscrc_checksum</span><span class="punctuation">(</span><span class="name">crc</span><span class="punctuation">,</span><span class="whitespace"> </span><span class="punctuation">(</span><span class="keyword">const</span><span class="whitespace"> </span><span class="keyword type">uint8_t</span><span class="whitespace"> </span><span class="operator">*</span><span class="punctuation">)</span><span class="literal string">&quot;123456789&quot;</span><span class="punctuation">,</span><span class="whitespace"> </span><span class="literal number integer">9</span><span class="punctuation">,</span><span class="whitespace"> </span><span class="operator">&amp;</span><span class="name">value</span><span class="punctuation">))</span><span class="whitespace">
+                </span><span class="keyword">return</span><span class="whitespace"> </span><span class="literal number integer">1</span><span class="punctuation">;</span><span class="whitespace">
+        </span><span class="name">printf</span><span class="punctuation">(</span><span class="literal string">&quot;%s: 0x%&quot;</span><span class="whitespace"> </span><span class="name">PRIx64</span><span class="whitespace"> </span><span class="literal string">&quot;</span><span class="literal string escape">\n</span><span class="literal string">&quot;</span><span class="punctuation">,</span><span class="whitespace"> </span><span class="name">tcscrc_algorithm_name</span><span class="punctuation">(</span><span class="name">algorithm</span><span class="punctuation">),</span><span class="whitespace">
+               </span><span class="name">value</span><span class="punctuation">.</span><span class="name">lo</span><span class="punctuation">);</span><span class="whitespace">
+        </span><span class="name">tcscrc_crc_free</span><span class="punctuation">(</span><span class="name">crc</span><span class="punctuation">);</span><span class="whitespace">
+        </span><span class="keyword">return</span><span class="whitespace"> </span><span class="literal number integer">0</span><span class="punctuation">;</span><span class="whitespace">
+</span><span class="punctuation">}</span>
+</pre>
+</li>
+<li><p class="first">Compile it as C, or as C++ (the same file serves both), and run it:</p>
+<pre class="literal-block">
+cc -std=c11 first-crc.c -o first-crc \
+    $(pkg-config --cflags --libs tcscrc-c)
+./first-crc
+c++ -x c++ first-crc.c -o first-crc \
+    $(pkg-config --cflags --libs tcscrc-c)
+./first-crc
+</pre>
+<p>Each prints the same line as Python's:</p>
+<pre class="literal-block">
+CRC-32/ISO-HDLC: 0xcbf43926
+</pre>
+<p>A CRC of up to 64 bits is all in <tt class="docutils literal">value.lo</tt>; <a class="reference internal" href="#using-it-from-c-and-c">Using It from C and
+C++</a> says how wider ones are held.</p>
+</li>
+</ol>
+</div>
+<div class="section" id="rust">
+<h2><a class="toc-backref" href="#toc-entry-10">Rust</a></h2>
+<ol class="arabic">
+<li><p class="first">Make a new program, and add tcscrc to it:</p>
+<pre class="literal-block">
+cargo new first-crc
+cd first-crc
+cargo add tcscrc
+</pre>
+</li>
+<li><p class="first">Put this in <tt class="docutils literal">src/main.rs</tt>:</p>
+<pre class="code rust literal-block">
+<span class="keyword">fn</span><span class="whitespace"> </span><span class="name function">main</span><span class="punctuation">()</span><span class="whitespace"> </span><span class="punctuation">{</span><span class="whitespace">
+    </span><span class="keyword declaration">let</span><span class="whitespace"> </span><span class="name">algorithm</span><span class="whitespace"> </span><span class="operator">=</span><span class="whitespace"> </span><span class="name">tcscrc</span><span class="punctuation">::</span><span class="name">find</span><span class="punctuation">(</span><span class="literal string">&quot;CRC-32&quot;</span><span class="punctuation">).</span><span class="name">expect</span><span class="punctuation">(</span><span class="literal string">&quot;CRC-32 is catalogued&quot;</span><span class="punctuation">);</span><span class="whitespace">
+    </span><span class="keyword declaration">let</span><span class="whitespace"> </span><span class="name">crc</span><span class="whitespace"> </span><span class="operator">=</span><span class="whitespace"> </span><span class="name">tcscrc</span><span class="punctuation">::</span><span class="name">Crc</span><span class="punctuation">::</span><span class="name">new</span><span class="punctuation">(</span><span class="name">algorithm</span><span class="punctuation">.</span><span class="name">params</span><span class="punctuation">);</span><span class="whitespace">
+    </span><span class="keyword declaration">let</span><span class="whitespace"> </span><span class="name">value</span><span class="whitespace"> </span><span class="operator">=</span><span class="whitespace"> </span><span class="name">crc</span><span class="punctuation">.</span><span class="name">checksum</span><span class="punctuation">(</span><span class="literal string">b&quot;123456789&quot;</span><span class="punctuation">);</span><span class="whitespace">
+    </span><span class="name function magic">println!</span><span class="punctuation">(</span><span class="literal string">&quot;{}: {value:#x}&quot;</span><span class="punctuation">,</span><span class="whitespace"> </span><span class="name">algorithm</span><span class="punctuation">.</span><span class="name">name</span><span class="punctuation">);</span><span class="whitespace">
+</span><span class="punctuation">}</span>
+</pre>
+</li>
+<li><p class="first">Run it:</p>
+<pre class="literal-block">
+cargo run -q
+</pre>
+<p>It prints the same line again:</p>
+<pre class="literal-block">
+CRC-32/ISO-HDLC: 0xcbf43926
+</pre>
+</li>
+</ol>
+<p>If a step goes wrong, <a class="reference internal" href="#troubleshooting">Troubleshooting</a> has the messages you may see.</p>
+</div>
+</div>
 <div class="section" id="naming-a-crc">
-<h1><a class="toc-backref" href="#toc-entry-2">Naming a CRC</a></h1>
+<h1><a class="toc-backref" href="#toc-entry-11">Naming a CRC</a></h1>
 <p>Any name of an algorithm finds it: its name in the catalogue, such as
 <tt class="docutils literal"><span class="pre">CRC-16/IBM-3740</span></tt>, or one of its aliases, such as <tt class="docutils literal"><span class="pre">CRC-16/CCITT-FALSE</span></tt>.
 Case does not matter, and neither does anything but the letters and digits,
@@ -523,7 +780,7 @@ configuration says &quot;CRC-16/CCITT&quot;, tcscrc computes Kermit's, as the
 catalogue does; check a CRC against its check value (below) before relying
 on it.</p>
 <div class="section" id="the-classes">
-<h2><a class="toc-backref" href="#toc-entry-3">The classes</a></h2>
+<h2><a class="toc-backref" href="#toc-entry-12">The classes</a></h2>
 <p>The catalogue says how well it knows each algorithm's parameters are right,
 and tcscrc gives that as the algorithm's class:</p>
 <dl class="docutils">
@@ -540,14 +797,14 @@ whole.</dd>
 </dl>
 </div>
 <div class="section" id="the-check-value">
-<h2><a class="toc-backref" href="#toc-entry-4">The check value</a></h2>
+<h2><a class="toc-backref" href="#toc-entry-13">The check value</a></h2>
 <p>Every algorithm's <em>check value</em> is its CRC of the nine ASCII bytes
 <tt class="docutils literal">123456789</tt>. A CRC computed some other way, by a device or by another
 program, can be compared with tcscrc's by computing both over those nine
 bytes: if they differ, the two are not the same CRC.</p>
 </div>
 <div class="section" id="the-simple-checksums">
-<h2><a class="toc-backref" href="#toc-entry-5">The Simple Checksums</a></h2>
+<h2><a class="toc-backref" href="#toc-entry-14">The Simple Checksums</a></h2>
 <p>Some devices check a frame with no CRC, only the sum of its bytes or their
 exclusive or (an XOR, which some call a longitudinal redundancy check).
 tcscrc has these too, named as the CRCs are and found the same way, in any
@@ -591,131 +848,8 @@ takes the name of either -- a tcspecial framing node's <tt class="docutils liter
 errors in the same bit give the same XOR. Use one only where a device does.</p>
 </div>
 </div>
-<div class="section" id="installing">
-<h1><a class="toc-backref" href="#toc-entry-6">Installing</a></h1>
-<p>tcscrc is delivered four ways. Choose the one for the language you work in.</p>
-<div class="section" id="from-crates-io-for-rust">
-<h2><a class="toc-backref" href="#toc-entry-7">From crates.io, for Rust</a></h2>
-<ol class="arabic">
-<li><p class="first">In your crate's directory, run:</p>
-<pre class="literal-block">
-cargo add tcscrc
-</pre>
-</li>
-<li><p class="first">Build as usual, with <tt class="docutils literal">cargo build</tt>. Cargo fetches tcscrc.</p>
-</li>
-</ol>
-</div>
-<div class="section" id="as-a-deb-or-rpm-package-for-c-c-and-python">
-<h2><a class="toc-backref" href="#toc-entry-8">As a .deb or .rpm package, for C, C++ and Python</a></h2>
-<p>The <tt class="docutils literal">tcscrc</tt> package holds the C/C++ library, shared and static, its
-header <tt class="docutils literal"><span class="pre">tcscrc-c.h</span></tt> and pkg-config file <tt class="docutils literal"><span class="pre">tcscrc-c.pc</span></tt>, the Python
-package, these documents, and the C and C++ examples, all under
-<tt class="docutils literal">/opt/tcs</tt>, the tree every TCS package shares.</p>
-<ol class="arabic">
-<li><p class="first">Download the package for your system from the release on GitHub:
-<tt class="docutils literal"><span class="pre">tcscrc_&lt;version&gt;-1_amd64.deb</span></tt> for Debian and Ubuntu,
-<tt class="docutils literal"><span class="pre">tcscrc-&lt;version&gt;-1.x86_64.rpm</span></tt> for Fedora and RHEL.</p>
-</li>
-<li><p class="first">Install it:</p>
-<ul class="simple">
-<li>Debian or Ubuntu: <tt class="docutils literal">sudo apt install <span class="pre">./tcscrc_&lt;version&gt;-1_amd64.deb</span></tt></li>
-<li>Fedora or RHEL: <tt class="docutils literal">sudo dnf install <span class="pre">./tcscrc-&lt;version&gt;-1.x86_64.rpm</span></tt></li>
-</ul>
-</li>
-<li><p class="first">Log out and in again, or run <tt class="docutils literal">. /etc/profile.d/tcscrc.sh</tt>, so that
-<tt class="docutils literal"><span class="pre">pkg-config</span></tt> finds <tt class="docutils literal"><span class="pre">tcscrc-c.pc</span></tt>.</p>
-</li>
-<li><p class="first">Check it:</p>
-<pre class="literal-block">
-pkg-config --modversion tcscrc-c
-python3 -c 'import tcscrc; print(tcscrc.find(&quot;CRC-32&quot;).name)'
-</pre>
-<p>The first prints the version; the second prints <tt class="docutils literal"><span class="pre">CRC-32/ISO-HDLC</span></tt>.</p>
-</li>
-</ol>
-</div>
-<div class="section" id="from-pypi-for-python-alone">
-<h2><a class="toc-backref" href="#toc-entry-9">From PyPI, for Python alone</a></h2>
-<ol class="arabic">
-<li><p class="first">Run:</p>
-<pre class="literal-block">
-python3 -m pip install tcscrc
-</pre>
-<p>Use a virtual environment where your system's Python refuses packages
-from pip. Where there is a wheel for your system -- Linux with glibc
-2.17 or later, on x86-64 or 64-bit ARM -- it holds the compiled
-library, and nothing is built. <strong>Anywhere else pip builds the package
-from its source, which needs Rust 1.85 or later and a C linker</strong>:
-install them first, as <a class="reference internal" href="#installing-rust">Installing Rust</a> says. A <tt class="docutils literal">.deb</tt> or <tt class="docutils literal">.rpm</tt>
-package never needs Rust.</p>
-</li>
-<li><p class="first">Check it:</p>
-<pre class="literal-block">
-python3 -c 'import tcscrc; print(tcscrc.find(&quot;CRC-32&quot;).name)'
-</pre>
-</li>
-</ol>
-</div>
-<div class="section" id="from-the-source">
-<h2><a class="toc-backref" href="#toc-entry-10">From the source</a></h2>
-<p>Building from a checkout always needs Rust (see <a class="reference internal" href="#installing-rust">Installing Rust</a>). Then
-see &quot;Building&quot; in the <a class="reference external" href="../index.html">README</a>.</p>
-</div>
-<div class="section" id="installing-rust">
-<h2><a class="toc-backref" href="#toc-entry-11">Installing Rust</a></h2>
-<p>Rust is needed to build tcscrc from its source: to install the Python
-package where pip has no wheel for your system, or to build anything from
-a checkout. The Python package needs Rust 1.85 or later, the Rust library
-alone 1.77 or later. The Rust project's own installer, rustup, is the way
-given here, as <a class="reference external" href="https://www.rust-lang.org/tools/install">rust-lang.org</a>
-describes it.</p>
-<ol class="arabic">
-<li><p class="first">Have a C compiler and linker, which Rust links with:</p>
-<ul class="simple">
-<li>Debian or Ubuntu: <tt class="docutils literal">sudo apt install <span class="pre">build-essential</span></tt></li>
-<li>Fedora or RHEL: <tt class="docutils literal">sudo dnf install gcc</tt></li>
-<li>macOS: <tt class="docutils literal"><span class="pre">xcode-select</span> <span class="pre">--install</span></tt></li>
-</ul>
-</li>
-<li><p class="first">Install rustup and, with it, the newest stable Rust:</p>
-<pre class="literal-block">
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-</pre>
-<p>It asks how to install; the default is right. It installs into your
-home directory, under <tt class="docutils literal"><span class="pre">~/.cargo</span></tt> and <tt class="docutils literal"><span class="pre">~/.rustup</span></tt>, and needs no
-<tt class="docutils literal">sudo</tt>. On Windows, download and run <tt class="docutils literal"><span class="pre">rustup-init.exe</span></tt> from
-<a class="reference external" href="https://rustup.rs">rustup.rs</a> instead.</p>
-</li>
-<li><p class="first">Open a new terminal, or run <tt class="docutils literal">. <span class="pre">&quot;$HOME/.cargo/env&quot;</span></tt>, so that <tt class="docutils literal">cargo</tt>
-and <tt class="docutils literal">rustc</tt> are on your path.</p>
-</li>
-<li><p class="first">Check it:</p>
-<pre class="literal-block">
-rustc --version
-</pre>
-<p>It prints the version, which must be 1.85 or later for the Python
-package. If Rust was installed with rustup before,
-<tt class="docutils literal">rustup update stable</tt> brings it up to date.</p>
-</li>
-</ol>
-<p>What can go wrong:</p>
-<ul class="simple">
-<li>pip says &quot;Cargo, the Rust package manager, is not installed or is not
-on PATH&quot;: Rust is not installed, or not on the path pip runs with. Open a new terminal, or run <tt class="docutils literal">. <span class="pre">&quot;$HOME/.cargo/env&quot;</span></tt>,
-and run pip again.</li>
-<li><tt class="docutils literal">linker `cc` not found</tt>: step 1 was skipped.</li>
-<li>A message that a package &quot;requires rustc 1.85&quot; or later: the Rust found
-is older, often a distribution's own package. Install rustup as above;
-its Rust comes first on the path.</li>
-</ul>
-<p>A distribution's own Rust (<tt class="docutils literal">rustc</tt> and <tt class="docutils literal">cargo</tt>) serves too if it is new
-enough; many long-term releases' are not, which is why rustup is given
-here.</p>
-</div>
-</div>
 <div class="section" id="using-it-from-rust">
-<h1><a class="toc-backref" href="#toc-entry-12">Using It from Rust</a></h1>
+<h1><a class="toc-backref" href="#toc-entry-15">Using It from Rust</a></h1>
 <pre class="code rust literal-block">
 <span class="keyword">use</span><span class="whitespace"> </span><span class="name">tcscrc</span><span class="punctuation">::{</span><span class="name">find</span><span class="punctuation">,</span><span class="whitespace"> </span><span class="name">Crc</span><span class="punctuation">,</span><span class="whitespace"> </span><span class="name">Params</span><span class="punctuation">};</span><span class="whitespace">
 
@@ -762,7 +896,7 @@ computes either:</p>
 <p>The crate's API documentation is on <a class="reference external" href="https://docs.rs/tcscrc">docs.rs</a>.</p>
 </div>
 <div class="section" id="using-it-from-c-and-c">
-<h1><a class="toc-backref" href="#toc-entry-13">Using It from C and C++</a></h1>
+<h1><a class="toc-backref" href="#toc-entry-16">Using It from C and C++</a></h1>
 <p>Include <tt class="docutils literal"><span class="pre">tcscrc-c.h</span></tt>, and link with <tt class="docutils literal"><span class="pre">libtcscrc-c</span></tt>. With the package
 installed:</p>
 <ol class="arabic">
@@ -823,7 +957,7 @@ nothing need be freed, since the library keeps them. In C++,
 <p>The header is the documentation of every function, in Doxygen comments.</p>
 </div>
 <div class="section" id="using-it-from-python">
-<h1><a class="toc-backref" href="#toc-entry-14">Using It from Python</a></h1>
+<h1><a class="toc-backref" href="#toc-entry-17">Using It from Python</a></h1>
 <pre class="code python literal-block">
 <span class="keyword namespace">import</span><span class="whitespace"> </span><span class="name namespace">tcscrc</span><span class="whitespace">
 
@@ -849,34 +983,170 @@ that describe no CRC. <tt class="docutils literal">tcscrc.catalogue()</tt> is ev
 calls the Rust library through the extension module <tt class="docutils literal">tcscrc._native</tt>:
 <tt class="docutils literal">help(tcscrc)</tt> documents each.</p>
 </div>
-<div class="section" id="what-can-go-wrong">
-<h1><a class="toc-backref" href="#toc-entry-15">What Can Go Wrong</a></h1>
+<div class="section" id="troubleshooting">
+<h1><a class="toc-backref" href="#toc-entry-18">Troubleshooting</a></h1>
+<p>Each entry starts with what you see.</p>
+<div class="section" id="installing-it">
+<h2><a class="toc-backref" href="#toc-entry-19">Installing it</a></h2>
+<dl class="docutils">
+<dt><tt class="docutils literal">E: Unable to locate package <span class="pre">tcscrc_&lt;version&gt;-1_amd64.deb</span></tt></dt>
+<dd><tt class="docutils literal">apt</tt> was given the file's name without a path, so it looked for a
+package of that name in its archive. Give the path:
+<tt class="docutils literal">sudo apt install <span class="pre">./tcscrc_&lt;version&gt;-1_amd64.deb</span></tt>.</dd>
+<dt>pip says &quot;Cargo, the Rust package manager, is not installed or is not on PATH&quot;</dt>
+<dd>pip found no wheel for your system and is building tcscrc from its
+source, which needs Rust. Install it as <a class="reference internal" href="#installing-rust">Installing Rust</a> says; if it
+is installed, open a new terminal, or run <tt class="docutils literal">. <span class="pre">&quot;$HOME/.cargo/env&quot;</span></tt>, and
+run pip again.</dd>
+<dt><tt class="docutils literal">linker `cc` not found</tt></dt>
+<dd>Rust is installed but there is no C compiler and linker for it to
+link with: step 1 of <a class="reference internal" href="#installing-rust">Installing Rust</a>.</dd>
+<dt>A message that a package &quot;requires rustc 1.85&quot; or later</dt>
+<dd>The Rust found is older, often a distribution's own package. Install
+rustup as <a class="reference internal" href="#installing-rust">Installing Rust</a> says; its Rust comes first on the path.
+Where rustup installed it, <tt class="docutils literal">rustup update stable</tt> brings it up to
+date.</dd>
+</dl>
+</div>
+<div class="section" id="building-a-program">
+<h2><a class="toc-backref" href="#toc-entry-20">Building a program</a></h2>
+<dl class="docutils">
+<dt><tt class="docutils literal">Package <span class="pre">tcscrc-c</span> was not found in the <span class="pre">pkg-config</span> search path</tt></dt>
+<dd>The shell was started before the package was installed, so
+<tt class="docutils literal">/etc/profile.d/tcscrc.sh</tt> hasn't put <tt class="docutils literal">/opt/tcs/lib/pkgconfig</tt> on
+<tt class="docutils literal">PKG_CONFIG_PATH</tt>. Log out and in again, or run
+<tt class="docutils literal">. /etc/profile.d/tcscrc.sh</tt>.</dd>
+<dt><tt class="docutils literal">fatal error: <span class="pre">tcscrc-c.h:</span> No such file or directory</tt></dt>
+<dd>The compiler wasn't told where the header is. Compile with
+<tt class="docutils literal"><span class="pre">$(pkg-config</span> <span class="pre">--cflags</span> <span class="pre">--libs</span> <span class="pre">tcscrc-c)</span></tt>, which gives
+<tt class="docutils literal"><span class="pre">-I/opt/tcs/include</span></tt>.</dd>
+<dt><tt class="docutils literal">undefined reference to `tcscrc_find'</tt></dt>
+<dd>The program wasn't linked with the library. Add
+<tt class="docutils literal"><span class="pre">$(pkg-config</span> <span class="pre">--libs</span> <span class="pre">tcscrc-c)</span></tt>, which gives <tt class="docutils literal"><span class="pre">-ltcscrc-c</span></tt>, after
+the source files.</dd>
+</dl>
+</div>
+<div class="section" id="running-a-program">
+<h2><a class="toc-backref" href="#toc-entry-21">Running a program</a></h2>
+<dl class="docutils">
+<dt><tt class="docutils literal">error while loading shared libraries: <span class="pre">libtcscrc-c.so.1:</span> cannot open shared object file</tt></dt>
+<dd>The loader doesn't know <tt class="docutils literal">/opt/tcs/lib</tt>. The package tells it, in
+<tt class="docutils literal">/etc/ld.so.conf.d/tcscrc.conf</tt>; installed from the source without
+<tt class="docutils literal">HOOKS=1</tt>, set <tt class="docutils literal"><span class="pre">LD_LIBRARY_PATH=/opt/tcs/lib</span></tt>.</dd>
+<dt><tt class="docutils literal">ModuleNotFoundError: No module named 'tcscrc'</tt></dt>
+<dd>Python doesn't know <tt class="docutils literal"><span class="pre">/opt/tcs/lib/python3/site-packages</span></tt>. The
+package tells the system's <tt class="docutils literal">python3</tt> in a <tt class="docutils literal">.pth</tt> file; another
+Python, such as a virtual environment's, needs <tt class="docutils literal">PYTHONPATH</tt> set to
+that directory.</dd>
+</dl>
+</div>
+<div class="section" id="getting-a-crc">
+<h2><a class="toc-backref" href="#toc-entry-22">Getting a CRC</a></h2>
 <dl class="docutils">
 <dt>A CRC from tcscrc differs from a device's.</dt>
 <dd>Compute both over <tt class="docutils literal">123456789</tt> and compare with the catalogue's check
 value. The commonest cause is a name meaning two things, as
 &quot;CRC-16/CCITT&quot; does (see <a class="reference internal" href="#naming-a-crc">Naming a CRC</a>); the next is the CRC's bytes
-written in the other order.</dd>
-<dt><tt class="docutils literal">find</tt> gives nothing for a name.</dt>
-<dd>The catalogue has no algorithm of that name. Look it up in <a class="reference external" href="catalogue.html">The Catalogue
-of CRCs</a>, or state the CRC by its parameters.</dd>
-<dt><tt class="docutils literal"><span class="pre">Params::new</span></tt>, <tt class="docutils literal">tcscrc_crc_new</tt> or <tt class="docutils literal">tcscrc.Params</tt> refuses parameters.</dt>
-<dd>The width is out of 1 to 128, or a value has a bit at or above the width,
-or the polynomial is even. Write the polynomial without its highest term,
-as the catalogue does: CRC-16/IBM-3740's is <tt class="docutils literal">0x1021</tt>, not <tt class="docutils literal">0x11021</tt>.</dd>
-<dt>A C program cannot find <tt class="docutils literal"><span class="pre">libtcscrc-c.so.1</span></tt> when it runs.</dt>
-<dd>The loader does not know <tt class="docutils literal">/opt/tcs/lib</tt>. The package tells it, in
-<tt class="docutils literal">/etc/ld.so.conf.d/tcscrc.conf</tt>; installed from the source without
-<tt class="docutils literal">HOOKS=1</tt>, set <tt class="docutils literal"><span class="pre">LD_LIBRARY_PATH=/opt/tcs/lib</span></tt>.</dd>
-<dt><tt class="docutils literal">import tcscrc</tt> fails with the package installed.</dt>
-<dd>Python does not know <tt class="docutils literal"><span class="pre">/opt/tcs/lib/python3/site-packages</span></tt>. The package
-tells it in a <tt class="docutils literal">.pth</tt> file; otherwise set <tt class="docutils literal">PYTHONPATH</tt> to it.</dd>
+written in the other order (see <tt class="docutils literal">put</tt> and <tt class="docutils literal">get</tt>).</dd>
+<dt><tt class="docutils literal">find</tt> gives nothing for a name, or Python says <tt class="docutils literal">the catalogue has no CRC called <span class="pre">&quot;...&quot;</span></tt></dt>
+<dd>The catalogue has no algorithm of that name. Look it up in <a class="reference external" href="catalogue.html">The
+Catalogue of CRCs</a>, or state the CRC by its
+parameters.</dd>
+<dt><tt class="docutils literal"><span class="pre">Params::new</span></tt>, <tt class="docutils literal">tcscrc_crc_new</tt> or <tt class="docutils literal">tcscrc.Params</tt> refuses parameters, as &quot;the polynomial must be odd and fit the width&quot;</dt>
+<dd>The width is out of 1 to 128, or a value has a bit at or above the
+width, or the polynomial is even. Write the polynomial without its
+highest term, as the catalogue does: CRC-16/IBM-3740's is <tt class="docutils literal">0x1021</tt>,
+not <tt class="docutils literal">0x11021</tt>.</dd>
 </dl>
 </div>
+</div>
+<div class="section" id="building-from-the-source">
+<h1><a class="toc-backref" href="#toc-entry-23">Building from the Source</a></h1>
+<p>Build tcscrc yourself to work on it, or for a system no package or wheel
+serves. Clone it, and tcs-helpers beside it:</p>
+<pre class="literal-block">
+git clone https://github.com/vomlehn/tcscrc.git
+git clone https://github.com/vomlehn/tcs-helpers.git
+cd tcscrc
+</pre>
+<p>Then, from the repository root:</p>
+<ol class="arabic">
+<li><p class="first">Have a Rust toolchain, the newest stable, and a C compiler:
+<a class="reference internal" href="#installing-rust">Installing Rust</a> gives the steps. Have Python 3.10 or later, with
+<tt class="docutils literal">ruff</tt> and <tt class="docutils literal">mypy</tt> for the checks, and <tt class="docutils literal">rst2html</tt> (docutils) for
+the pages.</p>
+</li>
+<li><p class="first">tcs-helpers, the scripts and make rules the TCS projects share, is
+used from its checkout beside this one; <tt class="docutils literal"><span class="pre">TCS_HELPERS=&lt;path&gt;</span></tt> names a
+checkout somewhere else. The checks and the packaging use it.</p>
+</li>
+<li><p class="first">Build and test:</p>
+<pre class="literal-block">
+make build     # the crates, and the Python module in place
+make test      # Rust, C and C++ (needs gcc and g++), and Python
+make check     # everything make test does, and clippy, rustfmt,
+               # ruff, mypy, line widths, the HTML pages and names
+</pre>
+<p>Each ends without an error when all is well. <tt class="docutils literal">make help</tt> lists
+every target.</p>
+</li>
+<li><p class="first">To build the packages, <tt class="docutils literal">make packages</tt> (needs <tt class="docutils literal"><span class="pre">dpkg-deb</span></tt> and
+<tt class="docutils literal">rpmbuild</tt>); they are written to <tt class="docutils literal">build/packages</tt>. To build the
+Python wheel and sdist, <tt class="docutils literal">make <span class="pre">python-dist</span></tt>, which needs <tt class="docutils literal">maturin</tt>
+and <tt class="docutils literal">twine</tt>.</p>
+</li>
+</ol>
+<p><tt class="docutils literal">make <span class="pre">install-files</span></tt> builds and copies everything under <tt class="docutils literal">PREFIX</tt>
+(<tt class="docutils literal">/opt/tcs</tt> unless given), with <tt class="docutils literal">DESTDIR</tt> to stage it, and
+<tt class="docutils literal">make <span class="pre">uninstall-files</span></tt> removes it again; <tt class="docutils literal">make install</tt> builds the
+packages and installs the one this system takes, with its own installer.</p>
+</div>
+<div class="section" id="maintaining-tcscrc">
+<h1><a class="toc-backref" href="#toc-entry-24">Maintaining tcscrc</a></h1>
+<div class="section" id="changing-the-catalogue">
+<h2><a class="toc-backref" href="#toc-entry-25">Changing the catalogue</a></h2>
+<p>The catalogue's four generated files are committed. When the reveng
+catalogue changes:</p>
+<ol class="arabic simple">
+<li>Save its page of every algorithm,
+<a class="reference external" href="https://reveng.sourceforge.io/crc-catalogue/all.htm">https://reveng.sourceforge.io/crc-catalogue/all.htm</a>, somewhere outside
+this repository.</li>
+<li>Run <tt class="docutils literal">make catalogue <span class="pre">PAGE=&lt;that</span> file&gt;</tt>.</li>
+<li>Run <tt class="docutils literal">make check</tt>. The test against the <tt class="docutils literal"><span class="pre">crc-catalog</span></tt> crate fails
+where that crate has not caught up; update it in <tt class="docutils literal">tcscrc/Cargo.toml</tt> when it
+has.</li>
+</ol>
+</div>
+<div class="section" id="publishing-a-release">
+<h2><a class="toc-backref" href="#toc-entry-26">Publishing a release</a></h2>
+<p>Publishing is outward and cannot be taken back, so it is done by hand:</p>
+<ol class="arabic simple">
+<li>Set the version in <tt class="docutils literal">Cargo.toml</tt>'s <tt class="docutils literal">[workspace.package]</tt>, the
+<tt class="docutils literal">version = <span class="pre">&quot;=...&quot;</span></tt> of each crate's <tt class="docutils literal">tcscrc</tt> dependency, and
+<tt class="docutils literal"><span class="pre">tcscrc-python/python/pyproject.toml</span></tt>; add the release's entry to
+<tt class="docutils literal">CHANGELOG.md</tt> and <tt class="docutils literal"><span class="pre">docs/release-notes/&lt;version&gt;.md</span></tt>; run
+<tt class="docutils literal">make check</tt>.</li>
+<li>crates.io: <tt class="docutils literal">cargo publish <span class="pre">-p</span> tcscrc</tt>.</li>
+<li>PyPI: take the wheels and the sdist from the release commit's run of
+the Wheels workflow (<tt class="docutils literal">.github/workflows/wheels.yml</tt>), which builds
+them in the manylinux2014 containers, for x86-64 and 64-bit ARM, and tests
+each installed on an old and a new system: <tt class="docutils literal">gh run download <span class="pre">&lt;run-id&gt;</span>
+<span class="pre">-D</span> dist</tt>, then <tt class="docutils literal">python3 <span class="pre">-m</span> twine upload <span class="pre">dist/*/*</span></tt>. Not
+<tt class="docutils literal">make <span class="pre">python-dist</span></tt>'s wheel, which is for this machine's glibc and
+newer alone, and which pip refuses on most systems.</li>
+<li>The .deb and .rpm: <tt class="docutils literal">make <span class="pre">publish-release</span> RELEASE_TAG=v&lt;version&gt;
+<span class="pre">RELEASE_NOTES=docs/release-notes/&lt;version&gt;.md</span></tt>, which builds the
+packages and publishes them as the GitHub release.</li>
+</ol>
+</div>
+</div>
 <div class="section" id="see-also">
-<h1><a class="toc-backref" href="#toc-entry-16">See Also</a></h1>
+<h1><a class="toc-backref" href="#toc-entry-27">See Also</a></h1>
 <ul class="simple">
 <li><a class="reference external" href="catalogue.html">The Catalogue of CRCs</a>: every algorithm.</li>
+<li>The APIs: the crate's on <a class="reference external" href="https://docs.rs/tcscrc">docs.rs</a>; C's and
+C++'s in the Doxygen comments of <tt class="docutils literal"><span class="pre">tcscrc-c.h</span></tt>; Python's in
+<tt class="docutils literal">help(tcscrc)</tt>.</li>
 <li><a class="reference external" href="tcscrc-design.html">tcscrc Design</a>: its requirements, and how it
 meets them.</li>
 <li><a class="reference external" href="https://vomlehn.github.io/tcspecial/docs/manual.html">tcspecial's manual</a>,
