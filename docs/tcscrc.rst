@@ -89,9 +89,10 @@ To remove it: ``sudo apt remove tcscrc`` or ``sudo dnf remove tcscrc``.
 
 From PyPI, for Python alone
 ---------------------------
-tcscrc is not on PyPI yet. Until it is, take the Python package from the
-.deb or .rpm, or build its wheel (see `Building from the Source`_). Once
-it is:
+PyPI publication is pending. Until tcscrc is on PyPI, the command below
+answers ``No matching distribution found for tcscrc``: take the Python
+package from the .deb or .rpm, or build its wheel (see `Building from
+the Source`_). Once it is:
 
 1. Run::
 

@@ -258,6 +258,13 @@ extension module, so that it computes exactly what Rust, C and C++ do.
 Each wheel serves every Python from 3.10 on.</p>
 <h2 id="installing">Installing</h2>
 <pre><code>python3 -m pip install tcscrc</code></pre>
+<p><strong>PyPI publication is pending.</strong> Until tcscrc is on
+PyPI, pip answers
+<code>No matching distribution found for tcscrc</code>; take the package
+from tcscrc’s <code>.deb</code> or <code>.rpm</code>, or build it from a
+checkout, as <a
+href="https://vomlehn.github.io/tcscrc/docs/tcscrc.html">the manual</a>
+says.</p>
 <p><strong>Where pip has no wheel for your system it builds the package
 from its source, and that needs a Rust compiler, Rust 1.85 or later, and
 a C linker.</strong> The wheels are for Linux with glibc 2.17 or later,

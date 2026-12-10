@@ -29,6 +29,11 @@ Installing
 python3 -m pip install tcscrc
 ```
 
+**PyPI publication is pending.** Until tcscrc is on PyPI, pip answers
+`No matching distribution found for tcscrc`; take the package from
+tcscrc's `.deb` or `.rpm`, or build it from a checkout, as
+[the manual](https://vomlehn.github.io/tcscrc/docs/tcscrc.html) says.
+
 **Where pip has no wheel for your system it builds the package from its
 source, and that needs a Rust compiler, Rust 1.85 or later, and a C
 linker.** The wheels are for Linux with glibc 2.17 or later, on x86-64
